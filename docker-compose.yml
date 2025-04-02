@@ -2,10 +2,13 @@ version: '3.8'
 services:
   backend:
     build: ./backend
+    container_name: neutraview_backend
     ports:
       - "8000:8000"
     volumes:
-      - ./backend:/app
+      - ./backend:/app:delegated
+    env_file:
+      - ./backend/.env
     networks:
       - app-network
     healthcheck:
@@ -16,6 +19,7 @@ services:
 
   frontend:
     build: ./frontend
+    container_name: neutraview_frontend
     ports:
       - "3000:80"
     depends_on:
@@ -23,6 +27,12 @@ services:
         condition: service_healthy
     networks:
       - app-network
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "-q", "http://localhost:80"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
 
 networks:
   app-network:

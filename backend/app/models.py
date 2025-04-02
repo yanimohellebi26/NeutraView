@@ -10,6 +10,17 @@ class Review(BaseModel):
     url: str
     sentiment: str
     confidence: float
+    author: str
+
+class UserProfile(BaseModel):
+    username: str
+    source: str
+    total_reviews: int
+    average_rating: float
+    sentiment_distribution: dict
+    favorite_genres: List[str]
+    review_history: List[Review]
+    personality_traits: dict
 
 class SearchResult(BaseModel):
     reviews: List[Review]
