@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+httpx
+requests
+beautifulsoup4
+pydantic
+openai
+transformers

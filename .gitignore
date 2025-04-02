@@ -1,0 +1,36 @@
+# === PYTHON / FASTAPI BACKEND ===
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.log
+*.db
+*.sqlite3
+.env
+.venv/
+venv/
+env/
+
+# IDE config
+.vscode/
+.idea/
+
+# === NODE / REACT FRONTEND ===
+node_modules/
+dist/
+build/
+.env.local
+.env.development
+.env.production
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# === DOCKER ===
+*.pid
+Dockerfile*
+docker-compose.override.yml
+
+# === OS ===
+.DS_Store
+Thumbs.db
