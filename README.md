@@ -1,8 +1,67 @@
-# Diagramme visuel d'architecture (MVP ReviewSense)
+# NeutraView — Avis Culturels sans Biais
 
-# FRONT-END (React)
-# --------------------------------------------------------
-# |   Input Search Bar    |    Result Display Component  |
+Plateforme d'analyse de films et séries qui agrège des avis, applique une **analyse de sentiment IA** et génère un **résumé neutre et objectif** — sans spoilers, sans influence sociale.
+
+## Fonctionnalités
+
+- **Recherche d'œuvre** : entrer un titre (ex : "Inception") → résumé IA enrichi
+- **Analyse de sentiments** : % positif/négatif via BERT / TextBlob
+- **Résumé neutre** : synthèse des points clés sans émotion ni spoiler
+- **"Trouve ton histoire"** : chatbot IA qui recommande films/livres/animes à partir d'une idée
+- **Profil utilisateur** : style et ton détectés à partir des avis passés
+
+## Architecture
+
+```
+projet/
+├── backend/
+│   ├── main.py              # FastAPI – /search, /suggest
+│   ├── sentiment.py         # BERT / TextBlob
+│   ├── summarizer.py        # Résumé général des avis
+│   ├── story_summary.py     # Résumé enrichi (sans spoil) via OpenAI
+│   ├── suggestion.py        # Recommandations IA
+│   ├── neutral_summary.py   # Avis neutre + profil utilisateur
+│   ├── user_profile.py      # Analyse de profil
+│   ├── scraper.py / scrapers.py
+│   ├── models.py            # Schémas Pydantic
+│   └── requirements.txt
+│
+├── frontend/
+│   ├── SearchBar.jsx
+│   ├── ReviewResult.jsx
+│   ├── SuggestionChat.jsx
+│   ├── reviewApi.js / suggestApi.js
+│   └── package.json
+│
+└── docker-compose.yml
+```
+
+## Lancer le projet
+
+```bash
+# Avec Docker
+docker-compose up --build
+
+# Sans Docker
+# Backend
+pip install -r requirements.txt
+uvicorn main:app --reload
+
+# Frontend
+npm install
+npm run dev
+```
+
+## API
+
+| Endpoint | Description |
+|----------|-------------|
+| `GET /search?q=Inception` | Avis + analyse sentiment + résumé neutre |
+| `GET /suggest?q=héros devient méchant` | Recommandations IA |
+
+## Technologies
+
+`Python` · `FastAPI` · `React` · `Vite` · `BERT` · `OpenAI` · `Docker` · Scraping
 # |------------------------|------------------------------|
 # |  -> "Inception"        | -> Résumé IA, % Positif/Négatif |
 # |                        | -> Avis positifs & négatifs   |
