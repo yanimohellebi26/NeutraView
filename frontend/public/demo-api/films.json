@@ -1,0 +1,35 @@
+{
+ "films": [
+  {
+   "genres": [
+    "science-fiction",
+    "thriller",
+    "action"
+   ],
+   "id": "inception",
+   "title": "Inception",
+   "year": 2010
+  },
+  {
+   "genres": [
+    "thriller",
+    "drame",
+    "comédie noire"
+   ],
+   "id": "parasite",
+   "title": "Parasite",
+   "year": 2019
+  },
+  {
+   "genres": [
+    "comédie",
+    "romance"
+   ],
+   "id": "amelie",
+   "title": "Le Fabuleux Destin d'Amélie Poulain",
+   "year": 2001
+  }
+ ],
+ "mode": "demo",
+ "notice": "Avis FICTIFS rédigés pour la démonstration hors ligne de NeutraView. Ce ne sont pas des avis réels d'utilisateurs IMDb ou SensCritique. Les fiches (année, réalisation, synopsis) sont factuelles et sans spoiler."
+}

@@ -1,0 +1,34 @@
+{
+ "find_film": {
+  "": null,
+  "AMELIE": "amelie",
+  "Amélie Poulain": "amelie",
+  "Inception": "inception",
+  "Parasite": "parasite",
+  "Titanic": null,
+  "ab": null,
+  "gisaengchung": "parasite",
+  "inception": "inception",
+  "le fabuleux destin": "amelie",
+  "rêve": null,
+  "기생충": "parasite"
+ },
+ "recommend": {
+  "un thriller sur les rêves et la réalité": [
+   "Inception",
+   "Parasite"
+  ],
+  "un western spaghetti": [
+   "Inception",
+   "Le Fabuleux Destin d'Amélie Poulain",
+   "Parasite"
+  ],
+  "une comédie romantique à Paris": [
+   "Le Fabuleux Destin d'Amélie Poulain",
+   "Parasite"
+  ],
+  "une satire sociale sur les inégalités": [
+   "Parasite"
+  ]
+ }
+}

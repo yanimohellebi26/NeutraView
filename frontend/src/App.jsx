@@ -109,11 +109,15 @@ function App() {
         {status && (
           <Box sx={{ display: 'flex', gap: 1, mt: 1 }}>
             <Chip size="small" label={status.mode === 'demo' ? 'Mode démo' : 'Mode live (scraping)'} />
-            <Chip
-              size="small"
-              variant="outlined"
-              label={status.llm ? `LLM : ${status.llm_model}` : 'Sans LLM (pas de clé API)'}
-            />
+            {status.static ? (
+              <Chip size="small" variant="outlined" label="Démo statique : réponses pré-calculées par le backend" />
+            ) : (
+              <Chip
+                size="small"
+                variant="outlined"
+                label={status.llm ? `LLM : ${status.llm_model}` : 'Sans LLM (pas de clé API)'}
+              />
+            )}
           </Box>
         )}
       </Box>

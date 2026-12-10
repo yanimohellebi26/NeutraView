@@ -34,6 +34,11 @@ def notice() -> str:
     return _catalog()["_notice"]
 
 
+def catalog() -> List[Dict]:
+    """Fiches complètes du catalogue, sans les avis."""
+    return [film_info(film) for film in _catalog()["films"]]
+
+
 def list_films() -> List[Dict]:
     return [
         {"id": f["id"], "title": f["title"], "year": f["year"], "genres": f["genres"]}

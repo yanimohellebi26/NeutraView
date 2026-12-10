@@ -36,6 +36,23 @@ Aucune clé n'est nécessaire : par défaut, l'application tourne en **mode dém
 > Les avis du mode démo sont **fictifs** : ils ont été rédigés pour la démonstration et sont signalés comme tels
 > dans l'API et dans l'interface. Les fiches des films (année, réalisation, synopsis) sont factuelles.
 
+## Démo statique, sans backend
+
+Pour héberger une démo gratuite et sans clé, le frontend peut aussi se construire en site 100 % statique qui
+**rejoue des réponses réelles du backend** (mode démo), exportées en JSON :
+
+```bash
+cd backend && python scripts/export_static_demo.py   # régénère frontend/public/demo-api (déjà versionné)
+cd ../frontend && npm ci && npm run build:static      # site statique dans frontend/dist
+```
+
+La recherche de titre et les suggestions par mots-clés sont portées en JavaScript (`src/api/static.js`) ; un
+test (`npm test`) vérifie qu'elles donnent les mêmes résultats que la version Python, et la CI vérifie que
+l'export est à jour. L'interface signale ce mode (« réponses pré-calculées par le backend »).
+
+Hébergement : `frontend/vercel.json` est prêt (répertoire racine `frontend`, build `npm run build:static`,
+sortie `dist`). Tout hébergeur de fichiers statiques convient.
+
 ## Ce que fait l'application
 
 | Fonction | Comment | Sans clé API |
@@ -91,7 +108,7 @@ ruff check app tests        # lint
 
 cd ../frontend
 npm ci
-npm run lint && npm run build
+npm run lint && npm test && npm run build    # npm test : parité JS/Python de la démo statique
 ```
 
 Les tests de scraping utilisent du HTML figé et un client LLM simulé : ils ne font aucun appel réseau. Deux tests
@@ -101,8 +118,9 @@ interrogent les vrais sites ; ils sont désactivés par défaut :
 NEUTRAVIEW_LIVE_TESTS=1 pytest -m live
 ```
 
-La CI GitHub Actions ([`ci.yml`](.github/workflows/ci.yml)) enchaîne trois jobs : ruff et pytest pour le backend,
-eslint et build pour le frontend, puis `docker compose up` suivi d'un parcours complet via le proxy nginx.
+La CI GitHub Actions ([`ci.yml`](.github/workflows/ci.yml)) enchaîne trois jobs : ruff, pytest et fraîcheur de
+l'export statique pour le backend ; eslint, tests, build et build statique pour le frontend ; puis
+`docker compose up` suivi d'un parcours complet via le proxy nginx.
 
 ## API
 
@@ -147,11 +165,15 @@ backend/
     scraper.py          IMDb et SensCritique (mode live)
     scrapers.py         Babelio (expérimental, non branché sur l'API)
     user_profile.py     profil d'auteur d'avis (expérimental)
+  scripts/
+    export_static_demo.py  export des réponses pour la démo statique
   tests/
 frontend/
+  public/demo-api/      réponses exportées (démo statique)
+  scripts/screenshots.mjs  captures du README
   src/
     App.jsx
-    api/                client HTTP (/api)
+    api/                client HTTP (/api) et démo statique (static.js)
     components/         recherche, résumé neutre, barre de sentiments, avis, histoire, suggestions
 docker-compose.yml      backend + frontend (nginx)
 ```

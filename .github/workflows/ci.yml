@@ -24,8 +24,13 @@ jobs:
           cache: pip
           cache-dependency-path: backend/requirements*.txt
       - run: pip install -r requirements-dev.txt
-      - run: ruff check app tests
+      - run: ruff check app tests scripts
       - run: pytest -q
+      - name: Export de la démo statique à jour
+        run: |
+          python scripts/export_static_demo.py
+          git status --porcelain -- ../frontend/public/demo-api ../frontend/src/api/static-parity.json
+          test -z "$(git status --porcelain -- ../frontend/public/demo-api ../frontend/src/api/static-parity.json)"
 
   frontend:
     name: Frontend (eslint + build)
@@ -42,7 +47,9 @@ jobs:
           cache-dependency-path: frontend/package-lock.json
       - run: npm ci
       - run: npm run lint
+      - run: npm test
       - run: npm run build
+      - run: npm run build:static
 
   docker:
     name: Docker Compose (smoke test)
