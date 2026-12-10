@@ -141,6 +141,20 @@ docker-compose.yml      backend + frontend (nginx)
 - **Le résumé neutre est extractif** : il sélectionne des phrases existantes, il ne les reformule pas.
 - **Le catalogue de démo compte trois films** et ses avis sont fictifs.
 
+## Projet voisin : RAWVIEW
+
+NeutraView et RAWVIEW (dépôt `review`) partent de la même idée : réduire l'influence sociale sur les avis
+culturels. Ils l'attaquent par les deux bouts :
+
+| | NeutraView (ce dépôt) | RAWVIEW (`review`) |
+|---|---|---|
+| Côté | Lecture : synthétiser les avis qui existent déjà | Écriture : recueillir des avis sans influence |
+| Principe | Répartition des sentiments, points partagés, résumé neutre | Noter une œuvre à l'aveugle avant de voir ce qu'en pensent les autres |
+| Pile | FastAPI, React, OpenAI | SvelteKit, moteur Python prévu |
+| État | Fonctionnel (mode démo, tests, CI, Docker) | Stade précoce : interface amorcée, moteur d'analyse non implémenté |
+
+Les deux dépôts sont indépendants et ne partagent pas de code. NeutraView est le plus avancé et sert de vitrine.
+
 ## Technologies
 
 `Python` · `FastAPI` · `Pydantic` · `OpenAI API` · `BeautifulSoup` · `aiohttp` · `React` · `Vite` · `MUI` ·
