@@ -1,199 +1,142 @@
-# NeutraView — Avis Culturels sans Biais
+# NeutraView — ce que disent les avis, sans le bruit
 
-Plateforme d'analyse de films et séries qui agrège des avis, applique une **analyse de sentiment IA** et génère un **résumé neutre et objectif** — sans spoilers, sans influence sociale.
+Pour un film, NeutraView rassemble les avis, mesure leur répartition (positif, neutre, négatif), extrait les
+points que plusieurs avis partagent et présente l'œuvre sans spoiler. Un assistant propose aussi des œuvres à
+partir d'une envie décrite en une phrase.
 
-## Fonctionnalités
+Backend FastAPI, frontend React (Vite, MUI), LLM OpenAI optionnel, le tout lancé par Docker Compose.
 
-- **Recherche d'œuvre** : entrer un titre (ex : "Inception") → résumé IA enrichi
-- **Analyse de sentiments** : % positif/négatif via BERT / TextBlob
-- **Résumé neutre** : synthèse des points clés sans émotion ni spoiler
-- **"Trouve ton histoire"** : chatbot IA qui recommande films/livres/animes à partir d'une idée
-- **Profil utilisateur** : style et ton détectés à partir des avis passés
-
-## Architecture
-
-```
-projet/
-├── backend/
-│   ├── main.py              # FastAPI – /search, /suggest
-│   ├── sentiment.py         # BERT / TextBlob
-│   ├── summarizer.py        # Résumé général des avis
-│   ├── story_summary.py     # Résumé enrichi (sans spoil) via OpenAI
-│   ├── suggestion.py        # Recommandations IA
-│   ├── neutral_summary.py   # Avis neutre + profil utilisateur
-│   ├── user_profile.py      # Analyse de profil
-│   ├── scraper.py / scrapers.py
-│   ├── models.py            # Schémas Pydantic
-│   └── requirements.txt
-│
-├── frontend/
-│   ├── SearchBar.jsx
-│   ├── ReviewResult.jsx
-│   ├── SuggestionChat.jsx
-│   ├── reviewApi.js / suggestApi.js
-│   └── package.json
-│
-└── docker-compose.yml
-```
-
-## Lancer le projet
+## Démarrage rapide
 
 ```bash
-# Avec Docker
-docker-compose up --build
+docker compose up --build
+# puis ouvrir http://localhost:3000
+```
 
-# Sans Docker
-# Backend
-pip install -r requirements.txt
-uvicorn main:app --reload
+Aucune clé n'est nécessaire : par défaut, l'application tourne en **mode démo** sur un petit catalogue embarqué
+(Inception, Parasite, Le Fabuleux Destin d'Amélie Poulain). Pour activer le LLM, copier `.env.example` en
+`.env` et renseigner `OPENAI_API_KEY` (voir [Configuration](#configuration)).
 
-# Frontend
-npm install
-npm run dev
+> Les avis du mode démo sont **fictifs** : ils ont été rédigés pour la démonstration et sont signalés comme tels
+> dans l'API et dans l'interface. Les fiches des films (année, réalisation, synopsis) sont factuelles.
+
+## Ce que fait l'application
+
+| Fonction | Comment | Sans clé API |
+|---|---|---|
+| Avis d'un film | Mode démo : catalogue JSON embarqué. Mode live : scraping IMDb et SensCritique (hors service, voir [Limites](#limites)) | oui |
+| Sentiment par avis | Déduit de la note : ≥ 70 % de l'échelle positif, ≤ 40 % négatif, neutre entre les deux | oui |
+| Résumé neutre | Extractif : répartition des sentiments, phrases contenant au moins deux mots partagés par plusieurs avis, mots-clés récurrents | oui |
+| L'histoire sans spoiler | LLM (OpenAI, `gpt-4o-mini` par défaut) avec un prompt structuré en cinq sections | fiche factuelle du catalogue |
+| « Trouve ton histoire » | LLM avec réponse JSON (titre, année, format, plateformes) | correspondance par mots-clés sur le catalogue de démo |
+| Résumé abstractif (optionnel) | T5 (`t5-base`) si `NEUTRAVIEW_USE_T5=1` et `requirements-ml.txt` installé | — |
+
+L'interface indique toujours le mode utilisé (démo ou live, avec ou sans LLM).
+
+## Configuration
+
+Toutes les variables sont optionnelles ; la liste complète est dans [`.env.example`](.env.example).
+
+| Variable | Défaut | Rôle |
+|---|---|---|
+| `OPENAI_API_KEY` | vide | Active le LLM pour l'histoire et les recommandations |
+| `OPENAI_MODEL` | `gpt-4o-mini` | Modèle OpenAI utilisé |
+| `NEUTRAVIEW_MODE` | `demo` | `demo` (catalogue embarqué) ou `live` (scraping) |
+| `NEUTRAVIEW_USE_T5` | `0` | Résumé abstractif T5, en local uniquement (l'image Docker n'embarque pas torch) |
+| `FRONTEND_PORT`, `BACKEND_PORT` | `3000`, `8000` | Ports publiés par Docker Compose |
+
+## Développement sans Docker
+
+```bash
+# Backend (Python 3.10+)
+cd backend
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements-dev.txt
+uvicorn app.main:app --reload --port 8000     # documentation interactive : http://localhost:8000/docs
+
+# Frontend (Node 20+), dans un autre terminal
+cd frontend
+npm ci
+npm run dev                                   # http://localhost:3000, /api est redirigé vers le port 8000
+```
+
+Dépendances optionnelles du backend :
+
+- `requirements-ml.txt` : torch, transformers et sentencepiece pour le résumé T5 (plusieurs Go) ;
+- `requirements-scraping.txt` : Playwright pour SensCritique et Babelio, puis `playwright install chromium`.
+
+## Tests
+
+```bash
+cd backend
+pip install -r requirements-dev.txt
+pytest                      # tests hors ligne : API, sentiment, résumé neutre, parsing des scrapers, LLM simulé
+ruff check app tests        # lint
+
+cd ../frontend
+npm ci
+npm run lint && npm run build
+```
+
+Les tests de scraping utilisent du HTML figé et un client LLM simulé : ils ne font aucun appel réseau. Deux tests
+interrogent les vrais sites ; ils sont désactivés par défaut :
+
+```bash
+NEUTRAVIEW_LIVE_TESTS=1 pytest -m live
 ```
 
 ## API
 
-| Endpoint | Description |
-|----------|-------------|
-| `GET /search?q=Inception` | Avis + analyse sentiment + résumé neutre |
-| `GET /suggest?q=héros devient méchant` | Recommandations IA |
+| Méthode | Route | Description |
+|---|---|---|
+| `GET` | `/` | Mode courant, LLM disponible ou non |
+| `GET` | `/health` | Sonde de santé (utilisée par Docker) |
+| `GET` | `/films` | Titres du catalogue de démo |
+| `GET` | `/search/{titre}?max_results=10` | Avis, répartition des sentiments, résumé neutre |
+| `GET` | `/story/{titre}` | Présentation sans spoiler (LLM ou fiche de démo) |
+| `POST` | `/suggestions` | Recommandations ; corps `{"prompt": "..."}` |
+| `GET` | `/user/{pseudo}?source=imdb` | Profil d'un auteur d'avis (mode live uniquement) |
+
+Derrière Docker, le frontend appelle l'API sous `/api/...` (proxy nginx).
+
+## Architecture
+
+```
+backend/
+  app/
+    main.py             routes FastAPI
+    config.py           variables d'environnement
+    demo.py             catalogue de démo, recherche de titre, repli sans LLM
+    data/demo_films.json
+    sentiment.py        sentiment à partir de la note, lexique de secours
+    neutral_summary.py  résumé neutre extractif
+    story_summary.py    présentation sans spoiler (OpenAI)
+    suggestion.py       recommandations (OpenAI, réponse JSON)
+    summarizer.py       résumé abstractif T5 (optionnel)
+    scraper.py          IMDb et SensCritique (mode live)
+    scrapers.py         Babelio (expérimental, non branché sur l'API)
+    user_profile.py     profil d'auteur d'avis (expérimental)
+  tests/
+frontend/
+  src/
+    App.jsx
+    api/                client HTTP (/api)
+    components/         recherche, résumé neutre, barre de sentiments, avis, histoire, suggestions
+docker-compose.yml      backend + frontend (nginx)
+```
+
+## Limites
+
+- **Le mode live ne renvoie aujourd'hui aucun avis.** Vérifié en décembre 2026 : IMDb répond aux requêtes HTTP
+  simples par une page anti-robot (HTTP 202), et SensCritique est devenu une application Next.js dont le HTML ne
+  contient plus les sélecteurs `.elco-*` du scraper. Chaque source en échec est ignorée sans faire tomber l'API.
+  C'est la raison d'être du mode démo ; le code de scraping reste testé sur du HTML figé.
+- **Le sentiment vient de la note**, pas d'un modèle de langue. Le lexique de secours (avis sans note) est
+  rudimentaire.
+- **Le résumé neutre est extractif** : il sélectionne des phrases existantes, il ne les reformule pas.
+- **Le catalogue de démo compte trois films** et ses avis sont fictifs.
 
 ## Technologies
 
-`Python` · `FastAPI` · `React` · `Vite` · `BERT` · `OpenAI` · `Docker` · Scraping
-# |------------------------|------------------------------|
-# |  -> "Inception"        | -> Résumé IA, % Positif/Négatif |
-# |                        | -> Avis positifs & négatifs   |
-# |                        | -> Avis neutre (objectif)     |
-# |                        | -> Résumé intelligent (sans spoil) |
-# --------------------------------------------------------
-#              |                            
-#              v                            
-#        Appelle FastAPI (http://localhost:8000/search?q=Inception)
-
-# Nouvelle Page : "Trouve ton histoire"
-# --------------------------------------------------------
-# |   ChatBox IA (React)                                   |
-# |--------------------------------------------------------|
-# | "J’aimerais une histoire où un héros devient méchant"  |
-# | -> Propositions de films / mangas / livres similaires  |
-# --------------------------------------------------------
-#              |
-#              v
-#    Appelle FastAPI (/suggest?q=héros devient méchant)
-
-# BACK-END (FastAPI)
-# --------------------------------------------------------
-# /search Endpoint
-#   |
-#   |---> fetch_reviews_from_sources(title)
-#         |__ IMDb API / Scraper
-#         |__ SensCritique Scraper
-#
-#   |---> analyze_sentiments(list_of_reviews)
-#         |__ BERT / TextBlob → labels Positif/Negatif
-#
-#   |---> summarize_reviews(list_of_reviews)
-#         |__ T5 / BART → résumé général des avis
-#
-#   |---> build_user_profile_from_reviews(user_id)
-#         |__ Récupérer d'autres avis de l'auteur (si accessibles)
-#         |__ Analyser : ton global, style, exigences, goûts dominants
-#         |__ Créer un profil psychologique (bienveillant, critique, exigeant...)
-#
-#   |---> generate_neutral_summary(list_of_reviews, user_profiles)
-#         |__ Appel à OpenAI :
-#             - Identifier les points mentionnés par plusieurs personnes
-#             - Éliminer l'émotion et la subjectivité
-#             - Représenter les éléments clés (ex : 80% mentionnent X...)
-#             - Ajuster l'équilibre du résumé selon le profil psychologique dominant
-#
-#   |---> summarize_story_without_spoilers(title)
-#         |__ Appel à l'API OpenAI avec prompt personnalisé :
-#             - Résumé général de l'histoire (sans spoil)
-#             - Ce que transmettent les personnages
-#             - Impact social ou culturel de l'œuvre
-#             - Leçons et conseils pour le visionnage
-#             - Infos sur le créateur/producteur si connu
-#             - Ton engageant et informatif qui donne envie de lire
-#
-# /suggest Endpoint
-#   |
-#   |---> generate_recommendations_from_prompt(prompt)
-#         |__ Appel à l'API OpenAI avec prompt personnalisé :
-#             - Analyser le type d’histoire voulue
-#             - Proposer 3-5 œuvres (films, livres, animes) similaires
-#             - Donner une courte description de chaque proposition
-#             - Citer les plateformes si possible (Netflix, Crunchyroll...)
-#
-#   |---> return JSON
-#         {
-#            "positive_percent": 72,
-#            "summary": "La majorité adore le scénario...",
-#            "positive_reviews": [...],
-#            "negative_reviews": [...],
-#            "neutral_summary": "La majorité s'accorde sur le rythme lent mais maîtrisé, un style visuel soigné, et une bande sonore immersive.",
-#            "story_summary": "Une plongée captivante dans les rêves et la psyché humaine, portée par des personnages profonds et une réalisation signée Christopher Nolan. Une œuvre qui pousse à réfléchir tout en divertissant, sans jamais révéler ses secrets."
-#         }
-#
-# --------------------------------------------------------
-#              |
-#              v
-#        Données stockées dans MongoDB (optionnel)
-
-
-# Arborescence du projet :
-
-project-root/
-│
-├── backend/
-│   ├── app/
-│   │   ├── main.py                # FastAPI entrypoint
-│   │   ├── sentiment.py           # Analyse de sentiments
-│   │   ├── summarizer.py          # Résumé IA des avis
-│   │   ├── story_summary.py       # Résumé enrichi (sans spoiler) via OpenAI
-│   │   ├── suggestion.py          # Recommandations IA à partir d’une idée
-│   │   ├── neutral_summary.py     # Avis neutre généré via OpenAI avec profil utilisateur
-│   │   ├── user_profile.py        # Analyse de profil utilisateur avancée
-│   │   ├── scraper.py             # Scraping/API externe
-│   │   └── models.py              # Schémas de données (Pydantic)
-│   ├── requirements.txt
-│   └── Dockerfile
-│
-├── frontend/
-│   ├── public/
-│   ├── src/
-│   │   ├── App.js
-│   │   ├── components/
-│   │   │   ├── SearchBar.jsx
-│   │   │   ├── ReviewResult.jsx
-│   │   │   └── SuggestionChat.jsx  # Composant pour "Trouve ton histoire"
-│   │   └── api/
-│   │       ├── reviewApi.js       # Appel à l’API /search
-│   │       └── suggestApi.js      # Appel à l’API /suggest
-│   └── package.json
-│
-├── docker-compose.yml            # Pour lancer front + back ensemble
-└── README.md
-
-
-# Dockerfile (backend/app/Dockerfile)
-FROM python:3.10
-WORKDIR /app
-COPY requirements.txt ./
-RUN pip install -r requirements.txt
-COPY . .
-CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
-
-# docker-compose.yml
-version: '3'
-services:
-  backend:
-    build: ./backend/app
-    ports:
-      - "8000:8000"
-  frontend:
-    build: ./frontend
-    ports:
-      - "3000:3000"
+`Python` · `FastAPI` · `Pydantic` · `OpenAI API` · `BeautifulSoup` · `aiohttp` · `React` · `Vite` · `MUI` ·
+`Docker Compose` · `nginx` · `pytest` · `ruff` · optionnel : `T5 (transformers, torch)`, `Playwright`

@@ -3,9 +3,10 @@
 Limites connues (vérifiées en décembre 2026) :
 - IMDb répond 202 avec une page de challenge anti-robot aux requêtes HTTP
   simples : la recherche échoue et la source est ignorée.
-- SensCritique est une application rendue côté client : il faut Playwright et
-  Chromium (`pip install -r requirements-scraping.txt && playwright install chromium`).
-  Sans Playwright, la source est ignorée.
+- SensCritique est une application Next.js : la navigation passe par Playwright
+  (`pip install -r requirements-scraping.txt && playwright install chromium`),
+  et les sélecteurs `.elco-*` ci-dessous viennent de l'ancien balisage, absent du
+  HTML actuel. Sans Playwright, ou sans résultat, la source est ignorée.
 - Les sélecteurs CSS dépendent du balisage des sites et cassent quand il change.
 
 Les fonctions `parse_*` sont pures (HTML -> données) et testées hors ligne.
@@ -178,7 +179,7 @@ class ReviewScraper:
             return_exceptions=True,
         )
         all_reviews: List[Review] = []
-        for name, result in zip(names, results):
+        for name, result in zip(names, results, strict=False):
             if isinstance(result, Exception):
                 logger.warning("Source %s en échec : %s", name, result)
                 continue

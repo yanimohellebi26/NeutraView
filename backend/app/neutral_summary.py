@@ -1,24 +1,25 @@
-from typing import List, Dict
+import re
+from collections import Counter, defaultdict
+from typing import Dict, List
+
 from .models import Review, UserProfile
 from .sentiment import SentimentAnalyzer
-from collections import Counter, defaultdict
-import re
+
 
 class NeutralSummaryGenerator:
     def __init__(self):
         self.sentiment_analyzer = SentimentAnalyzer()
-        
+
         # Mots à exclure du résumé
         self.stop_words = {
             'le', 'la', 'les', 'un', 'une', 'des', 'ce', 'cette', 'ces',
             'mon', 'ton', 'son', 'ma', 'ta', 'sa', 'mes', 'tes', 'ses',
             'notre', 'votre', 'leur', 'nos', 'vos', 'leurs',
             'je', 'tu', 'il', 'elle', 'nous', 'vous', 'ils', 'elles',
-            'me', 'te', 'se', 'nous', 'vous', 'leur',
-            'y', 'en', 'là', 'ici', 'là-bas',
+            'me', 'te', 'se', 'y', 'en', 'là', 'ici', 'là-bas',
             'et', 'ou', 'mais', 'donc', 'or', 'ni', 'car',
             'à', 'de', 'pour', 'par', 'avec', 'sans', 'sous', 'sur',
-            'dans', 'entre', 'vers', 'en', 'dès', 'depuis', 'jusque',
+            'dans', 'entre', 'vers', 'dès', 'depuis', 'jusque',
             'avant', 'après', 'pendant', 'durant', 'tandis', 'que',
             'très', 'trop', 'peu', 'beaucoup', 'assez', 'toujours',
             'jamais', 'souvent', 'rarement', 'parfois', 'quelquefois',
@@ -26,18 +27,18 @@ class NeutralSummaryGenerator:
             'est', 'sont', 'été', 'être', 'avoir', 'ont', 'fait', 'qui', 'quoi',
             'dont', 'où', 'pas', 'plus', 'moins', 'tout', 'tous', 'toute', 'toutes',
             'aux', 'du', 'au', 'cet', 'comme', 'aussi', 'bien', 'reste', 'restent',
-            'film', 'films', 'une', 'the', 'and', 'this', 'that', 'with', 'movie',
+            'film', 'films', 'the', 'and', 'this', 'that', 'with', 'movie',
         }
 
     def _extract_key_points(self, reviews: List[Review], user_profiles: Dict[str, UserProfile] = None) -> Dict:
         """Extrait les points clés des avis"""
         # Analyse des sentiments
         sentiment_analysis = self.sentiment_analyzer.analyze_reviews(reviews, user_profiles)
-        
+
         # Extraction des phrases et des mots
         sentences = []
         word_freq = defaultdict(int)
-        
+
         for review in reviews:
             # Découpage en phrases avant de retirer la ponctuation
             for raw_sentence in re.split(r'(?<=[.!?])\s+', review.content):
@@ -65,7 +66,7 @@ class NeutralSummaryGenerator:
                 scored_sentences.append((score, sentence))
         scored_sentences.sort(key=lambda x: -x[0])
         relevant_sentences = [sentence for _, sentence in scored_sentences]
-        
+
         return {
             "top_words": top_words,
             "relevant_sentences": relevant_sentences,
@@ -90,10 +91,10 @@ class NeutralSummaryGenerator:
                     }
                 }
             }
-        
+
         # Extraction des points clés
         key_points = self._extract_key_points(reviews, user_profiles)
-        
+
         # Génération du résumé
         summary_parts = []
 
@@ -123,12 +124,12 @@ class NeutralSummaryGenerator:
             summary_parts.append("Parmi les points fréquemment mentionnés :")
             for sentence in key_points["relevant_sentences"][:5]:  # Limite à 5 phrases
                 summary_parts.append(f"- {sentence}")
-        
+
         # Ajout des mots-clés
         if key_points["top_words"]:
             summary_parts.append("\nMots-clés récurrents :")
             summary_parts.append(", ".join(key_points["top_words"][:10]))
-        
+
         return {
             "summary": "\n".join(summary_parts),
             "sentiment_distribution": distribution,

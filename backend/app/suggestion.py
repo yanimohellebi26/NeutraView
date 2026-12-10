@@ -1,6 +1,6 @@
 import json
-from typing import Dict, Optional
 from datetime import datetime
+from typing import Dict, Optional
 
 from openai import AsyncOpenAI
 
@@ -18,11 +18,11 @@ class SuggestionGenerator:
     async def generate_recommendations(self, prompt: str, user_preferences: Optional[Dict] = None) -> Dict:
         """
         Génère des recommandations basées sur le prompt de l'utilisateur
-        
+
         Args:
             prompt: Description de ce que l'utilisateur recherche
             user_preferences: Préférences optionnelles de l'utilisateur (genres favoris, plateformes disponibles, etc.)
-            
+
         Returns:
             Un dictionnaire contenant les recommandations et leur analyse
         """
@@ -53,7 +53,7 @@ class SuggestionGenerator:
             result["mode"] = "llm"
             result["model"] = self.model
             return result
-            
+
         except Exception as e:
             print(f"Erreur lors de la génération des recommandations: {str(e)}")
             return {
@@ -77,7 +77,7 @@ class SuggestionGenerator:
                 preferences_parts.append(f"récemment regardé: {recent}")
             if preferences_parts:
                 preferences_str = f"\nPréférences utilisateur: {', '.join(preferences_parts)}"
-        
+
         return f"""Analyse la demande suivante et propose des recommandations pertinentes :
 
 Demande de l'utilisateur: {prompt}{preferences_str}
@@ -140,15 +140,15 @@ Réponds uniquement en JSON, avec exactement ces clés :
             "justification": "",
             "generated_at": datetime.now().isoformat()
         }
-        
+
         current_section = None
         current_recommendation = {}
-        
+
         for line in response_text.split('\n'):
             line = line.strip()
             if not line:
                 continue
-                
+
             # Détection des sections principales
             if "1. Analyse de la demande" in line or line.startswith("1."):
                 current_section = "analysis"
@@ -156,7 +156,7 @@ Réponds uniquement en JSON, avec exactement ces clés :
                 current_section = "recommendations"
             elif "3. Justification" in line or line.startswith("3."):
                 current_section = "justification"
-            
+
             # Traitement des recommandations
             elif current_section == "recommendations":
                 if line.startswith("- ") or line.startswith("* "):
@@ -166,15 +166,15 @@ Réponds uniquement en JSON, avec exactement ces clés :
                 elif ":" in line and current_recommendation:
                     key, value = line.split(":", 1)
                     current_recommendation[key.strip().lower()] = value.strip()
-            
+
             # Traitement des autres sections
             elif current_section in ["analysis", "justification"]:
                 if sections[current_section]:
                     sections[current_section] += "\n"
                 sections[current_section] += line
-        
+
         # Ajout de la dernière recommandation
         if current_recommendation:
             sections["recommendations"].append(current_recommendation)
-        
+
         return sections
