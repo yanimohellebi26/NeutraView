@@ -1,28 +1,18 @@
+"""Scraper Babelio (avis de livres), expérimental et non branché sur l'API.
+
+Nécessite Playwright + Chromium : `pip install -r requirements-scraping.txt`
+puis `playwright install chromium`.
+"""
 import asyncio
 from bs4 import BeautifulSoup
 from tenacity import retry, stop_after_attempt, wait_fixed
 from datetime import datetime
 from typing import List
 import logging
-from urllib.parse import quote
-from playwright.async_api import async_playwright, BrowserType
 
-# Configuration du logging
-logging.basicConfig(level=logging.INFO)
+from .models import Review
+
 logger = logging.getLogger(__name__)
-
-class Review:
-    def __init__(self, title, content, author, date, rating, sentiment, confidence):
-        self.title = title
-        self.content = content
-        self.author = author
-        self.date = date
-        self.rating = rating
-        self.sentiment = sentiment
-        self.confidence = confidence
-
-    def __repr__(self):
-        return f"[{self.sentiment.upper()}] {self.title} ({self.rating or 'NR'})\n{self.content[:100]}..."
 
 class BabelioScraper:
     BASE_URL = "https://www.babelio.com"
@@ -124,6 +114,8 @@ class BabelioScraper:
             return None
 
     async def get_reviews(self, query: str) -> List[Review]:
+        from playwright.async_api import async_playwright
+
         async with async_playwright() as p:
             # Configuration du navigateur avec des options plus réalistes
             browser = await p.chromium.launch(
@@ -285,8 +277,11 @@ class BabelioScraper:
                             author=author,
                             date=date,
                             rating=rating,
+                            rating_scale=5.0,
+                            source="Babelio",
+                            url=url,
                             sentiment=sentiment,
-                            confidence=confidence
+                            confidence=min(confidence, 100.0)
                         ))
                     except Exception as e:
                         logger.error(f"Erreur lors du parsing d'un avis Babelio : {e}")

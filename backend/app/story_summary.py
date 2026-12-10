@@ -1,12 +1,18 @@
 from typing import Dict, Optional
-import openai
 from datetime import datetime
 
+from openai import AsyncOpenAI
+
+
 class StorySummarizer:
-    def __init__(self, api_key: str):
-        """Initialise le générateur de résumés avec la clé API OpenAI"""
-        openai.api_key = api_key
-        self.model = "gpt-4"  # Utilisation de GPT-4 pour des résumés plus qualitatifs
+    def __init__(self, api_key: Optional[str], model: str = "gpt-4o-mini"):
+        """Initialise le générateur de résumés ; sans clé, `available` vaut False."""
+        self.client = AsyncOpenAI(api_key=api_key) if api_key else None
+        self.model = model
+
+    @property
+    def available(self) -> bool:
+        return self.client is not None
 
     async def generate_summary(self, title: str, additional_context: Optional[Dict] = None) -> Dict:
         """
@@ -19,12 +25,15 @@ class StorySummarizer:
         Returns:
             Un dictionnaire contenant les différentes sections du résumé
         """
+        if not self.available:
+            return {"error": "OPENAI_API_KEY absente : résumé LLM indisponible"}
+
         try:
             # Construction du prompt
             prompt = self._build_prompt(title, additional_context)
-            
+
             # Appel à l'API OpenAI
-            response = await openai.ChatCompletion.acreate(
+            response = await self.client.chat.completions.create(
                 model=self.model,
                 messages=[
                     {"role": "system", "content": "Tu es un expert en analyse cinématographique et littéraire. "
@@ -37,8 +46,11 @@ class StorySummarizer:
             )
             
             # Extraction et structuration de la réponse
-            summary_text = response.choices[0].message.content
-            return self._structure_summary(summary_text)
+            summary_text = response.choices[0].message.content or ""
+            summary = self._structure_summary(summary_text)
+            summary["mode"] = "llm"
+            summary["model"] = self.model
+            return summary
             
         except Exception as e:
             print(f"Erreur lors de la génération du résumé: {str(e)}")

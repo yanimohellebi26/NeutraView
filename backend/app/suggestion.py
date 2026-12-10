@@ -1,12 +1,19 @@
-from typing import Dict, List, Optional
-import openai
+import json
+from typing import Dict, Optional
 from datetime import datetime
 
+from openai import AsyncOpenAI
+
+
 class SuggestionGenerator:
-    def __init__(self, api_key: str):
-        """Initialise le générateur de suggestions avec la clé API OpenAI"""
-        openai.api_key = api_key
-        self.model = "gpt-4"  # Utilisation de GPT-4 pour des recommandations plus pertinentes
+    def __init__(self, api_key: Optional[str], model: str = "gpt-4o-mini"):
+        """Initialise le générateur de suggestions ; sans clé, `available` vaut False."""
+        self.client = AsyncOpenAI(api_key=api_key) if api_key else None
+        self.model = model
+
+    @property
+    def available(self) -> bool:
+        return self.client is not None
 
     async def generate_recommendations(self, prompt: str, user_preferences: Optional[Dict] = None) -> Dict:
         """
@@ -19,12 +26,15 @@ class SuggestionGenerator:
         Returns:
             Un dictionnaire contenant les recommandations et leur analyse
         """
+        if not self.available:
+            return {"error": "OPENAI_API_KEY absente : recommandations LLM indisponibles"}
+
         try:
             # Construction du prompt
             full_prompt = self._build_prompt(prompt, user_preferences)
-            
+
             # Appel à l'API OpenAI
-            response = await openai.ChatCompletion.acreate(
+            response = await self.client.chat.completions.create(
                 model=self.model,
                 messages=[
                     {"role": "system", "content": "Tu es un expert en recommandations culturelles. "
@@ -33,12 +43,16 @@ class SuggestionGenerator:
                     {"role": "user", "content": full_prompt}
                 ],
                 temperature=0.7,
-                max_tokens=1000
+                max_tokens=1000,
+                response_format={"type": "json_object"},
             )
-            
-            # Extraction et structuration de la réponse
-            response_text = response.choices[0].message.content
-            return self._structure_recommendations(response_text)
+
+            # Extraction et structuration de la réponse (JSON, sinon texte)
+            response_text = response.choices[0].message.content or ""
+            result = self._parse_json(response_text) or self._structure_recommendations(response_text)
+            result["mode"] = "llm"
+            result["model"] = self.model
+            return result
             
         except Exception as e:
             print(f"Erreur lors de la génération des recommandations: {str(e)}")
@@ -92,7 +106,31 @@ La réponse doit être :
 - Pertinente et personnalisée
 - Sans spoilers majeurs
 - Inclure des œuvres variées
-- Mentionner les plateformes de diffusion"""
+- Mentionner les plateformes de diffusion
+
+Réponds uniquement en JSON, avec exactement ces clés :
+{{"analysis": "texte", "recommendations": [{{"title": "...", "year": "...",
+"format": "film|série|anime|livre", "description": "...", "platforms": "..."}}],
+"justification": "texte"}}"""
+
+    def _parse_json(self, response_text: str) -> Optional[Dict]:
+        """Lit la réponse JSON du modèle ; None si elle n'a pas la forme attendue."""
+        try:
+            data = json.loads(response_text)
+        except (json.JSONDecodeError, TypeError):
+            return None
+        if not isinstance(data, dict) or not isinstance(data.get("recommendations"), list):
+            return None
+        return {
+            "analysis": str(data.get("analysis", "")),
+            "recommendations": [
+                {key: str(value) for key, value in rec.items() if value is not None}
+                for rec in data["recommendations"]
+                if isinstance(rec, dict) and rec.get("title")
+            ],
+            "justification": str(data.get("justification", "")),
+            "generated_at": datetime.now().isoformat(),
+        }
 
     def _structure_recommendations(self, response_text: str) -> Dict:
         """Structure la réponse en sections"""

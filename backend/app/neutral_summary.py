@@ -1,7 +1,7 @@
 from typing import List, Dict
-from .models import Review
+from .models import Review, UserProfile
 from .sentiment import SentimentAnalyzer
-from collections import defaultdict
+from collections import Counter, defaultdict
 import re
 
 class NeutralSummaryGenerator:
@@ -21,7 +21,12 @@ class NeutralSummaryGenerator:
             'dans', 'entre', 'vers', 'en', 'dès', 'depuis', 'jusque',
             'avant', 'après', 'pendant', 'durant', 'tandis', 'que',
             'très', 'trop', 'peu', 'beaucoup', 'assez', 'toujours',
-            'jamais', 'souvent', 'rarement', 'parfois', 'quelquefois'
+            'jamais', 'souvent', 'rarement', 'parfois', 'quelquefois',
+            # verbes auxiliaires, relatifs et mots-outils fréquents
+            'est', 'sont', 'été', 'être', 'avoir', 'ont', 'fait', 'qui', 'quoi',
+            'dont', 'où', 'pas', 'plus', 'moins', 'tout', 'tous', 'toute', 'toutes',
+            'aux', 'du', 'au', 'cet', 'comme', 'aussi', 'bien', 'reste', 'restent',
+            'film', 'films', 'une', 'the', 'and', 'this', 'that', 'with', 'movie',
         }
 
     def _extract_key_points(self, reviews: List[Review], user_profiles: Dict[str, UserProfile] = None) -> Dict:
@@ -34,31 +39,32 @@ class NeutralSummaryGenerator:
         word_freq = defaultdict(int)
         
         for review in reviews:
-            # Nettoyage du texte
-            text = review.content.lower()
-            text = re.sub(r'[^\w\s]', ' ', text)
-            
-            # Extraction des phrases
-            review_sentences = re.split(r'[.!?]+', text)
-            sentences.extend([s.strip() for s in review_sentences if s.strip()])
-            
-            # Comptage des mots
-            words = text.split()
-            for word in words:
+            # Découpage en phrases avant de retirer la ponctuation
+            for raw_sentence in re.split(r'(?<=[.!?])\s+', review.content):
+                raw_sentence = raw_sentence.strip()
+                if raw_sentence:
+                    sentences.append(raw_sentence)
+
+            # Comptage des mots, une seule fois par avis : un mot cité par
+            # plusieurs personnes pèse plus qu'un mot répété par une seule.
+            text = re.sub(r'[^\w\s]', ' ', review.content.lower())
+            for word in set(text.split()):
                 if word not in self.stop_words and len(word) > 2:
                     word_freq[word] += 1
-        
-        # Tri des mots par fréquence
-        sorted_words = sorted(word_freq.items(), key=lambda x: x[1], reverse=True)
-        top_words = [word for word, _ in sorted_words[:20]]
-        
-        # Extraction des phrases pertinentes
-        relevant_sentences = []
+
+        # Tri des mots par fréquence (puis ordre alphabétique pour la stabilité)
+        sorted_words = sorted(word_freq.items(), key=lambda x: (-x[1], x[0]))
+        top_words = [word for word, count in sorted_words if count >= 2][:20]
+
+        # Extraction des phrases pertinentes, les plus représentatives d'abord
+        scored_sentences = []
         for sentence in sentences:
-            # Score basé sur la présence de mots fréquents
-            score = sum(1 for word in top_words if word in sentence.split())
-            if score >= 2:  # Au moins 2 mots fréquents
-                relevant_sentences.append(sentence)
+            words = set(re.sub(r'[^\w\s]', ' ', sentence.lower()).split())
+            score = sum(1 for word in top_words if word in words)
+            if score >= 2:  # Au moins 2 mots partagés avec d'autres avis
+                scored_sentences.append((score, sentence))
+        scored_sentences.sort(key=lambda x: -x[0])
+        relevant_sentences = [sentence for _, sentence in scored_sentences]
         
         return {
             "top_words": top_words,
@@ -71,6 +77,9 @@ class NeutralSummaryGenerator:
         if not reviews:
             return {
                 "summary": "Aucun avis disponible pour générer un résumé.",
+                "sentiment_distribution": {"positif": 0.0, "négatif": 0.0, "neutre": 0.0},
+                "dominant_sentiment": "neutre",
+                "key_points": {"top_words": [], "relevant_sentences": []},
                 "sentiment_analysis": {
                     "overall_sentiment": "neutre",
                     "confidence": 0.0,
@@ -87,26 +96,33 @@ class NeutralSummaryGenerator:
         
         # Génération du résumé
         summary_parts = []
-        
-        # Introduction avec le sentiment global
-        sentiment = key_points["sentiment_analysis"]["overall_sentiment"]
-        confidence = key_points["sentiment_analysis"]["confidence"]
-        
-        if confidence > 0.7:
-            if sentiment == "positif":
-                summary_parts.append("Les avis sont majoritairement positifs.")
-            elif sentiment == "négatif":
-                summary_parts.append("Les avis sont majoritairement négatifs.")
-            else:
-                summary_parts.append("Les avis sont partagés.")
+
+        # Introduction : répartition des sentiments portés par les avis
+        # (déduits de la note quand elle existe, du lexique sinon)
+        counts = Counter(review.sentiment for review in reviews)
+        distribution = {
+            label: round(counts.get(label, 0) / len(reviews), 3)
+            for label in ("positif", "négatif", "neutre")
+        }
+        dominant = max(distribution, key=distribution.get)
+        percents = {label: round(share * 100) for label, share in distribution.items()}
+
+        if distribution[dominant] >= 0.6:
+            summary_parts.append(
+                f"Les avis sont majoritairement {dominant}s ({percents[dominant]} %)."
+            )
         else:
-            summary_parts.append("Les avis présentent des opinions variées.")
-        
+            summary_parts.append(
+                "Les avis sont partagés : "
+                f"{percents['positif']} % positifs, {percents['négatif']} % négatifs, "
+                f"{percents['neutre']} % neutres."
+            )
+
         # Ajout des points clés
         if key_points["relevant_sentences"]:
             summary_parts.append("Parmi les points fréquemment mentionnés :")
             for sentence in key_points["relevant_sentences"][:5]:  # Limite à 5 phrases
-                summary_parts.append(f"- {sentence.capitalize()}")
+                summary_parts.append(f"- {sentence}")
         
         # Ajout des mots-clés
         if key_points["top_words"]:
@@ -115,6 +131,8 @@ class NeutralSummaryGenerator:
         
         return {
             "summary": "\n".join(summary_parts),
+            "sentiment_distribution": distribution,
+            "dominant_sentiment": dominant,
             "sentiment_analysis": key_points["sentiment_analysis"],
             "key_points": {
                 "top_words": key_points["top_words"],

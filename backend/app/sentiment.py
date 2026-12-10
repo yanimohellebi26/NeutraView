@@ -1,29 +1,49 @@
-from typing import Dict, List
+from typing import Dict, List, Optional
 from .models import Review, UserProfile
 import re
 from collections import Counter
 
+
+def sentiment_from_rating(rating: Optional[float], scale: float = 10.0) -> Optional[Dict]:
+    """Déduit le sentiment d'une note (sur `scale`) : ≥ 70 % positif, ≤ 40 % négatif.
+
+    La confiance (0-100) croît avec l'écart à la note médiane.
+    """
+    if rating is None or scale <= 0:
+        return None
+    ratio = rating / scale
+    if ratio >= 0.7:
+        sentiment = "positif"
+    elif ratio <= 0.4:
+        sentiment = "négatif"
+    else:
+        sentiment = "neutre"
+    confidence = round(min(abs(ratio - 0.5) * 200, 100.0), 1)
+    return {"sentiment": sentiment, "confidence": confidence}
+
+
 class SentimentAnalyzer:
     def __init__(self):
-        # Mots-clés pour l'analyse de sentiment
+        # Lexique (français + quelques mots anglais pour les avis IMDb)
         self.positive_words = {
             'excellent', 'superbe', 'magnifique', 'génial', 'formidable', 'parfait',
             'merveilleux', 'exceptionnel', 'remarquable', 'brillant', 'fantastique',
             'incroyable', 'extraordinaire', 'sublime', 'impressionnant', 'émouvant',
-            'touchant', 'captivant', 'addictif', 'addictif', 'addictif', 'addictif'
+            'touchant', 'captivant', 'addictif', 'maîtrisé', 'réussi', 'chef',
+            'masterpiece', 'brilliant', 'amazing', 'great', 'stunning', 'outstanding',
         }
-        
+
         self.negative_words = {
             'mauvais', 'nul', 'décevant', 'ennuyeux', 'raté', 'désastreux',
-            'horrible', 'affreux', 'terrible', 'pitoyable', 'désastreux',
-            'déplorable', 'insupportable', 'inintéressant', 'bâclé', 'mal fait',
-            'incohérent', 'confus', 'lent', 'trop long', 'trop court'
+            'horrible', 'affreux', 'terrible', 'pitoyable',
+            'déplorable', 'insupportable', 'inintéressant', 'bâclé',
+            'incohérent', 'confus', 'lent', 'longueurs', 'prétentieux',
+            'boring', 'disappointing', 'awful', 'confusing', 'overrated',
         }
-        
+
         self.neutral_words = {
             'correct', 'moyen', 'passable', 'acceptable', 'standard', 'classique',
             'traditionnel', 'conventionnel', 'habituel', 'ordinaire', 'normal',
-            'classique', 'classique', 'classique', 'classique', 'classique'
         }
 
     def analyze_review(self, review: Review, user_profile: UserProfile = None) -> Dict:
@@ -111,7 +131,7 @@ class SentimentAnalyzer:
             analysis = self.analyze_review(review, user_profile)
             
             detailed_analysis.append({
-                "review_id": review.id,
+                "title": review.title,
                 "author": review.author,
                 "sentiment": analysis["sentiment"],
                 "confidence": analysis["confidence"],

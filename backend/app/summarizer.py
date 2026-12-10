@@ -1,11 +1,19 @@
+"""Résumé abstractif des avis avec T5 (optionnel).
+
+torch et transformers ne sont importés qu'à l'instanciation : le backend tourne
+sans eux (résumé extractif de neutral_summary.py). Pour activer T5 :
+`pip install -r requirements-ml.txt` puis `NEUTRAVIEW_USE_T5=1`.
+"""
 from typing import List, Dict
-from transformers import T5Tokenizer, T5ForConditionalGeneration
 from .models import Review
-import torch
 import re
 
 class ReviewSummarizer:
     def __init__(self, model_name: str = "t5-base"):
+        import torch
+        from transformers import T5Tokenizer, T5ForConditionalGeneration
+
+        self._torch = torch
         self.device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
         self.tokenizer = T5Tokenizer.from_pretrained(model_name)
         self.model = T5ForConditionalGeneration.from_pretrained(model_name).to(self.device)
@@ -53,8 +61,12 @@ class ReviewSummarizer:
 
     def summarize_single_review(self, review: Review) -> str:
         """Génère un résumé pour un seul avis"""
+        return self.summarize_text(review.content)
+
+    def summarize_text(self, raw_text: str) -> str:
+        """Génère un résumé pour un texte brut"""
         # Prétraitement du texte
-        text = self._preprocess_text(review.content)
+        text = self._preprocess_text(raw_text)
         
         # Tokenization
         inputs = self.tokenizer(text, return_tensors="pt", max_length=512, truncation=True).to(self.device)
@@ -107,7 +119,7 @@ class ReviewSummarizer:
             # Génération des résumés pour chaque chunk
             chunk_summaries = []
             for chunk in chunks:
-                chunk_summary = self.summarize_single_review(Review(content=chunk))
+                chunk_summary = self.summarize_text(chunk)
                 chunk_summaries.append(chunk_summary)
             
             # Combinaison des résumés des chunks
