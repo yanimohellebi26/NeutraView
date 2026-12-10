@@ -63,6 +63,12 @@ def test_neutral_summary_majority():
     assert result["summary"].startswith("Les avis sont majoritairement positifs (80 %)")
 
 
+def test_neutral_summary_rounds_half_up_like_the_frontend():
+    reviews = [_review("Superbe.", "positif")] * 5 + [_review("Raté.", "négatif")] * 2 + [_review("Bof.", "neutre")]
+    result = NeutralSummaryGenerator().generate_summary(reviews)
+    assert result["summary"].startswith("Les avis sont majoritairement positifs (63 %)")
+
+
 def test_neutral_summary_without_reviews():
     result = NeutralSummaryGenerator().generate_summary([])
     assert result["summary"].startswith("Aucun avis")

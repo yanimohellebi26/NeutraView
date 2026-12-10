@@ -1,3 +1,4 @@
+import math
 import re
 from collections import Counter, defaultdict
 from typing import Dict, List
@@ -106,7 +107,9 @@ class NeutralSummaryGenerator:
             for label in ("positif", "négatif", "neutre")
         }
         dominant = max(distribution, key=distribution.get)
-        percents = {label: round(share * 100) for label, share in distribution.items()}
+        # Arrondi au demi supérieur, comme Math.round côté frontend (round() de Python
+        # arrondit 62,5 à 62 et le frontend afficherait 63 %)
+        percents = {label: math.floor(share * 100 + 0.5) for label, share in distribution.items()}
 
         if distribution[dominant] >= 0.6:
             summary_parts.append(
