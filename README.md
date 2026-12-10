@@ -8,6 +8,20 @@ partir d'une envie décrite en une phrase.
 
 Backend FastAPI, frontend React (Vite, MUI), LLM OpenAI optionnel, le tout lancé par Docker Compose.
 
+![Recherche « Inception » en mode démo : fiche du film, répartition des sentiments, points partagés par plusieurs avis et mots-clés récurrents](docs/search-inception.png)
+
+<details>
+<summary>Autres écrans : l'histoire sans spoiler, les suggestions</summary>
+
+![Onglet Histoire : présentation sans spoiler (fiche de démo, sans LLM)](docs/story-inception.png)
+
+![Onglet Suggestions : recommandations à partir d'une envie (mode démo, par mots-clés)](docs/suggestions.png)
+
+</details>
+
+Captures du mode démo, sans clé API. Pour les régénérer, l'application étant lancée :
+`cd frontend && npm install --no-save playwright-core && node scripts/screenshots.mjs` (utilise le Chrome installé).
+
 ## Démarrage rapide
 
 ```bash
@@ -105,6 +119,18 @@ eslint et build pour le frontend, puis `docker compose up` suivi d'un parcours c
 Derrière Docker, le frontend appelle l'API sous `/api/...` (proxy nginx).
 
 ## Architecture
+
+```mermaid
+flowchart LR
+    U[Navigateur] -->|/| N[nginx<br/>build React]
+    N -->|/api/*| A[FastAPI]
+    A -->|mode démo| D[(demo_films.json<br/>avis fictifs)]
+    A -->|mode live| S[Scrapers<br/>IMDb, SensCritique]
+    A --> SE[Sentiment<br/>depuis la note]
+    SE --> R[Résumé neutre<br/>extractif]
+    A -.->|si OPENAI_API_KEY| O[OpenAI<br/>histoire, suggestions]
+    A -.->|si NEUTRAVIEW_USE_T5| T[T5<br/>résumé abstractif]
+```
 
 ```
 backend/
