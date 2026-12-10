@@ -1,5 +1,7 @@
 # NeutraView — ce que disent les avis, sans le bruit
 
+[![CI](https://github.com/yanimohellebi26/NeutraView/actions/workflows/ci.yml/badge.svg)](https://github.com/yanimohellebi26/NeutraView/actions/workflows/ci.yml)
+
 Pour un film, NeutraView rassemble les avis, mesure leur répartition (positif, neutre, négatif), extrait les
 points que plusieurs avis partagent et présente l'œuvre sans spoiler. Un assistant propose aussi des œuvres à
 partir d'une envie décrite en une phrase.
@@ -84,6 +86,9 @@ interrogent les vrais sites ; ils sont désactivés par défaut :
 ```bash
 NEUTRAVIEW_LIVE_TESTS=1 pytest -m live
 ```
+
+La CI GitHub Actions ([`ci.yml`](.github/workflows/ci.yml)) enchaîne trois jobs : ruff et pytest pour le backend,
+eslint et build pour le frontend, puis `docker compose up` suivi d'un parcours complet via le proxy nginx.
 
 ## API
 
