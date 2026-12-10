@@ -1,0 +1,3 @@
+# Faux positif : ligne « from transformers import T5Tokenizer, ... » (aucun secret)
+1caec128aac6e34c4675d807cd4223e85575141b:backend/app/summarizer.py:generic-api-key:2
+backend/app/summarizer.py:generic-api-key:2
