@@ -62,7 +62,7 @@ sortie `dist`). Tout hébergeur de fichiers statiques convient.
 | Résumé neutre | Extractif : répartition des sentiments, phrases contenant au moins deux mots partagés par plusieurs avis, mots-clés récurrents | oui |
 | L'histoire sans spoiler | LLM (OpenAI, `gpt-4o-mini` par défaut) avec un prompt structuré en cinq sections | fiche factuelle du catalogue |
 | « Trouve ton histoire » | LLM avec réponse JSON (titre, année, format, plateformes) | correspondance par mots-clés sur le catalogue de démo |
-| Résumé abstractif (optionnel) | T5 (`t5-base`) si `NEUTRAVIEW_USE_T5=1` et `requirements-ml.txt` installé | — |
+| Résumé abstractif (optionnel) | T5 (`t5-base`) si `NEUTRAVIEW_USE_T5=1` et `requirements-ml.txt` installé ; non couvert par les tests (torch absent de la CI) | — |
 
 L'interface indique toujours le mode utilisé (démo ou live, avec ou sans LLM).
 

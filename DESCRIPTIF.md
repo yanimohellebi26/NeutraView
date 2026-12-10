@@ -1,21 +1,36 @@
-# NeutraView — Objective Cultural Reviews Powered by AI
+# NeutraView — What Reviews Say, Without the Noise
 
 ## Description
 
-A full-stack web platform that analyses reviews for films, books, and series to produce a single, bias-free summary. Instead of showing you a star rating manipulated by hype cycles, NeutraView extracts the points most reviewers actually agree on, strips the emotional language, and presents a factual overview of what the work delivers.
+A full-stack web app that analyses the reviews of a film and presents them neutrally: how they split between
+positive, neutral and negative, which points several reviewers share, which keywords keep coming back. It also
+presents the story without spoilers and suggests works from a one-line wish ("Find your story").
 
 ## What it brings
 
-Review aggregators today amplify popularity bias — a film with 10,000 enthusiastic reviews on release week looks better than a quieter masterpiece with 200 thoughtful ones. NeutraView normalises that signal, making it equally useful for well-known blockbusters and overlooked gems. The "Find Your Story" chatbot further personalises discovery by understanding narrative preferences rather than genres.
+A star average hides disagreement and amplifies hype. NeutraView shows the distribution instead of a single score
+and keeps only what several people say, quoted from the reviews themselves.
 
 ## How it works
 
-The FastAPI backend scrapes and fetches reviews from multiple sources, runs them through a BERT-based sentiment classifier, and orchestrates an OpenAI call to generate the neutral summary — with a prompt engineered specifically to avoid spoilers and subjective phrasing. A user profiling module analyses the writing style of past reviews to establish psychological archetypes (demanding critic, enthusiastic fan, etc.) that subtly influence how the summary is balanced. The React + Vite frontend displays results with a sentiment gauge, representative positive and negative quotes, and the full neutral summary.
+- The FastAPI backend gets reviews from an embedded demo catalogue (three films, fictional reviews clearly
+  labelled as such) or, in live mode, from IMDb and SensCritique scrapers. Both sites currently block these
+  scrapers; their parsing is tested on frozen HTML.
+- Each review's sentiment comes from its rating (≥ 70 % of the scale positive, ≤ 40 % negative), with a small
+  lexicon as a fallback.
+- The neutral summary is extractive: sentiment split, sentences containing at least two words shared by several
+  reviews, recurring keywords.
+- With an OpenAI key, an LLM (`gpt-4o-mini` by default) writes the spoiler-free presentation and the
+  recommendations (JSON output). Without a key, the app falls back to the catalogue sheet and keyword matching.
+- The React + Vite + MUI frontend shows the sentiment bar, shared points and reviews. It can also be built as a
+  fully static demo that replays real backend responses.
 
 ## Status
 
-🔄 Core sentiment and summarisation pipeline complete — user profiling module in development.
+Working end to end in demo mode: Docker Compose, pytest suite, JS/Python parity tests, GitHub Actions CI. Live
+scraping is blocked by the sites; an optional T5 abstractive summary exists in the code but is not tested.
 
 ## Tech Stack
 
-`Python` · `FastAPI` · `React` · `Vite` · `BERT` · `Hugging Face Transformers` · `OpenAI API` · `Docker`
+`Python` · `FastAPI` · `Pydantic` · `OpenAI API` · `BeautifulSoup` · `React` · `Vite` · `MUI` · `Docker Compose` ·
+`nginx` · `pytest` · `GitHub Actions`
