@@ -185,3 +185,7 @@ Les deux dépôts sont indépendants et ne partagent pas de code. NeutraView est
 
 `Python` · `FastAPI` · `Pydantic` · `OpenAI API` · `BeautifulSoup` · `aiohttp` · `React` · `Vite` · `MUI` ·
 `Docker Compose` · `nginx` · `pytest` · `ruff` · optionnel : `T5 (transformers, torch)`, `Playwright`
+
+## Licence
+
+[MIT](LICENSE). Les avis du catalogue de démo sont fictifs et ont été rédigés pour ce projet.
