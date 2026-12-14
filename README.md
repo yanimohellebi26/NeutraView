@@ -1,5 +1,8 @@
 # NeutraView — ce que disent les avis, sans le bruit
 
+**Démo en ligne : [neutraview.vercel.app](https://neutraview.vercel.app)** — sans compte ni clé API ; version
+statique qui rejoue les réponses du backend sur les trois films de démo (Inception, Parasite, Amélie).
+
 [![CI](https://github.com/yanimohellebi26/NeutraView/actions/workflows/ci.yml/badge.svg)](https://github.com/yanimohellebi26/NeutraView/actions/workflows/ci.yml)
 
 Pour un film, NeutraView rassemble les avis, mesure leur répartition (positif, neutre, négatif), extrait les
@@ -50,8 +53,9 @@ La recherche de titre et les suggestions par mots-clés sont portées en JavaScr
 test (`npm test`) vérifie qu'elles donnent les mêmes résultats que la version Python, et la CI vérifie que
 l'export est à jour. L'interface signale ce mode (« réponses pré-calculées par le backend »).
 
-Hébergement : `frontend/vercel.json` est prêt (répertoire racine `frontend`, build `npm run build:static`,
-sortie `dist`). Tout hébergeur de fichiers statiques convient.
+Hébergement : cette démo est en ligne sur [neutraview.vercel.app](https://neutraview.vercel.app), déployée
+avec `frontend/vercel.json` (répertoire racine `frontend`, build `npm run build:static`, sortie `dist`). Tout
+hébergeur de fichiers statiques convient.
 
 ## Ce que fait l'application
 
