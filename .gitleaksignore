@@ -1,3 +1,5 @@
 # Faux positif : ligne « from transformers import T5Tokenizer, ... » (aucun secret)
 1caec128aac6e34c4675d807cd4223e85575141b:backend/app/summarizer.py:generic-api-key:2
 backend/app/summarizer.py:generic-api-key:2
+# Même import, déplacé dans ReviewSummarizer.__init__ (import paresseux de torch et transformers)
+1a851c7a27cb13905d129c26273c25d82b1ec581:backend/app/summarizer.py:generic-api-key:14
