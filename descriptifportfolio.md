@@ -1,42 +1,44 @@
-# NeutraView — Objective Cultural Reviews with AI
+# NeutraView — Neutral Film Review Analysis
 
 ## Tagline
-AI platform that neutralizes review bias using BERT sentiment analysis and GPT-powered spoiler-free summaries.
+Shows how a film's reviews split and what several reviewers agree on, with an optional LLM for spoiler-free
+presentations and recommendations.
 
 ## Description
-A full-stack platform that aggregates film, book, and series reviews, runs BERT-based sentiment analysis, and generates neutral, spoiler-free summaries via OpenAI. Features a "Find Your Story" chatbot for narrative-based recommendations, user profiling to detect reviewer archetypes (demanding critic, enthusiast, etc.), and a fully Dockerized deployment.
+Full-stack app (FastAPI, React) that aggregates a film's reviews, derives each review's sentiment from its rating,
+and builds an extractive neutral summary: sentiment split, points shared by several reviews, recurring keywords.
+An optional OpenAI LLM writes a spoiler-free presentation and "Find your story" recommendations. Runs without any
+API key in demo mode (three films, fictional reviews clearly labelled) and as a static demo replaying real
+backend responses.
 
 ## Motivation
-Review aggregators amplify popularity bias. NeutraView normalizes the signal, making obscure masterpieces as discoverable as blockbusters by stripping away social influence.
+A star average hides disagreement and amplifies hype; a distribution and the points people share are more
+informative.
 
 ## Tech Stack
-- **Backend**: Python, FastAPI
-- **Frontend**: React, Vite, MUI (Material UI)
-- **AI/ML**: BERT (Hugging Face Transformers), TextBlob, OpenAI API
-- **DevOps**: Docker Compose, nginx
+- **Backend**: Python, FastAPI, Pydantic, BeautifulSoup, aiohttp
+- **Frontend**: React, Vite, MUI
+- **AI**: OpenAI API (`gpt-4o-mini` by default, optional); optional T5 summary (untested)
+- **DevOps**: Docker Compose, nginx, GitHub Actions
 
 ## Key Features
-- Sentiment analysis (% positive/negative) via BERT/TextBlob on aggregated reviews
-- Neutral summary generation via OpenAI with anti-spoiler prompt engineering
-- "Find Your Story" chatbot: recommends from narrative descriptions
-- User profiling detecting reviewer archetype and cognitive biases
-- Dockerized full-stack deployment with health checks
+- Sentiment split per film (from ratings), shown as a labelled bar
+- Extractive neutral summary: sentences sharing at least two frequent words, recurring keywords
+- Spoiler-free presentation and recommendations via LLM, with offline fallbacks
+- Demo mode and static demo, no key needed
+- IMDb / SensCritique scrapers tested on frozen HTML (both sites currently block them)
 
 ## Skills Demonstrated
-- NLP pipeline design (BERT sentiment + LLM summarization)
-- Full-stack development (React + FastAPI)
-- Docker orchestration with multi-service architecture
-- Prompt engineering for constrained generation (anti-spoiler)
-- User behavior analysis and profiling
+- API design with graceful degradation (LLM optional, failing sources ignored)
+- Prompting for structured JSON output, tested with a mocked client
+- Testable scrapers (pure HTML parsing functions)
+- Full-stack delivery: Docker Compose, CI with a smoke test, static build
 
 ## Category
-`AI/ML` · `NLP` · `Full-Stack` · `Docker`
+`AI/ML` · `NLP` · `Full-Stack`
 
 ## Status
-In Progress
-
-## Complexity
-⭐⭐⭐⭐⭐ Advanced
+Working in demo mode; live scraping blocked by the sites.
 
 ## Links
-- GitHub: https://github.com/yanimohellebi26/NeutraView
+- GitHub: https://github.com/yanimohellebi26/NeutraView (private for now)

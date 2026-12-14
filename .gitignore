@@ -26,9 +26,12 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 
+# === TESTS / LINT ===
+.pytest_cache/
+.ruff_cache/
+
 # === DOCKER ===
 *.pid
-Dockerfile*
 docker-compose.override.yml
 
 # === OS ===

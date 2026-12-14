@@ -1,0 +1,68 @@
+{
+  "_notice": "Avis FICTIFS rédigés pour la démonstration hors ligne de NeutraView. Ce ne sont pas des avis réels d'utilisateurs IMDb ou SensCritique. Les fiches (année, réalisation, synopsis) sont factuelles et sans spoiler.",
+  "films": [
+    {
+      "id": "inception",
+      "title": "Inception",
+      "aliases": ["inception"],
+      "year": 2010,
+      "director": "Christopher Nolan",
+      "genres": ["science-fiction", "thriller", "action"],
+      "tags": ["rêve", "esprit", "casse", "braquage", "temps", "réalité", "complexe", "mystère"],
+      "cast": ["Leonardo DiCaprio", "Joseph Gordon-Levitt", "Elliot Page", "Tom Hardy", "Marion Cotillard"],
+      "synopsis": "Dom Cobb est un voleur d'un genre particulier : il s'introduit dans les rêves pour y dérober des secrets. On lui propose une mission inverse et réputée impossible, l'« inception » : implanter une idée dans l'esprit d'un héritier industriel.",
+      "reviews": [
+        {"author": "spectateur_demo_01", "title": "Vertigineux", "rating": 9, "content": "Un scénario vertigineux qui demande de l'attention du début à la fin. La musique de Hans Zimmer porte chaque scène et les effets visuels restent impressionnants. Un film qui se revoit avec plaisir."},
+        {"author": "spectateur_demo_02", "title": "Le couloir en apesanteur", "rating": 8, "content": "Les effets visuels sont superbes, notamment la séquence du couloir en apesanteur. Le scénario est dense mais maîtrisé. Leonardo DiCaprio est convaincant dans le rôle de Cobb."},
+        {"author": "spectateur_demo_03", "title": "Beaucoup d'explications", "rating": 4, "content": "Beaucoup d'explications et peu d'émotion. Le scénario est trop complexe pour ce qu'il raconte et les personnages restent froids. La musique est en revanche réussie."},
+        {"author": "spectateur_demo_04", "title": "Un chef-d'œuvre", "rating": 10, "content": "Un chef-d'œuvre de science-fiction. Le scénario à plusieurs niveaux de rêve est brillant et la fin fait encore débat. La musique et le montage créent une tension constante."},
+        {"author": "spectateur_demo_05", "title": "Des longueurs", "rating": 6, "content": "Visuellement impressionnant, mais le rythme souffre de longueurs dans la dernière heure. Le scénario reste original et la musique efficace."},
+        {"author": "spectateur_demo_06", "title": "Prétentieux", "rating": 3, "content": "Prétentieux et confus. Les dialogues passent leur temps à expliquer les règles du rêve au lieu de raconter une histoire. Les effets visuels ne suffisent pas."},
+        {"author": "spectateur_demo_07", "title": "Un montage remarquable", "rating": 9, "content": "Le casting est excellent et chaque niveau de rêve a son propre rythme. Le montage parallèle de la dernière heure est remarquable. Une musique qui reste en tête."},
+        {"author": "spectateur_demo_08", "title": "Exigeant", "rating": 7, "content": "Un film exigeant qui récompense l'attention. Les personnages secondaires manquent d'épaisseur, mais le scénario et les effets visuels compensent largement."}
+      ]
+    },
+    {
+      "id": "parasite",
+      "title": "Parasite",
+      "aliases": ["parasite", "gisaengchung", "기생충"],
+      "year": 2019,
+      "director": "Bong Joon-ho",
+      "genres": ["thriller", "drame", "comédie noire"],
+      "tags": ["satire", "famille", "inégalités", "classes sociales", "corée", "maison", "huis clos"],
+      "cast": ["Song Kang-ho", "Choi Woo-shik", "Park So-dam", "Cho Yeo-jeong", "Lee Sun-kyun"],
+      "synopsis": "Dans un sous-sol de Séoul, la famille Kim vit de petits boulots. Lorsque le fils décroche un poste de professeur particulier chez les Park, une famille aisée, les Kim imaginent un moyen de s'introduire tour à tour dans cette maison d'architecte.",
+      "reviews": [
+        {"author": "spectateur_demo_09", "title": "Une satire précise", "rating": 10, "content": "Une satire sociale d'une précision remarquable. Le scénario change de ton sans jamais perdre le spectateur et la mise en scène utilise chaque escalier de la maison. Les acteurs sont excellents."},
+        {"author": "spectateur_demo_10", "title": "Trois genres en un", "rating": 9, "content": "Bong Joon-ho mélange comédie, thriller et drame avec une maîtrise impressionnante. La maison devient un personnage à part entière. Le scénario est d'une grande intelligence."},
+        {"author": "spectateur_demo_11", "title": "Drôle puis glaçant", "rating": 8, "content": "Drôle puis glaçant. La mise en scène est précise et les acteurs, la famille Kim en tête, sont formidables. Le propos sur les inégalités sociales est clair sans être lourd."},
+        {"author": "spectateur_demo_12", "title": "Un dernier acte forcé", "rating": 5, "content": "Bien réalisé, mais le dernier acte bascule dans une violence qui m'a semblé forcée. Le scénario de la première partie est pourtant brillant."},
+        {"author": "spectateur_demo_13", "title": "Rire et réfléchir", "rating": 9, "content": "Un film qui fait rire et réfléchir sur les inégalités sociales. La photographie et la mise en scène sont superbes. Le scénario ne laisse aucun temps mort."},
+        {"author": "spectateur_demo_14", "title": "Trop appuyé", "rating": 4, "content": "Trop de symboles appuyés et une fin décevante. Les acteurs sont bons, mais le scénario force le trait sur le message social."},
+        {"author": "spectateur_demo_15", "title": "La pluie et les escaliers", "rating": 8, "content": "Le rythme est parfait pendant deux heures. La maison, la pluie et les escaliers racontent la différence de classe mieux que les dialogues. Une mise en scène remarquable."},
+        {"author": "spectateur_demo_16", "title": "Efficace", "rating": 7, "content": "Un thriller social efficace, avec des acteurs justes. Quelques facilités de scénario, mais l'ensemble reste captivant."}
+      ]
+    },
+    {
+      "id": "amelie",
+      "title": "Le Fabuleux Destin d'Amélie Poulain",
+      "aliases": ["amelie", "amélie", "amelie poulain", "amélie poulain", "le fabuleux destin d'amélie poulain", "le fabuleux destin d'amelie poulain"],
+      "year": 2001,
+      "director": "Jean-Pierre Jeunet",
+      "genres": ["comédie", "romance"],
+      "tags": ["poétique", "paris", "montmartre", "conte", "feel-good", "fantaisie", "solitude"],
+      "cast": ["Audrey Tautou", "Mathieu Kassovitz", "Rufus", "Yolande Moreau"],
+      "synopsis": "À Montmartre, Amélie Poulain, serveuse discrète au café des Deux Moulins, découvre une boîte à souvenirs cachée dans son appartement. Elle décide de retrouver son propriétaire, puis de se mêler en secret de la vie des gens qui l'entourent.",
+      "reviews": [
+        {"author": "spectateur_demo_17", "title": "Un conte poétique", "rating": 9, "content": "Un conte poétique dans un Montmartre rêvé. La musique de Yann Tiersen accompagne parfaitement l'univers coloré du film. Audrey Tautou est lumineuse."},
+        {"author": "spectateur_demo_18", "title": "Les petits détails", "rating": 8, "content": "Les couleurs, la musique et les petits détails du quotidien rendent ce film unique. Le scénario est léger mais touchant."},
+        {"author": "spectateur_demo_19", "title": "Trop mièvre", "rating": 3, "content": "Trop mièvre pour moi. L'image de Paris fait carte postale et les personnages secondaires sont des caricatures. La musique est jolie, mais le film est ennuyeux."},
+        {"author": "spectateur_demo_20", "title": "Un film qui donne le sourire", "rating": 10, "content": "Un film qui donne le sourire. La mise en scène inventive, la musique et Audrey Tautou forment un ensemble merveilleux."},
+        {"author": "spectateur_demo_21", "title": "Un rythme qui s'essouffle", "rating": 6, "content": "Visuellement soigné et plein d'idées, mais le rythme s'essouffle dans la seconde moitié. La musique reste superbe."},
+        {"author": "spectateur_demo_22", "title": "Trop appuyé", "rating": 4, "content": "Le style visuel de Jeunet est reconnaissable, mais tout est trop appuyé. Les personnages manquent de nuances et le scénario tourne en rond."},
+        {"author": "spectateur_demo_23", "title": "Des personnages attachants", "rating": 9, "content": "Chaque personnage secondaire a ses petites manies et cela rend le film touchant. La photographie aux tons verts et rouges est magnifique."},
+        {"author": "spectateur_demo_24", "title": "Un classique charmant", "rating": 7, "content": "Un classique du cinéma français, charmant et original. Certains trouveront le ton mièvre, mais la musique et la mise en scène emportent l'adhésion."}
+      ]
+    }
+  ]
+}

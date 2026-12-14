@@ -1,32 +1,81 @@
-import { useState } from 'react';
-import { Container, Box, Tabs, Tab, Paper } from '@mui/material';
+import { useEffect, useState } from 'react';
+import {
+  Alert,
+  Box,
+  Button,
+  Card,
+  CardContent,
+  Chip,
+  CircularProgress,
+  Container,
+  Paper,
+  Tab,
+  Tabs,
+  Typography,
+} from '@mui/material';
 import SearchBar from './components/SearchBar';
 import ReviewResult from './components/ReviewResult';
+import NeutralSummary from './components/NeutralSummary';
 import StorySummary from './components/StorySummary';
 import SuggestionChat from './components/SuggestionChat';
-import { fetchReviewData, fetchStorySummary } from './api/reviewApi';
+import { fetchDemoFilms, fetchReviewData, fetchStatus, fetchStorySummary } from './api/reviewApi';
 import { fetchSuggestions } from './api/suggestApi';
 
+function FilmCard({ film }) {
+  return (
+    <Card variant="outlined" sx={{ mb: 3 }}>
+      <CardContent>
+        <Typography variant="h4" component="h2">
+          {film.title}{' '}
+          <Typography component="span" variant="h5" color="text.secondary">
+            ({film.year})
+          </Typography>
+        </Typography>
+        <Typography variant="body2" color="text.secondary" gutterBottom>
+          Réalisation : {film.director}
+        </Typography>
+        <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap', my: 1 }}>
+          {film.genres.map((genre) => (
+            <Chip key={genre} label={genre} size="small" />
+          ))}
+        </Box>
+        <Typography variant="body1">{film.synopsis}</Typography>
+      </CardContent>
+    </Card>
+  );
+}
+
 function App() {
+  const [status, setStatus] = useState(null);
+  const [demoFilms, setDemoFilms] = useState([]);
   const [activeTab, setActiveTab] = useState(0);
-  const [searchQuery, setSearchQuery] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [results, setResults] = useState(null);
   const [storySummary, setStorySummary] = useState(null);
-  const [suggestions, setSuggestions] = useState(null);
+
+  useEffect(() => {
+    fetchStatus()
+      .then((data) => {
+        setStatus(data);
+        if (data.mode === 'demo') {
+          return fetchDemoFilms().then((films) => setDemoFilms(films.films));
+        }
+        return null;
+      })
+      .catch(() => setError("Le backend ne répond pas. Est-il lancé sur le port 8000 ?"));
+  }, []);
 
   const handleSearch = async (query) => {
     setLoading(true);
     setError(null);
-    setSearchQuery(query);
-    
+    setStorySummary(null);
+    setActiveTab(0);
     try {
-      const data = await fetchReviewData(query);
-      setResults(data);
+      setResults(await fetchReviewData(query));
     } catch (err) {
-      setError('Une erreur est survenue lors de la recherche.');
-      console.error(err);
+      setResults(null);
+      setError(err.message);
     } finally {
       setLoading(false);
     }
@@ -35,93 +84,124 @@ function App() {
   const handleGetSummary = async () => {
     setLoading(true);
     setError(null);
-    
     try {
-      const data = await fetchStorySummary(searchQuery);
-      setStorySummary(data);
+      const title = results.film?.title || results.query;
+      setStorySummary(await fetchStorySummary(title));
     } catch (err) {
-      setError('Une erreur est survenue lors de la récupération du résumé.');
-      console.error(err);
+      setError(err.message);
     } finally {
       setLoading(false);
     }
   };
 
-  const handleGetSuggestions = async (prompt) => {
-    setLoading(true);
-    setError(null);
-    
-    try {
-      const data = await fetchSuggestions(prompt, {
-        favorite_genres: ['Action', 'Science-fiction'],
-        available_platforms: ['Netflix', 'Amazon Prime'],
-        recent_watched: ['Inception', 'The Matrix']
-      });
-      setSuggestions(data);
-    } catch (err) {
-      setError('Une erreur est survenue lors de la récupération des suggestions.');
-      console.error(err);
-    } finally {
-      setLoading(false);
-    }
-  };
+  const handleGetSuggestions = (prompt) => fetchSuggestions(prompt);
 
   return (
-    <Container maxWidth="lg">
-      <Box sx={{ my: 4 }}>
-        <h1 className="text-3xl font-bold mb-6">NeutraView</h1>
-        
-        <SearchBar onSearch={handleSearch} loading={loading} />
-        
-        {error && (
-          <Paper elevation={3} sx={{ p: 2, mb: 2, bgcolor: 'error.light', color: 'error.contrastText' }}>
-            {error}
-          </Paper>
-        )}
-
-        <Paper elevation={3} sx={{ mb: 2 }}>
-          <Tabs
-            value={activeTab}
-            onChange={(_, newValue) => setActiveTab(newValue)}
-            aria-label="basic tabs example"
-          >
-            <Tab label="Avis" />
-            <Tab label="Résumé" />
-            <Tab label="Suggestions" />
-          </Tabs>
-        </Paper>
-
-        {activeTab === 0 && results && (
-          <Box>
-            {results.reviews.map((review, index) => (
-              <ReviewResult key={index} review={review} />
-            ))}
-          </Box>
-        )}
-
-        {activeTab === 1 && (
-          <Box>
-            {storySummary ? (
-              <StorySummary summary={storySummary} />
+    <Container maxWidth="md" sx={{ py: 4 }}>
+      <Box sx={{ mb: 3 }}>
+        <Typography variant="h3" component="h1" sx={{ fontWeight: 700 }}>
+          NeutraView
+        </Typography>
+        <Typography variant="subtitle1" color="text.secondary">
+          Ce que disent les avis, sans le bruit : répartition des sentiments, points récurrents et résumé
+          neutre.
+        </Typography>
+        {status && (
+          <Box sx={{ display: 'flex', gap: 1, mt: 1 }}>
+            <Chip size="small" label={status.mode === 'demo' ? 'Mode démo' : 'Mode live (scraping)'} />
+            {status.static ? (
+              <Chip size="small" variant="outlined" label="Démo statique : réponses pré-calculées par le backend" />
             ) : (
-              <Paper elevation={3} sx={{ p: 2, textAlign: 'center' }}>
-                <button
-                  onClick={handleGetSummary}
-                  disabled={loading || !searchQuery}
-                  className="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600 disabled:bg-gray-400"
-                >
-                  {loading ? 'Génération...' : 'Générer le résumé'}
-                </button>
-              </Paper>
+              <Chip
+                size="small"
+                variant="outlined"
+                label={status.llm ? `LLM : ${status.llm_model}` : 'Sans LLM (pas de clé API)'}
+              />
             )}
           </Box>
         )}
+      </Box>
 
-        {activeTab === 2 && (
-          <Box sx={{ height: '70vh' }}>
-            <SuggestionChat onSendMessage={handleGetSuggestions} />
-          </Box>
-        )}
+      <SearchBar onSearch={handleSearch} loading={loading} />
+
+      {demoFilms.length > 0 && (
+        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, flexWrap: 'wrap', mb: 3 }}>
+          <Typography variant="body2" color="text.secondary">
+            Catalogue de démo :
+          </Typography>
+          {demoFilms.map((film) => (
+            <Chip
+              key={film.id}
+              label={film.title}
+              onClick={() => handleSearch(film.title)}
+              disabled={loading}
+              clickable
+            />
+          ))}
+        </Box>
+      )}
+
+      {error && (
+        <Alert severity="error" sx={{ mb: 2 }}>
+          {error}
+        </Alert>
+      )}
+
+      <Paper variant="outlined" sx={{ mb: 3 }}>
+        <Tabs value={activeTab} onChange={(_, value) => setActiveTab(value)} aria-label="Sections">
+          <Tab label="Avis" />
+          <Tab label="Histoire" disabled={!results} />
+          <Tab label="Suggestions" />
+        </Tabs>
+      </Paper>
+
+      {loading && activeTab !== 2 && (
+        <Box sx={{ display: 'flex', justifyContent: 'center', my: 4 }}>
+          <CircularProgress />
+        </Box>
+      )}
+
+      {activeTab === 0 && results && !loading && (
+        <Box>
+          {results.film && <FilmCard film={results.film} />}
+          {results.notice && (
+            <Alert severity="info" sx={{ mb: 3 }}>
+              {results.notice}
+            </Alert>
+          )}
+          <NeutralSummary summary={results.neutral_summary} total={results.total} />
+          <Typography variant="h5" component="h2" sx={{ mb: 2 }}>
+            Les {results.total} avis
+          </Typography>
+          {results.reviews.map((review, index) => (
+            <ReviewResult key={`${review.author}-${index}`} review={review} />
+          ))}
+        </Box>
+      )}
+
+      {activeTab === 0 && !results && !loading && !error && (
+        <Typography color="text.secondary" sx={{ textAlign: 'center', my: 4 }}>
+          Cherchez un titre pour voir l'analyse de ses avis.
+        </Typography>
+      )}
+
+      {activeTab === 1 && results && !loading && (
+        <Box>
+          {storySummary ? (
+            <StorySummary summary={storySummary} />
+          ) : (
+            <Paper variant="outlined" sx={{ p: 3, textAlign: 'center' }}>
+              <Button variant="contained" onClick={handleGetSummary} disabled={loading}>
+                Présenter l'histoire sans spoiler
+              </Button>
+            </Paper>
+          )}
+        </Box>
+      )}
+
+      {/* Toujours monté pour conserver l'historique de la conversation entre les onglets */}
+      <Box sx={{ height: '70vh', display: activeTab === 2 ? 'block' : 'none' }}>
+        <SuggestionChat onSendMessage={handleGetSuggestions} />
       </Box>
     </Container>
   );

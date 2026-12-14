@@ -1,16 +1,22 @@
-from pydantic import BaseModel
 from typing import List, Optional
-from datetime import datetime
+
+from pydantic import BaseModel
+
 
 class Review(BaseModel):
-    title: str
-    content: str
-    source: str
-    date: datetime
-    url: str
-    sentiment: str
-    confidence: float
-    author: str
+    """Avis utilisateur, quelle que soit la source (IMDb, SensCritique, Babelio, démo)."""
+
+    title: str = "Avis sans titre"
+    content: str = ""
+    author: str = "Anonyme"
+    source: str = "inconnue"
+    date: Optional[str] = None
+    url: Optional[str] = None
+    rating: Optional[float] = None
+    rating_scale: float = 10.0
+    sentiment: str = "neutre"
+    confidence: float = 0.0
+
 
 class UserProfile(BaseModel):
     username: str
@@ -22,13 +28,9 @@ class UserProfile(BaseModel):
     review_history: List[Review]
     personality_traits: dict
 
-class SearchResult(BaseModel):
-    reviews: List[Review]
-    total_count: int
-    query: str
-    execution_time: float
 
-class SearchRequest(BaseModel):
-    query: str
-    max_results: Optional[int] = 10
-    min_confidence: Optional[float] = 0.5
+class SuggestionRequest(BaseModel):
+    prompt: str
+    favorite_genres: List[str] = []
+    available_platforms: List[str] = []
+    recent_watched: List[str] = []

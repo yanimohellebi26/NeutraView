@@ -1,37 +1,22 @@
-export async function fetchReviewData(query) {
-    try {
-      const response = await fetch(`http://localhost:8000/search/${query}`);
-      
-      if (!response.ok) {
-        throw new Error(`Erreur API : ${response.status}`);
-      }
-      
-      const data = await response.json();
-      return data;
-    } catch (error) {
-      console.error("Erreur lors de la récupération des avis :", error);
-      throw error;
-    }
+import { apiRequest } from './client';
+
+export function fetchStatus() {
+  return apiRequest('/');
 }
 
-export async function fetchStorySummary(title, context = {}) {
-    try {
-      const queryParams = new URLSearchParams();
-      if (context.year) queryParams.append('year', context.year);
-      if (context.director) queryParams.append('director', context.director);
-      if (context.genre) queryParams.append('genre', context.genre);
-
-      const response = await fetch(`http://localhost:8000/story/${title}?${queryParams.toString()}`);
-      
-      if (!response.ok) {
-        throw new Error(`Erreur API : ${response.status}`);
-      }
-      
-      const data = await response.json();
-      return data;
-    } catch (error) {
-      console.error("Erreur lors de la récupération du résumé :", error);
-      throw error;
-    }
+export function fetchDemoFilms() {
+  return apiRequest('/films');
 }
-  
+
+export function fetchReviewData(query) {
+  return apiRequest(`/search/${encodeURIComponent(query)}`);
+}
+
+export function fetchStorySummary(title, context = {}) {
+  const params = new URLSearchParams();
+  if (context.year) params.append('year', context.year);
+  if (context.director) params.append('director', context.director);
+  if (context.genre) params.append('genre', context.genre);
+  const suffix = params.toString() ? `?${params}` : '';
+  return apiRequest(`/story/${encodeURIComponent(title)}${suffix}`);
+}

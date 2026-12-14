@@ -1,30 +1,39 @@
-from typing import Dict, Optional
-import openai
 from datetime import datetime
+from typing import Dict, Optional
+
+from openai import AsyncOpenAI
+
 
 class StorySummarizer:
-    def __init__(self, api_key: str):
-        """Initialise le générateur de résumés avec la clé API OpenAI"""
-        openai.api_key = api_key
-        self.model = "gpt-4"  # Utilisation de GPT-4 pour des résumés plus qualitatifs
+    def __init__(self, api_key: Optional[str], model: str = "gpt-4o-mini"):
+        """Initialise le générateur de résumés ; sans clé, `available` vaut False."""
+        self.client = AsyncOpenAI(api_key=api_key) if api_key else None
+        self.model = model
+
+    @property
+    def available(self) -> bool:
+        return self.client is not None
 
     async def generate_summary(self, title: str, additional_context: Optional[Dict] = None) -> Dict:
         """
         Génère un résumé complet de l'histoire sans spoilers
-        
+
         Args:
             title: Le titre du film/série
             additional_context: Informations supplémentaires optionnelles (année, réalisateur, etc.)
-            
+
         Returns:
             Un dictionnaire contenant les différentes sections du résumé
         """
+        if not self.available:
+            return {"error": "OPENAI_API_KEY absente : résumé LLM indisponible"}
+
         try:
             # Construction du prompt
             prompt = self._build_prompt(title, additional_context)
-            
+
             # Appel à l'API OpenAI
-            response = await openai.ChatCompletion.acreate(
+            response = await self.client.chat.completions.create(
                 model=self.model,
                 messages=[
                     {"role": "system", "content": "Tu es un expert en analyse cinématographique et littéraire. "
@@ -35,11 +44,14 @@ class StorySummarizer:
                 temperature=0.7,
                 max_tokens=1000
             )
-            
+
             # Extraction et structuration de la réponse
-            summary_text = response.choices[0].message.content
-            return self._structure_summary(summary_text)
-            
+            summary_text = response.choices[0].message.content or ""
+            summary = self._structure_summary(summary_text)
+            summary["mode"] = "llm"
+            summary["model"] = self.model
+            return summary
+
         except Exception as e:
             print(f"Erreur lors de la génération du résumé: {str(e)}")
             return {
@@ -60,7 +72,7 @@ class StorySummarizer:
                 context_parts.append(f"de genre {additional_context['genre']}")
             if context_parts:
                 context_str = f" ({', '.join(context_parts)})"
-        
+
         return f"""Génère un résumé complet et engageant pour {title}{context_str} en suivant cette structure :
 
 1. Résumé général (sans spoilers) :
@@ -104,14 +116,14 @@ Le résumé doit être :
             "additional_info": "",
             "generated_at": datetime.now().isoformat()
         }
-        
+
         # Découpage du texte en sections
         current_section = None
         for line in summary_text.split('\n'):
             line = line.strip()
             if not line:
                 continue
-                
+
             # Détection des titres de section
             if line.startswith('1.') or "Résumé général" in line:
                 current_section = "general_summary"
@@ -128,5 +140,5 @@ Le résumé doit être :
                 if sections[current_section]:
                     sections[current_section] += "\n"
                 sections[current_section] += line
-        
+
         return sections
