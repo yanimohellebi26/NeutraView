@@ -35,23 +35,354 @@
  },
  "mode": "demo",
  "neutral_summary": {
+  "classified_count": 8,
   "dominant_sentiment": "positif",
   "key_points": {
-   "relevant_sentences": [
-    "Le scénario change de ton sans jamais perdre le spectateur et la mise en scène utilise chaque escalier de la maison.",
-    "La mise en scène est précise et les acteurs, la famille Kim en tête, sont formidables.",
-    "Les acteurs sont bons, mais le scénario force le trait sur le message social.",
-    "Une mise en scène remarquable.",
-    "Un thriller social efficace, avec des acteurs justes.",
-    "Le propos sur les inégalités sociales est clair sans être lourd.",
-    "Un film qui fait rire et réfléchir sur les inégalités sociales.",
-    "La photographie et la mise en scène sont superbes."
+   "shared_points": [
+    {
+     "aspect": "Scénario",
+     "favorable_count": 4,
+     "favorable_quotes": [
+      {
+       "author": "spectateur_demo_09",
+       "rating": 10.0,
+       "rating_scale": 10.0,
+       "sentences": [
+        "Le scénario change de ton sans jamais perdre le spectateur et la mise en scène utilise chaque escalier de la maison."
+       ],
+       "source": "Démo (avis fictifs)"
+      },
+      {
+       "author": "spectateur_demo_10",
+       "rating": 9.0,
+       "rating_scale": 10.0,
+       "sentences": [
+        "Le scénario est d'une grande intelligence."
+       ],
+       "source": "Démo (avis fictifs)"
+      },
+      {
+       "author": "spectateur_demo_12",
+       "rating": 5.0,
+       "rating_scale": 10.0,
+       "sentences": [
+        "Le scénario de la première partie est pourtant brillant."
+       ],
+       "source": "Démo (avis fictifs)"
+      },
+      {
+       "author": "spectateur_demo_13",
+       "rating": 9.0,
+       "rating_scale": 10.0,
+       "sentences": [
+        "Le scénario ne laisse aucun temps mort."
+       ],
+       "source": "Démo (avis fictifs)"
+      }
+     ],
+     "judgement": "favorable",
+     "unfavorable_count": 2,
+     "unfavorable_quotes": [
+      {
+       "author": "spectateur_demo_14",
+       "rating": 4.0,
+       "rating_scale": 10.0,
+       "sentences": [
+        "Les acteurs sont bons, mais le scénario force le trait sur le message social."
+       ],
+       "source": "Démo (avis fictifs)"
+      },
+      {
+       "author": "spectateur_demo_16",
+       "rating": 7.0,
+       "rating_scale": 10.0,
+       "sentences": [
+        "Quelques facilités de scénario, mais l'ensemble reste captivant."
+       ],
+       "source": "Démo (avis fictifs)"
+      }
+     ]
+    },
+    {
+     "aspect": "Mise en scène",
+     "favorable_count": 4,
+     "favorable_quotes": [
+      {
+       "author": "spectateur_demo_11",
+       "rating": 8.0,
+       "rating_scale": 10.0,
+       "sentences": [
+        "La mise en scène est précise et les acteurs, la famille Kim en tête, sont formidables."
+       ],
+       "source": "Démo (avis fictifs)"
+      },
+      {
+       "author": "spectateur_demo_12",
+       "rating": 5.0,
+       "rating_scale": 10.0,
+       "sentences": [
+        "Bien réalisé, mais le dernier acte bascule dans une violence qui m'a semblé forcée."
+       ],
+       "source": "Démo (avis fictifs)"
+      },
+      {
+       "author": "spectateur_demo_13",
+       "rating": 9.0,
+       "rating_scale": 10.0,
+       "sentences": [
+        "La photographie et la mise en scène sont superbes."
+       ],
+       "source": "Démo (avis fictifs)"
+      },
+      {
+       "author": "spectateur_demo_15",
+       "rating": 8.0,
+       "rating_scale": 10.0,
+       "sentences": [
+        "Une mise en scène remarquable."
+       ],
+       "source": "Démo (avis fictifs)"
+      }
+     ],
+     "judgement": "favorable",
+     "unfavorable_count": 0,
+     "unfavorable_quotes": []
+    },
+    {
+     "aspect": "Interprétation",
+     "favorable_count": 4,
+     "favorable_quotes": [
+      {
+       "author": "spectateur_demo_09",
+       "rating": 10.0,
+       "rating_scale": 10.0,
+       "sentences": [
+        "Les acteurs sont excellents."
+       ],
+       "source": "Démo (avis fictifs)"
+      },
+      {
+       "author": "spectateur_demo_11",
+       "rating": 8.0,
+       "rating_scale": 10.0,
+       "sentences": [
+        "La mise en scène est précise et les acteurs, la famille Kim en tête, sont formidables."
+       ],
+       "source": "Démo (avis fictifs)"
+      },
+      {
+       "author": "spectateur_demo_14",
+       "rating": 4.0,
+       "rating_scale": 10.0,
+       "sentences": [
+        "Les acteurs sont bons, mais le scénario force le trait sur le message social."
+       ],
+       "source": "Démo (avis fictifs)"
+      },
+      {
+       "author": "spectateur_demo_16",
+       "rating": 7.0,
+       "rating_scale": 10.0,
+       "sentences": [
+        "Un thriller social efficace, avec des acteurs justes."
+       ],
+       "source": "Démo (avis fictifs)"
+      }
+     ],
+     "judgement": "favorable",
+     "unfavorable_count": 0,
+     "unfavorable_quotes": []
+    },
+    {
+     "aspect": "Rythme",
+     "favorable_count": 2,
+     "favorable_quotes": [
+      {
+       "author": "spectateur_demo_13",
+       "rating": 9.0,
+       "rating_scale": 10.0,
+       "sentences": [
+        "Le scénario ne laisse aucun temps mort."
+       ],
+       "source": "Démo (avis fictifs)"
+      },
+      {
+       "author": "spectateur_demo_15",
+       "rating": 8.0,
+       "rating_scale": 10.0,
+       "sentences": [
+        "Le rythme est parfait pendant deux heures."
+       ],
+       "source": "Démo (avis fictifs)"
+      }
+     ],
+     "judgement": "favorable",
+     "unfavorable_count": 0,
+     "unfavorable_quotes": []
+    },
+    {
+     "aspect": "Propos",
+     "favorable_count": 2,
+     "favorable_quotes": [
+      {
+       "author": "spectateur_demo_09",
+       "rating": 10.0,
+       "rating_scale": 10.0,
+       "sentences": [
+        "Une satire précise",
+        "Une satire sociale d'une précision remarquable."
+       ],
+       "source": "Démo (avis fictifs)"
+      },
+      {
+       "author": "spectateur_demo_11",
+       "rating": 8.0,
+       "rating_scale": 10.0,
+       "sentences": [
+        "Le propos sur les inégalités sociales est clair sans être lourd."
+       ],
+       "source": "Démo (avis fictifs)"
+      }
+     ],
+     "judgement": "favorable",
+     "unfavorable_count": 1,
+     "unfavorable_quotes": [
+      {
+       "author": "spectateur_demo_14",
+       "rating": 4.0,
+       "rating_scale": 10.0,
+       "sentences": [
+        "Trop de symboles appuyés et une fin décevante.",
+        "Les acteurs sont bons, mais le scénario force le trait sur le message social."
+       ],
+       "source": "Démo (avis fictifs)"
+      }
+     ]
+    },
+    {
+     "aspect": "Humour",
+     "favorable_count": 2,
+     "favorable_quotes": [
+      {
+       "author": "spectateur_demo_11",
+       "rating": 8.0,
+       "rating_scale": 10.0,
+       "sentences": [
+        "Drôle puis glaçant."
+       ],
+       "source": "Démo (avis fictifs)"
+      },
+      {
+       "author": "spectateur_demo_13",
+       "rating": 9.0,
+       "rating_scale": 10.0,
+       "sentences": [
+        "Un film qui fait rire et réfléchir sur les inégalités sociales."
+       ],
+       "source": "Démo (avis fictifs)"
+      }
+     ],
+     "judgement": "favorable",
+     "unfavorable_count": 0,
+     "unfavorable_quotes": []
+    },
+    {
+     "aspect": "Scénario",
+     "favorable_count": 4,
+     "favorable_quotes": [
+      {
+       "author": "spectateur_demo_09",
+       "rating": 10.0,
+       "rating_scale": 10.0,
+       "sentences": [
+        "Le scénario change de ton sans jamais perdre le spectateur et la mise en scène utilise chaque escalier de la maison."
+       ],
+       "source": "Démo (avis fictifs)"
+      },
+      {
+       "author": "spectateur_demo_10",
+       "rating": 9.0,
+       "rating_scale": 10.0,
+       "sentences": [
+        "Le scénario est d'une grande intelligence."
+       ],
+       "source": "Démo (avis fictifs)"
+      },
+      {
+       "author": "spectateur_demo_12",
+       "rating": 5.0,
+       "rating_scale": 10.0,
+       "sentences": [
+        "Le scénario de la première partie est pourtant brillant."
+       ],
+       "source": "Démo (avis fictifs)"
+      },
+      {
+       "author": "spectateur_demo_13",
+       "rating": 9.0,
+       "rating_scale": 10.0,
+       "sentences": [
+        "Le scénario ne laisse aucun temps mort."
+       ],
+       "source": "Démo (avis fictifs)"
+      }
+     ],
+     "judgement": "défavorable",
+     "unfavorable_count": 2,
+     "unfavorable_quotes": [
+      {
+       "author": "spectateur_demo_14",
+       "rating": 4.0,
+       "rating_scale": 10.0,
+       "sentences": [
+        "Les acteurs sont bons, mais le scénario force le trait sur le message social."
+       ],
+       "source": "Démo (avis fictifs)"
+      },
+      {
+       "author": "spectateur_demo_16",
+       "rating": 7.0,
+       "rating_scale": 10.0,
+       "sentences": [
+        "Quelques facilités de scénario, mais l'ensemble reste captivant."
+       ],
+       "source": "Démo (avis fictifs)"
+      }
+     ]
+    },
+    {
+     "aspect": "Fin",
+     "favorable_count": 0,
+     "favorable_quotes": [],
+     "judgement": "défavorable",
+     "unfavorable_count": 2,
+     "unfavorable_quotes": [
+      {
+       "author": "spectateur_demo_12",
+       "rating": 5.0,
+       "rating_scale": 10.0,
+       "sentences": [
+        "Un dernier acte forcé",
+        "Bien réalisé, mais le dernier acte bascule dans une violence qui m'a semblé forcée."
+       ],
+       "source": "Démo (avis fictifs)"
+      },
+      {
+       "author": "spectateur_demo_14",
+       "rating": 4.0,
+       "rating_scale": 10.0,
+       "sentences": [
+        "Trop de symboles appuyés et une fin décevante."
+       ],
+       "source": "Démo (avis fictifs)"
+      }
+     ]
+    }
    ],
    "top_words": [
     "scénario",
     "acteurs",
-    "mise",
-    "scène",
+    "mise en scène",
     "maison",
     "inégalités",
     "remarquable",
@@ -60,111 +391,17 @@
     "thriller"
    ]
   },
-  "sentiment_analysis": {
-   "confidence": 0.5,
-   "detailed_analysis": [
-    {
-     "author": "spectateur_demo_09",
-     "confidence": 1.0,
-     "scores": {
-      "neutre": 0.0,
-      "négatif": 0.0,
-      "positif": 1.0
-     },
-     "sentiment": "positif",
-     "title": "Une satire précise"
-    },
-    {
-     "author": "spectateur_demo_10",
-     "confidence": 0.0,
-     "scores": {
-      "neutre": 1.0,
-      "négatif": 0.0,
-      "positif": 0.0
-     },
-     "sentiment": "neutre",
-     "title": "Trois genres en un"
-    },
-    {
-     "author": "spectateur_demo_11",
-     "confidence": 0.0,
-     "scores": {
-      "neutre": 1.0,
-      "négatif": 0.0,
-      "positif": 0.0
-     },
-     "sentiment": "neutre",
-     "title": "Drôle puis glaçant"
-    },
-    {
-     "author": "spectateur_demo_12",
-     "confidence": 1.0,
-     "scores": {
-      "neutre": 0.0,
-      "négatif": 0.0,
-      "positif": 1.0
-     },
-     "sentiment": "positif",
-     "title": "Un dernier acte forcé"
-    },
-    {
-     "author": "spectateur_demo_13",
-     "confidence": 0.0,
-     "scores": {
-      "neutre": 1.0,
-      "négatif": 0.0,
-      "positif": 0.0
-     },
-     "sentiment": "neutre",
-     "title": "Rire et réfléchir"
-    },
-    {
-     "author": "spectateur_demo_14",
-     "confidence": 0.0,
-     "scores": {
-      "neutre": 1.0,
-      "négatif": 0.0,
-      "positif": 0.0
-     },
-     "sentiment": "neutre",
-     "title": "Trop appuyé"
-    },
-    {
-     "author": "spectateur_demo_15",
-     "confidence": 1.0,
-     "scores": {
-      "neutre": 0.0,
-      "négatif": 0.0,
-      "positif": 1.0
-     },
-     "sentiment": "positif",
-     "title": "La pluie et les escaliers"
-    },
-    {
-     "author": "spectateur_demo_16",
-     "confidence": 1.0,
-     "scores": {
-      "neutre": 0.0,
-      "négatif": 0.0,
-      "positif": 1.0
-     },
-     "sentiment": "positif",
-     "title": "Efficace"
-    }
-   ],
-   "overall_sentiment": "positif",
-   "sentiment_distribution": {
-    "neutre": 0.5,
-    "négatif": 0.0,
-    "positif": 0.5
-   }
-  },
   "sentiment_distribution": {
    "neutre": 0.125,
    "négatif": 0.125,
    "positif": 0.75
   },
-  "summary": "Les avis sont majoritairement positifs (75 %).\nParmi les points fréquemment mentionnés :\n- Le scénario change de ton sans jamais perdre le spectateur et la mise en scène utilise chaque escalier de la maison.\n- La mise en scène est précise et les acteurs, la famille Kim en tête, sont formidables.\n- Les acteurs sont bons, mais le scénario force le trait sur le message social.\n- Une mise en scène remarquable.\n- Un thriller social efficace, avec des acteurs justes.\n\nMots-clés récurrents :\nscénario, acteurs, mise, scène, maison, inégalités, remarquable, social, sociales, thriller"
+  "sentiment_sources": {
+   "aucune": 0,
+   "lexique": 0,
+   "note": 8
+  },
+  "summary": "Les avis sont majoritairement positifs (75 %).\nAppréciés par plusieurs avis :\n- Scénario : 4 avis pour, 2 contre\n- Mise en scène : 4 avis pour, 0 contre\n- Interprétation : 4 avis pour, 0 contre\n- Rythme : 2 avis pour, 0 contre\n- Propos : 2 avis pour, 1 contre\n- Humour : 2 avis pour, 0 contre\nCritiqués par plusieurs avis :\n- Scénario : 4 avis pour, 2 contre\n- Fin : 0 avis pour, 2 contre\n\nMots-clés récurrents :\nscénario, acteurs, mise en scène, maison, inégalités, remarquable, social, sociales, thriller"
  },
  "notice": "Avis FICTIFS rédigés pour la démonstration hors ligne de NeutraView. Ce ne sont pas des avis réels d'utilisateurs IMDb ou SensCritique. Les fiches (année, réalisation, synopsis) sont factuelles et sans spoiler.",
  "query": "parasite",
@@ -177,6 +414,7 @@
    "rating": 10.0,
    "rating_scale": 10.0,
    "sentiment": "positif",
+   "sentiment_source": "note",
    "source": "Démo (avis fictifs)",
    "title": "Une satire précise",
    "url": null
@@ -189,6 +427,7 @@
    "rating": 9.0,
    "rating_scale": 10.0,
    "sentiment": "positif",
+   "sentiment_source": "note",
    "source": "Démo (avis fictifs)",
    "title": "Trois genres en un",
    "url": null
@@ -201,6 +440,7 @@
    "rating": 8.0,
    "rating_scale": 10.0,
    "sentiment": "positif",
+   "sentiment_source": "note",
    "source": "Démo (avis fictifs)",
    "title": "Drôle puis glaçant",
    "url": null
@@ -213,6 +453,7 @@
    "rating": 5.0,
    "rating_scale": 10.0,
    "sentiment": "neutre",
+   "sentiment_source": "note",
    "source": "Démo (avis fictifs)",
    "title": "Un dernier acte forcé",
    "url": null
@@ -225,6 +466,7 @@
    "rating": 9.0,
    "rating_scale": 10.0,
    "sentiment": "positif",
+   "sentiment_source": "note",
    "source": "Démo (avis fictifs)",
    "title": "Rire et réfléchir",
    "url": null
@@ -237,6 +479,7 @@
    "rating": 4.0,
    "rating_scale": 10.0,
    "sentiment": "négatif",
+   "sentiment_source": "note",
    "source": "Démo (avis fictifs)",
    "title": "Trop appuyé",
    "url": null
@@ -249,6 +492,7 @@
    "rating": 8.0,
    "rating_scale": 10.0,
    "sentiment": "positif",
+   "sentiment_source": "note",
    "source": "Démo (avis fictifs)",
    "title": "La pluie et les escaliers",
    "url": null
@@ -261,6 +505,7 @@
    "rating": 7.0,
    "rating_scale": 10.0,
    "sentiment": "positif",
+   "sentiment_source": "note",
    "source": "Démo (avis fictifs)",
    "title": "Efficace",
    "url": null

@@ -1,0 +1,62 @@
+{
+  "_notice": "Relecture des points affichés sur les trois films de démo (avis fictifs). Unité : un jugement présenté comme partagé (aspect + sens). Il est juste si au moins deux avis distincts l'expriment vraiment. Relecture faite pendant le développement par l'assistant IA qui a écrit la méthode, sans second annotateur ; le lexique a été écrit en ayant ces avis sous les yeux.",
+  "previous_method": {
+    "_description": "Phrases contenant au moins deux mots présents dans deux avis (commit 25a5617) ; les 5 premières étaient affichées.",
+    "inception": [
+      {"sentence": "La musique de Hans Zimmer porte chaque scène et les effets visuels restent impressionnants.", "shared": ["musique +", "effets visuels +"], "not_shared": []},
+      {"sentence": "Les personnages secondaires manquent d'épaisseur, mais le scénario et les effets visuels compensent largement.", "shared": ["personnages -", "scénario +", "effets visuels +"], "not_shared": []},
+      {"sentence": "Un scénario vertigineux qui demande de l'attention du début à la fin.", "shared": ["scénario +", "film exigeant"], "not_shared": []},
+      {"sentence": "Le scénario à plusieurs niveaux de rêve est brillant et la fin fait encore débat.", "shared": ["scénario +"], "not_shared": ["fin qui fait débat"]},
+      {"sentence": "Visuellement impressionnant, mais le rythme souffre de longueurs dans la dernière heure.", "shared": ["effets visuels +"], "not_shared": ["longueurs"]}
+    ],
+    "parasite": [
+      {"sentence": "Le scénario change de ton sans jamais perdre le spectateur et la mise en scène utilise chaque escalier de la maison.", "shared": ["scénario +", "mise en scène +"], "not_shared": []},
+      {"sentence": "La mise en scène est précise et les acteurs, la famille Kim en tête, sont formidables.", "shared": ["mise en scène +", "acteurs +"], "not_shared": []},
+      {"sentence": "Les acteurs sont bons, mais le scénario force le trait sur le message social.", "shared": ["acteurs +", "scénario -"], "not_shared": []},
+      {"sentence": "Une mise en scène remarquable.", "shared": ["mise en scène +"], "not_shared": []},
+      {"sentence": "Un thriller social efficace, avec des acteurs justes.", "shared": ["thriller efficace", "acteurs +"], "not_shared": []}
+    ],
+    "amelie": [
+      {"sentence": "La mise en scène inventive, la musique et Audrey Tautou forment un ensemble merveilleux.", "shared": ["mise en scène +", "musique +", "Audrey Tautou +"], "not_shared": []},
+      {"sentence": "Certains trouveront le ton mièvre, mais la musique et la mise en scène emportent l'adhésion.", "shared": ["musique +", "mise en scène +"], "not_shared": []},
+      {"sentence": "Audrey Tautou est lumineuse.", "shared": ["Audrey Tautou +"], "not_shared": []},
+      {"sentence": "Le scénario est léger mais touchant.", "shared": ["touchant"], "not_shared": ["scénario +"]},
+      {"sentence": "Les personnages manquent de nuances et le scénario tourne en rond.", "shared": ["personnages -"], "not_shared": ["scénario -"]}
+    ]
+  },
+  "current_method": {
+    "_description": "reviews : numéros des avis cités (spectateur_demo_NN) ; wrong : ceux dont la citation ne soutient pas le point.",
+    "inception": [
+      {"aspect": "Scénario", "judgement": "favorable", "reviews": [1, 2, 4, 5, 8], "wrong": []},
+      {"aspect": "Musique", "judgement": "favorable", "reviews": [1, 3, 4, 5, 7], "wrong": []},
+      {"aspect": "Image et effets visuels", "judgement": "favorable", "reviews": [1, 2, 5, 8], "wrong": []},
+      {"aspect": "Montage", "judgement": "favorable", "reviews": [4, 7], "wrong": []},
+      {"aspect": "Interprétation", "judgement": "favorable", "reviews": [2, 7], "wrong": []},
+      {"aspect": "Personnages", "judgement": "défavorable", "reviews": [3, 8], "wrong": []},
+      {"aspect": "Explications", "judgement": "défavorable", "reviews": [3, 6], "wrong": []}
+    ],
+    "parasite": [
+      {"aspect": "Scénario", "judgement": "favorable", "reviews": [9, 10, 12, 13], "wrong": []},
+      {"aspect": "Mise en scène", "judgement": "favorable", "reviews": [11, 12, 13, 15], "wrong": []},
+      {"aspect": "Interprétation", "judgement": "favorable", "reviews": [9, 11, 14, 16], "wrong": []},
+      {"aspect": "Rythme", "judgement": "favorable", "reviews": [13, 15], "wrong": []},
+      {"aspect": "Propos", "judgement": "favorable", "reviews": [9, 11], "wrong": []},
+      {"aspect": "Humour", "judgement": "favorable", "reviews": [11, 13], "wrong": []},
+      {"aspect": "Scénario", "judgement": "défavorable", "reviews": [14, 16], "wrong": []},
+      {"aspect": "Fin", "judgement": "défavorable", "reviews": [12, 14], "wrong": []}
+    ],
+    "amelie": [
+      {"aspect": "Musique", "judgement": "favorable", "reviews": [17, 18, 19, 20, 21, 24], "wrong": []},
+      {"aspect": "Image et effets visuels", "judgement": "favorable", "reviews": [17, 18, 21, 23], "wrong": []},
+      {"aspect": "Mise en scène", "judgement": "favorable", "reviews": [20, 24], "wrong": []},
+      {"aspect": "Interprétation", "judgement": "favorable", "reviews": [17, 20], "wrong": []},
+      {"aspect": "Émotion", "judgement": "favorable", "reviews": [18, 23], "wrong": []},
+      {"aspect": "Personnages", "judgement": "défavorable", "reviews": [19, 22], "wrong": []}
+    ]
+  },
+  "missed_by_current_method": [
+    {"film": "inception", "point": "Film exigeant, qui demande de l'attention", "reviews": [1, 8]},
+    {"film": "parasite", "point": "La maison, presque un personnage", "reviews": [9, 10, 15]},
+    {"film": "amelie", "point": "Les petits détails et petites manies", "reviews": [18, 23]}
+  ]
+}

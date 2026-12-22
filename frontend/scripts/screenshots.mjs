@@ -9,6 +9,7 @@ const outDir = process.argv[3] || '../docs';
 
 const browser = await chromium.launch({ channel: 'chrome', headless: true });
 const page = await browser.newPage({ viewport: { width: 1100, height: 900 }, deviceScaleFactor: 1 });
+page.setDefaultTimeout(8000); // échoue vite si une autre application répond à cette adresse
 const errors = [];
 page.on('pageerror', (err) => errors.push(err.message));
 page.on('console', (msg) => msg.type() === 'error' && errors.push(msg.text()));
@@ -22,7 +23,11 @@ const settle = async () => {
 await page.goto(url, { waitUntil: 'networkidle' });
 await page.getByRole('button', { name: 'Inception' }).click();
 await page.getByRole('heading', { name: 'Résumé neutre', exact: true }).waitFor();
-await page.setViewportSize({ width: 1100, height: 1272 });
+// Déplie les citations du premier point critiqué, puis cadre jusqu'à la liste des avis
+await page.locator('details', { hasText: '0 pour, 2 contre' }).first().locator('summary').click();
+await page.evaluate(() => window.scrollTo(0, 0));
+const reviews = await page.getByRole('heading', { name: /^Les \d+ avis$/ }).boundingBox();
+await page.setViewportSize({ width: 1100, height: Math.ceil(reviews.y) - 8 });
 await settle();
 await page.screenshot({ path: `${outDir}/search-inception.png` });
 await page.setViewportSize({ width: 1100, height: 900 });

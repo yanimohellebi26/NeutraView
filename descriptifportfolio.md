@@ -6,7 +6,7 @@ presentations and recommendations.
 
 ## Description
 Full-stack app (FastAPI, React) that aggregates a film's reviews, derives each review's sentiment from its rating,
-and builds an extractive neutral summary: sentiment split, points shared by several reviews, recurring keywords.
+and builds a neutral summary: sentiment split, points shared by several reviews, recurring keywords.
 An optional OpenAI LLM writes a spoiler-free presentation and "Find your story" recommendations. Runs without any
 API key in demo mode (three films, fictional reviews clearly labelled) and as a static demo replaying real
 backend responses.
@@ -23,7 +23,7 @@ informative.
 
 ## Key Features
 - Sentiment split per film (from ratings), shown as a labelled bar
-- Extractive neutral summary: sentences sharing at least two frequent words, recurring keywords
+- Neutral summary: points made by at least two distinct reviews, praise and criticism alike, with source quotes
 - Spoiler-free presentation and recommendations via LLM, with offline fallbacks
 - Demo mode and static demo, no key needed
 - IMDb / SensCritique scrapers tested on frozen HTML (both sites currently block them)
@@ -41,4 +41,5 @@ informative.
 Working in demo mode; live scraping blocked by the sites.
 
 ## Links
-- GitHub: https://github.com/yanimohellebi26/NeutraView (private for now)
+- GitHub: https://github.com/yanimohellebi26/NeutraView
+- Demo: https://neutraview.vercel.app (static replay, no key needed)

@@ -98,7 +98,7 @@ async def search_reviews(title: str, max_results: int = 10) -> Dict:
         "film": demo.film_info(film) if film else None,
         "total": len(reviews),
         "reviews": [review.model_dump() for review in reviews],
-        "neutral_summary": neutral_summarizer.generate_summary(reviews),
+        "neutral_summary": neutral_summarizer.generate_summary(reviews, film["cast"] if film else ()),
         "abstractive_summary": _abstractive_summary(reviews),
     }
 

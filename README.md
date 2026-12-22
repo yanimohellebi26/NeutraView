@@ -11,7 +11,7 @@ partir d'une envie décrite en une phrase.
 
 Backend FastAPI, frontend React (Vite, MUI), LLM OpenAI optionnel, le tout lancé par Docker Compose.
 
-![Recherche « Inception » en mode démo : fiche du film, répartition des sentiments, points partagés par plusieurs avis et mots-clés récurrents](docs/search-inception.png)
+![Recherche « Inception » en mode démo : fiche du film, répartition des sentiments, points appréciés et critiqués par plusieurs avis avec leurs citations, mots-clés récurrents](docs/search-inception.png)
 
 <details>
 <summary>Autres écrans : l'histoire sans spoiler, les suggestions</summary>
@@ -62,13 +62,34 @@ hébergeur de fichiers statiques convient.
 | Fonction | Comment | Sans clé API |
 |---|---|---|
 | Avis d'un film | Mode démo : catalogue JSON embarqué. Mode live : scraping IMDb et SensCritique (hors service, voir [Limites](#limites)) | oui |
-| Sentiment par avis | Déduit de la note : ≥ 70 % de l'échelle positif, ≤ 40 % négatif, neutre entre les deux | oui |
-| Résumé neutre | Extractif : répartition des sentiments, phrases contenant au moins deux mots partagés par plusieurs avis, mots-clés récurrents | oui |
+| Sentiment par avis | Déduit de la note : ≥ 70 % de l'échelle positif, ≤ 40 % négatif, neutre entre les deux. Sans note : lexique ; si le lexique ne reconnaît rien, l'avis est « indéterminé » et compté hors répartition | oui |
+| Résumé neutre | Répartition des sentiments, [points partagés](#points-partagés) par au moins deux avis avec citations, mots-clés récurrents | oui |
 | L'histoire sans spoiler | LLM (OpenAI, `gpt-4o-mini` par défaut) avec un prompt structuré en cinq sections | fiche factuelle du catalogue |
 | « Trouve ton histoire » | LLM avec réponse JSON (titre, année, format, plateformes) | correspondance par mots-clés sur le catalogue de démo |
 | Résumé abstractif (optionnel) | T5 (`t5-base`) si `NEUTRAVIEW_USE_T5=1` et `requirements-ml.txt` installé ; non couvert par les tests (torch absent de la CI) | — |
 
 L'interface indique toujours le mode utilisé (démo ou live, avec ou sans LLM).
+
+### Points partagés
+
+Un point est un aspect du film (scénario, musique, personnages, fin…) jugé dans le même sens par **au moins deux
+avis distincts**. Chaque phrase est découpée en propositions, rattachées à un aspect et à un jugement par un
+lexique qui tient compte des négations ; les avis sont ensuite comptés. Chaque point affiche le nombre d'avis pour
+et contre et les phrases d'origine. Éloges et critiques ont la même place. Tout est déterministe et sans LLM
+(`backend/app/shared_points.py`).
+
+Relecture des points affichés sur les trois films de démo, phrase par phrase :
+
+| | Ancienne méthode (phrases ayant deux mots en commun avec d'autres avis) | Méthode actuelle |
+|---|---|---|
+| Jugements présentés comme partagés et qui le sont vraiment | 26 / 30 | 21 / 21 |
+| Citations qui soutiennent leur point | pas de citation | 62 / 62 |
+
+**Ces chiffres ne disent rien de la précision sur de vrais avis.** Ils portent sur 24 avis fictifs, le lexique a été
+écrit en ayant ces avis sous les yeux, et la relecture a été faite par l'assistant IA qui a écrit la méthode, sans
+second annotateur. La méthode manque aussi trois points relevés à la lecture, comme la maison de *Parasite*, faute
+d'aspect correspondant. Annotations dans `backend/evaluation/shared_points.json` ; pour refaire le calcul et relire
+les citations : `cd backend && python scripts/evaluate_points.py --quotes`.
 
 ## Configuration
 
@@ -133,7 +154,7 @@ l'export statique pour le backend ; eslint, tests, build et build statique pour 
 | `GET` | `/` | Mode courant, LLM disponible ou non |
 | `GET` | `/health` | Sonde de santé (utilisée par Docker) |
 | `GET` | `/films` | Titres du catalogue de démo |
-| `GET` | `/search/{titre}?max_results=10` | Avis, répartition des sentiments, résumé neutre |
+| `GET` | `/search/{titre}?max_results=10` | Avis (sources alternées, dans l'ordre de chaque site), répartition des sentiments, résumé neutre |
 | `GET` | `/story/{titre}` | Présentation sans spoiler (LLM ou fiche de démo) |
 | `POST` | `/suggestions` | Recommandations ; corps `{"prompt": "..."}` |
 | `GET` | `/user/{pseudo}?source=imdb` | Profil d'un auteur d'avis (mode live uniquement) |
@@ -148,8 +169,8 @@ flowchart LR
     N -->|/api/*| A[FastAPI]
     A -->|mode démo| D[(demo_films.json<br/>avis fictifs)]
     A -->|mode live| S[Scrapers<br/>IMDb, SensCritique]
-    A --> SE[Sentiment<br/>depuis la note]
-    SE --> R[Résumé neutre<br/>extractif]
+    A --> SE[Sentiment<br/>note, sinon lexique]
+    SE --> R[Résumé neutre<br/>points partagés]
     A -.->|si OPENAI_API_KEY| O[OpenAI<br/>histoire, suggestions]
     A -.->|si NEUTRAVIEW_USE_T5| T[T5<br/>résumé abstractif]
 ```
@@ -161,8 +182,10 @@ backend/
     config.py           variables d'environnement
     demo.py             catalogue de démo, recherche de titre, repli sans LLM
     data/demo_films.json
-    sentiment.py        sentiment à partir de la note, lexique de secours
-    neutral_summary.py  résumé neutre extractif
+    sentiment.py        sentiment à partir de la note, sinon du lexique
+    lexicon.py          mots de jugement et négations
+    shared_points.py    points partagés par aspect et par jugement
+    neutral_summary.py  résumé neutre
     story_summary.py    présentation sans spoiler (OpenAI)
     suggestion.py       recommandations (OpenAI, réponse JSON)
     summarizer.py       résumé abstractif T5 (optionnel)
@@ -171,6 +194,8 @@ backend/
     user_profile.py     profil d'auteur d'avis (expérimental)
   scripts/
     export_static_demo.py  export des réponses pour la démo statique
+    evaluate_points.py     points partagés comparés à la relecture manuelle
+  evaluation/           annotations de cette relecture
   tests/
 frontend/
   public/demo-api/      réponses exportées (démo statique)
@@ -188,24 +213,28 @@ docker-compose.yml      backend + frontend (nginx)
   simples par une page anti-robot (HTTP 202), et SensCritique est devenu une application Next.js dont le HTML ne
   contient plus les sélecteurs `.elco-*` du scraper. Chaque source en échec est ignorée sans faire tomber l'API.
   C'est la raison d'être du mode démo ; le code de scraping reste testé sur du HTML figé.
-- **Le sentiment vient de la note**, pas d'un modèle de langue. Le lexique de secours (avis sans note) est
-  rudimentaire.
-- **Le résumé neutre est extractif** : il sélectionne des phrases existantes, il ne les reformule pas.
+- **Le sentiment vient de la note**, pas d'un modèle de langue. Le lexique qui classe les avis sans note est
+  rudimentaire et sa précision sur de vrais avis n'est pas mesurée : l'API indique la méthode de chaque avis
+  (`sentiment_source`) et l'interface dit combien d'avis ont été classés d'après leur texte. Les avis du mode démo
+  ont tous une note.
+- **Les points partagés dépendent d'un lexique** : un aspect ou une tournure qu'il ne connaît pas est ignoré, et
+  l'ironie lui échappe. Les nombres d'avis pour et contre sont donc des minimums.
 - **Le catalogue de démo compte trois films** et ses avis sont fictifs.
 
 ## Projet voisin : RAWVIEW
 
-NeutraView et RAWVIEW (dépôt `review`) partent de la même idée : réduire l'influence sociale sur les avis
+NeutraView et RAWVIEW ([dépôt `review`](https://github.com/yanimohellebi26/review),
+[démo en ligne](https://rawview-kappa.vercel.app)) partent de la même idée : réduire l'influence sociale sur les avis
 culturels. Ils l'attaquent par les deux bouts :
 
 | | NeutraView (ce dépôt) | RAWVIEW (`review`) |
 |---|---|---|
 | Côté | Lecture : synthétiser les avis qui existent déjà | Écriture : recueillir des avis sans influence |
 | Principe | Répartition des sentiments, points partagés, résumé neutre | Noter une œuvre à l'aveugle avant de voir ce qu'en pensent les autres |
-| Pile | FastAPI, React, OpenAI | SvelteKit, moteur Python prévu |
-| État | Fonctionnel (mode démo, tests, CI, Docker) | Stade précoce : interface amorcée, moteur d'analyse non implémenté |
+| Pile | FastAPI, React, OpenAI (optionnel) | SvelteKit, FastAPI, PostgreSQL, moteur d'analyse en Python standard |
+| État | Fonctionnel : démo statique en ligne, tests, CI, Docker | Fonctionnel : démo et API en ligne, tests, CI, Docker |
 
-Les deux dépôts sont indépendants et ne partagent pas de code. NeutraView est le plus avancé et sert de vitrine.
+Les deux dépôts sont indépendants et ne partagent pas de code.
 
 ## Technologies
 

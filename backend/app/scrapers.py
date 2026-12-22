@@ -14,7 +14,7 @@ from typing import List, Optional
 from bs4 import BeautifulSoup
 
 from .models import Review
-from .sentiment import sentiment_from_rating
+from .sentiment import classify
 
 logger = logging.getLogger(__name__)
 
@@ -103,18 +103,17 @@ def parse_babelio_reviews(html: str, url: Optional[str] = None) -> List[Review]:
         author_el = _first(block, [".entete_login", ".username", "div[class*='user']"])
         date_el = _first(block, [".entete_date", ".date_avis", "div[class*='date']"])
         rating = _parse_rating(block)
-        rated = sentiment_from_rating(rating, 5.0) or {"sentiment": "neutre", "confidence": 0.0}
+        content = _parse_content(block)
         reviews.append(Review(
             title=title,
-            content=_parse_content(block),
+            content=content,
             author=author_el.get_text(strip=True) if author_el else "Anonyme",
             date=date_el.get_text(strip=True) if date_el else None,
             rating=rating,
             rating_scale=5.0,
             source="Babelio",
             url=url,
-            sentiment=rated["sentiment"],
-            confidence=rated["confidence"],
+            **classify(rating, 5.0, content),
         ))
     return reviews
 
@@ -173,7 +172,6 @@ class ReviewScraper:
         except Exception as exc:
             logger.error("Erreur lors de la recherche Babelio : %s", exc)
             return []
-        reviews.sort(key=lambda r: r.confidence, reverse=True)
         return reviews[:max_results]
 
 

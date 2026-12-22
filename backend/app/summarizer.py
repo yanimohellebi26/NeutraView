@@ -8,6 +8,7 @@ import re
 from typing import Dict, List
 
 from .models import Review
+from .sentiment import LABELS
 
 
 class ReviewSummarizer:
@@ -85,15 +86,11 @@ class ReviewSummarizer:
 
     def summarize_reviews(self, reviews: List[Review], user_profiles: Dict[str, Dict] = None) -> Dict:
         """Génère un résumé global des avis en tenant compte des profils utilisateurs"""
+        # Les avis « indéterminés » ne vont dans aucun groupe ; la répartition affichée par
+        # l'API est celle du résumé neutre, celle-ci ne sert qu'à rédiger le texte.
+        reviews = [review for review in reviews if review.sentiment in LABELS]
         if not reviews:
-            return {
-                "summary": "Aucun avis disponible pour générer un résumé.",
-                "sentiment_distribution": {
-                    "positif": 0.0,
-                    "négatif": 0.0,
-                    "neutre": 1.0
-                }
-            }
+            return {"summary": "Aucun avis disponible pour générer un résumé."}
 
         # Regroupement des avis par sentiment
         sentiment_groups = {
@@ -139,7 +136,6 @@ class ReviewSummarizer:
 
         return {
             "summary": overall_summary,
-            "sentiment_distribution": sentiment_distribution,
             "detailed_summaries": summaries
         }
 

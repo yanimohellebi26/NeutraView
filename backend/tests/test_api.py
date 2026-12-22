@@ -36,6 +36,9 @@ def test_search_returns_reviews_distribution_and_summary(client):
     assert set(distribution) == {"positif", "négatif", "neutre"}
     assert sum(distribution.values()) == pytest.approx(1.0, abs=0.01)
     assert body["neutral_summary"]["summary"].startswith("Les avis sont")
+    # Une seule répartition dans toute la réponse
+    assert response.text.count('"sentiment_distribution"') == 1
+    assert body["neutral_summary"]["classified_count"] == body["total"]
     assert body["abstractive_summary"] is None
 
 

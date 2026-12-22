@@ -20,6 +20,17 @@ test('recommend donne les mêmes titres que Python', () => {
   }
 });
 
+test('chaque point exporté est soutenu par au moins deux avis distincts', () => {
+  for (const id of ['inception', 'parasite', 'amelie']) {
+    const { shared_points: points } = read(`../../public/demo-api/search/${id}.json`).neutral_summary.key_points;
+    assert.ok(points.length > 0, id);
+    for (const point of points) {
+      const quotes = point.judgement === 'favorable' ? point.favorable_quotes : point.unfavorable_quotes;
+      assert.ok(new Set(quotes.map((q) => q.author)).size >= 2, `${id} : ${point.aspect} (${point.judgement})`);
+    }
+  }
+});
+
 test("l'API statique rejoue les réponses exportées et refuse les titres inconnus", async () => {
   const api = createStaticApi(async (name) => read(`../../public/demo-api/${name}`));
   const search = await api(`/search/${encodeURIComponent('Amélie')}`);

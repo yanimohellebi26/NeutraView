@@ -11,7 +11,7 @@ from pathlib import Path
 from typing import Dict, List, Optional
 
 from .models import Review
-from .sentiment import sentiment_from_rating
+from .sentiment import classify
 
 DATA_FILE = Path(__file__).parent / "data" / "demo_films.json"
 DEMO_SOURCE = "Démo (avis fictifs)"
@@ -74,7 +74,6 @@ def film_info(film: Dict) -> Dict:
 def reviews_for(film: Dict) -> List[Review]:
     reviews = []
     for raw in film["reviews"]:
-        rated = sentiment_from_rating(raw.get("rating"), 10.0)
         reviews.append(Review(
             title=raw.get("title", "Avis sans titre"),
             content=raw.get("content", ""),
@@ -82,8 +81,7 @@ def reviews_for(film: Dict) -> List[Review]:
             source=DEMO_SOURCE,
             rating=raw.get("rating"),
             rating_scale=10.0,
-            sentiment=rated["sentiment"] if rated else "neutre",
-            confidence=rated["confidence"] if rated else 0.0,
+            **classify(raw.get("rating"), 10.0, raw.get("content", "")),
         ))
     return reviews
 
