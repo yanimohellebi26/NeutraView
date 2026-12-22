@@ -1,12 +1,33 @@
-# React + Vite
+# NeutraView — frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Interface React (Vite, MUI) de [NeutraView](../README.md) : recherche d'un film, répartition des sentiments, points
+partagés avec leurs citations, histoire sans spoiler et suggestions.
 
-Currently, two official plugins are available:
+## Commandes
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Node 20 ou plus.
 
-## Expanding the ESLint configuration
+```bash
+npm ci
+npm run dev            # http://localhost:3000, /api est redirigé vers le backend (port 8000)
+npm run lint
+npm test               # parité JS/Python et contrôle de l'export de la démo statique
+npm run build          # version servie par nginx, avec le backend
+npm run build:static   # démo sans backend (neutraview.vercel.app)
+```
 
-If you are developing a production application, we recommend using TypeScript and enable type-aware lint rules. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Deux façons d'obtenir les données
+
+- **Avec le backend** (`dev`, `build`) : `src/api/client.js` appelle l'API sous `/api`.
+- **Démo statique** (`build:static`, réglages dans `.env.static`) : `src/api/static.js` rejoue les réponses exportées
+  dans `public/demo-api/`. Ces fichiers sont générés par `backend/scripts/export_static_demo.py` ; ne pas les
+  modifier à la main, la CI vérifie qu'ils sont à jour.
+
+## Organisation
+
+| Dossier | Contenu |
+|---|---|
+| `src/api/` | client HTTP, démo statique et ses tests |
+| `src/components/` | `SearchBar`, `NeutralSummary`, `SentimentBar`, `SharedPoints`, `ReviewResult`, `StorySummary`, `SuggestionChat` |
+| `public/demo-api/` | réponses exportées du backend |
+| `scripts/screenshots.mjs` | captures du README |

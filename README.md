@@ -223,17 +223,18 @@ docker-compose.yml      backend + frontend (nginx)
 
 ## Projet voisin : RAWVIEW
 
-NeutraView et RAWVIEW (dépôt `review`) partent de la même idée : réduire l'influence sociale sur les avis
+NeutraView et RAWVIEW ([dépôt `review`](https://github.com/yanimohellebi26/review),
+[démo en ligne](https://rawview-kappa.vercel.app)) partent de la même idée : réduire l'influence sociale sur les avis
 culturels. Ils l'attaquent par les deux bouts :
 
 | | NeutraView (ce dépôt) | RAWVIEW (`review`) |
 |---|---|---|
 | Côté | Lecture : synthétiser les avis qui existent déjà | Écriture : recueillir des avis sans influence |
 | Principe | Répartition des sentiments, points partagés, résumé neutre | Noter une œuvre à l'aveugle avant de voir ce qu'en pensent les autres |
-| Pile | FastAPI, React, OpenAI | SvelteKit, moteur Python prévu |
-| État | Fonctionnel (mode démo, tests, CI, Docker) | Stade précoce : interface amorcée, moteur d'analyse non implémenté |
+| Pile | FastAPI, React, OpenAI (optionnel) | SvelteKit, FastAPI, PostgreSQL, moteur d'analyse en Python standard |
+| État | Fonctionnel : démo statique en ligne, tests, CI, Docker | Fonctionnel : démo et API en ligne, tests, CI, Docker |
 
-Les deux dépôts sont indépendants et ne partagent pas de code. NeutraView est le plus avancé et sert de vitrine.
+Les deux dépôts sont indépendants et ne partagent pas de code.
 
 ## Technologies
 

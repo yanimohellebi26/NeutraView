@@ -41,4 +41,5 @@ informative.
 Working in demo mode; live scraping blocked by the sites.
 
 ## Links
-- GitHub: https://github.com/yanimohellebi26/NeutraView (private for now)
+- GitHub: https://github.com/yanimohellebi26/NeutraView
+- Demo: https://neutraview.vercel.app (static replay, no key needed)
