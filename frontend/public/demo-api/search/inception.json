@@ -36,28 +36,296 @@
  "neutral_summary": {
   "dominant_sentiment": "positif",
   "key_points": {
-   "relevant_sentences": [
-    "La musique de Hans Zimmer porte chaque scène et les effets visuels restent impressionnants.",
-    "Les personnages secondaires manquent d'épaisseur, mais le scénario et les effets visuels compensent largement.",
-    "Un scénario vertigineux qui demande de l'attention du début à la fin.",
-    "Le scénario à plusieurs niveaux de rêve est brillant et la fin fait encore débat.",
-    "Visuellement impressionnant, mais le rythme souffre de longueurs dans la dernière heure.",
-    "Le casting est excellent et chaque niveau de rêve a son propre rythme.",
-    "Le montage parallèle de la dernière heure est remarquable.",
-    "Les effets visuels sont superbes, notamment la séquence du couloir en apesanteur.",
-    "Le scénario est trop complexe pour ce qu'il raconte et les personnages restent froids.",
-    "La musique et le montage créent une tension constante.",
-    "Le scénario reste original et la musique efficace.",
-    "Les effets visuels ne suffisent pas."
+   "shared_points": [
+    {
+     "aspect": "Scénario",
+     "favorable_count": 5,
+     "favorable_quotes": [
+      {
+       "author": "spectateur_demo_01",
+       "rating": 9.0,
+       "rating_scale": 10.0,
+       "sentences": [
+        "Un scénario vertigineux qui demande de l'attention du début à la fin."
+       ],
+       "source": "Démo (avis fictifs)"
+      },
+      {
+       "author": "spectateur_demo_02",
+       "rating": 8.0,
+       "rating_scale": 10.0,
+       "sentences": [
+        "Le scénario est dense mais maîtrisé."
+       ],
+       "source": "Démo (avis fictifs)"
+      },
+      {
+       "author": "spectateur_demo_04",
+       "rating": 10.0,
+       "rating_scale": 10.0,
+       "sentences": [
+        "Le scénario à plusieurs niveaux de rêve est brillant et la fin fait encore débat."
+       ],
+       "source": "Démo (avis fictifs)"
+      },
+      {
+       "author": "spectateur_demo_05",
+       "rating": 6.0,
+       "rating_scale": 10.0,
+       "sentences": [
+        "Le scénario reste original et la musique efficace."
+       ],
+       "source": "Démo (avis fictifs)"
+      },
+      {
+       "author": "spectateur_demo_08",
+       "rating": 7.0,
+       "rating_scale": 10.0,
+       "sentences": [
+        "Les personnages secondaires manquent d'épaisseur, mais le scénario et les effets visuels compensent largement."
+       ],
+       "source": "Démo (avis fictifs)"
+      }
+     ],
+     "judgement": "favorable",
+     "unfavorable_count": 1,
+     "unfavorable_quotes": [
+      {
+       "author": "spectateur_demo_03",
+       "rating": 4.0,
+       "rating_scale": 10.0,
+       "sentences": [
+        "Le scénario est trop complexe pour ce qu'il raconte et les personnages restent froids."
+       ],
+       "source": "Démo (avis fictifs)"
+      }
+     ]
+    },
+    {
+     "aspect": "Musique",
+     "favorable_count": 5,
+     "favorable_quotes": [
+      {
+       "author": "spectateur_demo_01",
+       "rating": 9.0,
+       "rating_scale": 10.0,
+       "sentences": [
+        "La musique de Hans Zimmer porte chaque scène et les effets visuels restent impressionnants."
+       ],
+       "source": "Démo (avis fictifs)"
+      },
+      {
+       "author": "spectateur_demo_03",
+       "rating": 4.0,
+       "rating_scale": 10.0,
+       "sentences": [
+        "La musique est en revanche réussie."
+       ],
+       "source": "Démo (avis fictifs)"
+      },
+      {
+       "author": "spectateur_demo_04",
+       "rating": 10.0,
+       "rating_scale": 10.0,
+       "sentences": [
+        "La musique et le montage créent une tension constante."
+       ],
+       "source": "Démo (avis fictifs)"
+      },
+      {
+       "author": "spectateur_demo_05",
+       "rating": 6.0,
+       "rating_scale": 10.0,
+       "sentences": [
+        "Le scénario reste original et la musique efficace."
+       ],
+       "source": "Démo (avis fictifs)"
+      },
+      {
+       "author": "spectateur_demo_07",
+       "rating": 9.0,
+       "rating_scale": 10.0,
+       "sentences": [
+        "Une musique qui reste en tête."
+       ],
+       "source": "Démo (avis fictifs)"
+      }
+     ],
+     "judgement": "favorable",
+     "unfavorable_count": 0,
+     "unfavorable_quotes": []
+    },
+    {
+     "aspect": "Image et effets visuels",
+     "favorable_count": 4,
+     "favorable_quotes": [
+      {
+       "author": "spectateur_demo_01",
+       "rating": 9.0,
+       "rating_scale": 10.0,
+       "sentences": [
+        "La musique de Hans Zimmer porte chaque scène et les effets visuels restent impressionnants."
+       ],
+       "source": "Démo (avis fictifs)"
+      },
+      {
+       "author": "spectateur_demo_02",
+       "rating": 8.0,
+       "rating_scale": 10.0,
+       "sentences": [
+        "Les effets visuels sont superbes, notamment la séquence du couloir en apesanteur."
+       ],
+       "source": "Démo (avis fictifs)"
+      },
+      {
+       "author": "spectateur_demo_05",
+       "rating": 6.0,
+       "rating_scale": 10.0,
+       "sentences": [
+        "Visuellement impressionnant, mais le rythme souffre de longueurs dans la dernière heure."
+       ],
+       "source": "Démo (avis fictifs)"
+      },
+      {
+       "author": "spectateur_demo_08",
+       "rating": 7.0,
+       "rating_scale": 10.0,
+       "sentences": [
+        "Les personnages secondaires manquent d'épaisseur, mais le scénario et les effets visuels compensent largement."
+       ],
+       "source": "Démo (avis fictifs)"
+      }
+     ],
+     "judgement": "favorable",
+     "unfavorable_count": 1,
+     "unfavorable_quotes": [
+      {
+       "author": "spectateur_demo_06",
+       "rating": 3.0,
+       "rating_scale": 10.0,
+       "sentences": [
+        "Les effets visuels ne suffisent pas."
+       ],
+       "source": "Démo (avis fictifs)"
+      }
+     ]
+    },
+    {
+     "aspect": "Montage",
+     "favorable_count": 2,
+     "favorable_quotes": [
+      {
+       "author": "spectateur_demo_04",
+       "rating": 10.0,
+       "rating_scale": 10.0,
+       "sentences": [
+        "La musique et le montage créent une tension constante."
+       ],
+       "source": "Démo (avis fictifs)"
+      },
+      {
+       "author": "spectateur_demo_07",
+       "rating": 9.0,
+       "rating_scale": 10.0,
+       "sentences": [
+        "Un montage remarquable",
+        "Le montage parallèle de la dernière heure est remarquable."
+       ],
+       "source": "Démo (avis fictifs)"
+      }
+     ],
+     "judgement": "favorable",
+     "unfavorable_count": 0,
+     "unfavorable_quotes": []
+    },
+    {
+     "aspect": "Interprétation",
+     "favorable_count": 2,
+     "favorable_quotes": [
+      {
+       "author": "spectateur_demo_02",
+       "rating": 8.0,
+       "rating_scale": 10.0,
+       "sentences": [
+        "Leonardo DiCaprio est convaincant dans le rôle de Cobb."
+       ],
+       "source": "Démo (avis fictifs)"
+      },
+      {
+       "author": "spectateur_demo_07",
+       "rating": 9.0,
+       "rating_scale": 10.0,
+       "sentences": [
+        "Le casting est excellent et chaque niveau de rêve a son propre rythme."
+       ],
+       "source": "Démo (avis fictifs)"
+      }
+     ],
+     "judgement": "favorable",
+     "unfavorable_count": 0,
+     "unfavorable_quotes": []
+    },
+    {
+     "aspect": "Personnages",
+     "favorable_count": 0,
+     "favorable_quotes": [],
+     "judgement": "défavorable",
+     "unfavorable_count": 2,
+     "unfavorable_quotes": [
+      {
+       "author": "spectateur_demo_03",
+       "rating": 4.0,
+       "rating_scale": 10.0,
+       "sentences": [
+        "Le scénario est trop complexe pour ce qu'il raconte et les personnages restent froids."
+       ],
+       "source": "Démo (avis fictifs)"
+      },
+      {
+       "author": "spectateur_demo_08",
+       "rating": 7.0,
+       "rating_scale": 10.0,
+       "sentences": [
+        "Les personnages secondaires manquent d'épaisseur, mais le scénario et les effets visuels compensent largement."
+       ],
+       "source": "Démo (avis fictifs)"
+      }
+     ]
+    },
+    {
+     "aspect": "Explications",
+     "favorable_count": 0,
+     "favorable_quotes": [],
+     "judgement": "défavorable",
+     "unfavorable_count": 2,
+     "unfavorable_quotes": [
+      {
+       "author": "spectateur_demo_03",
+       "rating": 4.0,
+       "rating_scale": 10.0,
+       "sentences": [
+        "Beaucoup d'explications et peu d'émotion."
+       ],
+       "source": "Démo (avis fictifs)"
+      },
+      {
+       "author": "spectateur_demo_06",
+       "rating": 3.0,
+       "rating_scale": 10.0,
+       "sentences": [
+        "Les dialogues passent leur temps à expliquer les règles du rêve au lieu de raconter une histoire."
+       ],
+       "source": "Démo (avis fictifs)"
+      }
+     ]
+    }
    ],
    "top_words": [
     "scénario",
     "musique",
-    "effets",
-    "visuels",
+    "effets visuels",
     "rêve",
     "attention",
-    "chaque",
     "dernière",
     "fin",
     "heure",
@@ -170,7 +438,7 @@
    "négatif": 0.25,
    "positif": 0.625
   },
-  "summary": "Les avis sont majoritairement positifs (63 %).\nParmi les points fréquemment mentionnés :\n- La musique de Hans Zimmer porte chaque scène et les effets visuels restent impressionnants.\n- Les personnages secondaires manquent d'épaisseur, mais le scénario et les effets visuels compensent largement.\n- Un scénario vertigineux qui demande de l'attention du début à la fin.\n- Le scénario à plusieurs niveaux de rêve est brillant et la fin fait encore débat.\n- Visuellement impressionnant, mais le rythme souffre de longueurs dans la dernière heure.\n\nMots-clés récurrents :\nscénario, musique, effets, visuels, rêve, attention, chaque, dernière, fin, heure"
+  "summary": "Les avis sont majoritairement positifs (63 %).\nAppréciés par plusieurs avis :\n- Scénario : 5 avis pour, 1 contre\n- Musique : 5 avis pour, 0 contre\n- Image et effets visuels : 4 avis pour, 1 contre\n- Montage : 2 avis pour, 0 contre\n- Interprétation : 2 avis pour, 0 contre\nCritiqués par plusieurs avis :\n- Personnages : 0 avis pour, 2 contre\n- Explications : 0 avis pour, 2 contre\n\nMots-clés récurrents :\nscénario, musique, effets visuels, rêve, attention, dernière, fin, heure, montage, personnages"
  },
  "notice": "Avis FICTIFS rédigés pour la démonstration hors ligne de NeutraView. Ce ne sont pas des avis réels d'utilisateurs IMDb ou SensCritique. Les fiches (année, réalisation, synopsis) sont factuelles et sans spoiler.",
  "query": "inception",

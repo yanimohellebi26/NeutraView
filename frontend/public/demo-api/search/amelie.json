@@ -38,20 +38,251 @@
  "neutral_summary": {
   "dominant_sentiment": "positif",
   "key_points": {
-   "relevant_sentences": [
-    "La mise en scène inventive, la musique et Audrey Tautou forment un ensemble merveilleux.",
-    "Certains trouveront le ton mièvre, mais la musique et la mise en scène emportent l'adhésion.",
-    "Audrey Tautou est lumineuse.",
-    "Le scénario est léger mais touchant.",
-    "Les personnages manquent de nuances et le scénario tourne en rond."
+   "shared_points": [
+    {
+     "aspect": "Musique",
+     "favorable_count": 6,
+     "favorable_quotes": [
+      {
+       "author": "spectateur_demo_17",
+       "rating": 9.0,
+       "rating_scale": 10.0,
+       "sentences": [
+        "La musique de Yann Tiersen accompagne parfaitement l'univers coloré du film."
+       ],
+       "source": "Démo (avis fictifs)"
+      },
+      {
+       "author": "spectateur_demo_18",
+       "rating": 8.0,
+       "rating_scale": 10.0,
+       "sentences": [
+        "Les couleurs, la musique et les petits détails du quotidien rendent ce film unique."
+       ],
+       "source": "Démo (avis fictifs)"
+      },
+      {
+       "author": "spectateur_demo_19",
+       "rating": 3.0,
+       "rating_scale": 10.0,
+       "sentences": [
+        "La musique est jolie, mais le film est ennuyeux."
+       ],
+       "source": "Démo (avis fictifs)"
+      },
+      {
+       "author": "spectateur_demo_20",
+       "rating": 10.0,
+       "rating_scale": 10.0,
+       "sentences": [
+        "La mise en scène inventive, la musique et Audrey Tautou forment un ensemble merveilleux."
+       ],
+       "source": "Démo (avis fictifs)"
+      },
+      {
+       "author": "spectateur_demo_21",
+       "rating": 6.0,
+       "rating_scale": 10.0,
+       "sentences": [
+        "La musique reste superbe."
+       ],
+       "source": "Démo (avis fictifs)"
+      },
+      {
+       "author": "spectateur_demo_24",
+       "rating": 7.0,
+       "rating_scale": 10.0,
+       "sentences": [
+        "Certains trouveront le ton mièvre, mais la musique et la mise en scène emportent l'adhésion."
+       ],
+       "source": "Démo (avis fictifs)"
+      }
+     ],
+     "judgement": "favorable",
+     "unfavorable_count": 0,
+     "unfavorable_quotes": []
+    },
+    {
+     "aspect": "Image et effets visuels",
+     "favorable_count": 4,
+     "favorable_quotes": [
+      {
+       "author": "spectateur_demo_17",
+       "rating": 9.0,
+       "rating_scale": 10.0,
+       "sentences": [
+        "La musique de Yann Tiersen accompagne parfaitement l'univers coloré du film."
+       ],
+       "source": "Démo (avis fictifs)"
+      },
+      {
+       "author": "spectateur_demo_18",
+       "rating": 8.0,
+       "rating_scale": 10.0,
+       "sentences": [
+        "Les couleurs, la musique et les petits détails du quotidien rendent ce film unique."
+       ],
+       "source": "Démo (avis fictifs)"
+      },
+      {
+       "author": "spectateur_demo_21",
+       "rating": 6.0,
+       "rating_scale": 10.0,
+       "sentences": [
+        "Visuellement soigné et plein d'idées, mais le rythme s'essouffle dans la seconde moitié."
+       ],
+       "source": "Démo (avis fictifs)"
+      },
+      {
+       "author": "spectateur_demo_23",
+       "rating": 9.0,
+       "rating_scale": 10.0,
+       "sentences": [
+        "La photographie aux tons verts et rouges est magnifique."
+       ],
+       "source": "Démo (avis fictifs)"
+      }
+     ],
+     "judgement": "favorable",
+     "unfavorable_count": 1,
+     "unfavorable_quotes": [
+      {
+       "author": "spectateur_demo_19",
+       "rating": 3.0,
+       "rating_scale": 10.0,
+       "sentences": [
+        "L'image de Paris fait carte postale et les personnages secondaires sont des caricatures."
+       ],
+       "source": "Démo (avis fictifs)"
+      }
+     ]
+    },
+    {
+     "aspect": "Mise en scène",
+     "favorable_count": 2,
+     "favorable_quotes": [
+      {
+       "author": "spectateur_demo_20",
+       "rating": 10.0,
+       "rating_scale": 10.0,
+       "sentences": [
+        "La mise en scène inventive, la musique et Audrey Tautou forment un ensemble merveilleux."
+       ],
+       "source": "Démo (avis fictifs)"
+      },
+      {
+       "author": "spectateur_demo_24",
+       "rating": 7.0,
+       "rating_scale": 10.0,
+       "sentences": [
+        "Certains trouveront le ton mièvre, mais la musique et la mise en scène emportent l'adhésion."
+       ],
+       "source": "Démo (avis fictifs)"
+      }
+     ],
+     "judgement": "favorable",
+     "unfavorable_count": 0,
+     "unfavorable_quotes": []
+    },
+    {
+     "aspect": "Interprétation",
+     "favorable_count": 2,
+     "favorable_quotes": [
+      {
+       "author": "spectateur_demo_17",
+       "rating": 9.0,
+       "rating_scale": 10.0,
+       "sentences": [
+        "Audrey Tautou est lumineuse."
+       ],
+       "source": "Démo (avis fictifs)"
+      },
+      {
+       "author": "spectateur_demo_20",
+       "rating": 10.0,
+       "rating_scale": 10.0,
+       "sentences": [
+        "La mise en scène inventive, la musique et Audrey Tautou forment un ensemble merveilleux."
+       ],
+       "source": "Démo (avis fictifs)"
+      }
+     ],
+     "judgement": "favorable",
+     "unfavorable_count": 0,
+     "unfavorable_quotes": []
+    },
+    {
+     "aspect": "Émotion",
+     "favorable_count": 2,
+     "favorable_quotes": [
+      {
+       "author": "spectateur_demo_18",
+       "rating": 8.0,
+       "rating_scale": 10.0,
+       "sentences": [
+        "Le scénario est léger mais touchant."
+       ],
+       "source": "Démo (avis fictifs)"
+      },
+      {
+       "author": "spectateur_demo_23",
+       "rating": 9.0,
+       "rating_scale": 10.0,
+       "sentences": [
+        "Chaque personnage secondaire a ses petites manies et cela rend le film touchant."
+       ],
+       "source": "Démo (avis fictifs)"
+      }
+     ],
+     "judgement": "favorable",
+     "unfavorable_count": 0,
+     "unfavorable_quotes": []
+    },
+    {
+     "aspect": "Personnages",
+     "favorable_count": 1,
+     "favorable_quotes": [
+      {
+       "author": "spectateur_demo_23",
+       "rating": 9.0,
+       "rating_scale": 10.0,
+       "sentences": [
+        "Des personnages attachants",
+        "Chaque personnage secondaire a ses petites manies et cela rend le film touchant."
+       ],
+       "source": "Démo (avis fictifs)"
+      }
+     ],
+     "judgement": "défavorable",
+     "unfavorable_count": 2,
+     "unfavorable_quotes": [
+      {
+       "author": "spectateur_demo_19",
+       "rating": 3.0,
+       "rating_scale": 10.0,
+       "sentences": [
+        "L'image de Paris fait carte postale et les personnages secondaires sont des caricatures."
+       ],
+       "source": "Démo (avis fictifs)"
+      },
+      {
+       "author": "spectateur_demo_22",
+       "rating": 4.0,
+       "rating_scale": 10.0,
+       "sentences": [
+        "Les personnages manquent de nuances et le scénario tourne en rond."
+       ],
+       "source": "Démo (avis fictifs)"
+      }
+     ]
+    }
    ],
    "top_words": [
     "musique",
     "audrey",
-    "mise",
+    "mise en scène",
     "mièvre",
     "personnages",
-    "scène",
     "scénario",
     "tautou",
     "touchant"
@@ -161,7 +392,7 @@
    "négatif": 0.25,
    "positif": 0.625
   },
-  "summary": "Les avis sont majoritairement positifs (63 %).\nParmi les points fréquemment mentionnés :\n- La mise en scène inventive, la musique et Audrey Tautou forment un ensemble merveilleux.\n- Certains trouveront le ton mièvre, mais la musique et la mise en scène emportent l'adhésion.\n- Audrey Tautou est lumineuse.\n- Le scénario est léger mais touchant.\n- Les personnages manquent de nuances et le scénario tourne en rond.\n\nMots-clés récurrents :\nmusique, audrey, mise, mièvre, personnages, scène, scénario, tautou, touchant"
+  "summary": "Les avis sont majoritairement positifs (63 %).\nAppréciés par plusieurs avis :\n- Musique : 6 avis pour, 0 contre\n- Image et effets visuels : 4 avis pour, 1 contre\n- Mise en scène : 2 avis pour, 0 contre\n- Interprétation : 2 avis pour, 0 contre\n- Émotion : 2 avis pour, 0 contre\nCritiqués par plusieurs avis :\n- Personnages : 1 avis pour, 2 contre\n\nMots-clés récurrents :\nmusique, audrey, mise en scène, mièvre, personnages, scénario, tautou, touchant"
  },
  "notice": "Avis FICTIFS rédigés pour la démonstration hors ligne de NeutraView. Ce ne sont pas des avis réels d'utilisateurs IMDb ou SensCritique. Les fiches (année, réalisation, synopsis) sont factuelles et sans spoiler.",
  "query": "amelie",

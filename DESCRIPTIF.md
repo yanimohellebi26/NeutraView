@@ -18,8 +18,9 @@ and keeps only what several people say, quoted from the reviews themselves.
   scrapers; their parsing is tested on frozen HTML.
 - Each review's sentiment comes from its rating (≥ 70 % of the scale positive, ≤ 40 % negative), with a small
   lexicon as a fallback.
-- The neutral summary is extractive: sentiment split, sentences containing at least two words shared by several
-  reviews, recurring keywords.
+- The neutral summary shows the sentiment split, the recurring keywords and the shared points: an aspect of the film
+  (plot, music, characters…) judged the same way by at least two distinct reviews, praise and criticism alike, with
+  the number of reviews for and against and the source quotes. It relies on a lexicon, without an LLM.
 - With an OpenAI key, an LLM (`gpt-4o-mini` by default) writes the spoiler-free presentation and the
   recommendations (JSON output). Without a key, the app falls back to the catalogue sheet and keyword matching.
 - The React + Vite + MUI frontend shows the sentiment bar, shared points and reviews. It can also be built as a

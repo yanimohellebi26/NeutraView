@@ -54,7 +54,11 @@ def test_neutral_summary_counts_and_shared_points():
     # Mots partagés par plusieurs avis, sans mots-outils
     assert result["key_points"]["top_words"][:2] == ["musique", "scénario"]
     assert "est" not in result["key_points"]["top_words"]
-    assert any("musique" in s for s in result["key_points"]["relevant_sentences"])
+    # L'éloge (musique) et la critique (scénario : « manque de rythme », « confus ») partagés
+    points = [(p["aspect"], p["judgement"]) for p in result["key_points"]["shared_points"]]
+    assert points == [("Musique", "favorable"), ("Scénario", "défavorable")]
+    assert "- Musique : 2 avis pour, 0 contre" in result["summary"]
+    assert "- Scénario : 1 avis pour, 2 contre" in result["summary"]
 
 
 def test_neutral_summary_majority():
