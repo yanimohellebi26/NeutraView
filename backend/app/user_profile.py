@@ -2,13 +2,11 @@ from collections import Counter
 from typing import Dict, List, Optional
 
 from .models import Review, UserProfile
-from .sentiment import SentimentAnalyzer
+from .sentiment import LABELS, UNDETERMINED
 
 
 class UserProfileAnalyzer:
     def __init__(self):
-        self.sentiment_analyzer = SentimentAnalyzer()
-
         # Catégories de genres pour l'analyse
         self.genre_categories = {
             "action": {"action", "aventure", "super-héros", "combat"},
@@ -128,9 +126,9 @@ class UserProfileAnalyzer:
         total_rating = sum(review.confidence for review in reviews)
         average_rating = total_rating / total_reviews
 
-        # Analyse des sentiments
-        sentiment_analysis = self.sentiment_analyzer.analyze_reviews(reviews)
-        sentiment_distribution = sentiment_analysis["sentiment_distribution"]
+        # Répartition des sentiments portés par les avis (note, sinon lexique)
+        sentiment_counts = Counter(review.sentiment for review in reviews)
+        sentiment_distribution = {label: sentiment_counts[label] / total_reviews for label in (*LABELS, UNDETERMINED)}
 
         # Extraction des genres
         genres = []

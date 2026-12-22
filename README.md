@@ -62,7 +62,7 @@ hébergeur de fichiers statiques convient.
 | Fonction | Comment | Sans clé API |
 |---|---|---|
 | Avis d'un film | Mode démo : catalogue JSON embarqué. Mode live : scraping IMDb et SensCritique (hors service, voir [Limites](#limites)) | oui |
-| Sentiment par avis | Déduit de la note : ≥ 70 % de l'échelle positif, ≤ 40 % négatif, neutre entre les deux | oui |
+| Sentiment par avis | Déduit de la note : ≥ 70 % de l'échelle positif, ≤ 40 % négatif, neutre entre les deux. Sans note : lexique ; si le lexique ne reconnaît rien, l'avis est « indéterminé » et compté hors répartition | oui |
 | Résumé neutre | Répartition des sentiments, [points partagés](#points-partagés) par au moins deux avis avec citations, mots-clés récurrents | oui |
 | L'histoire sans spoiler | LLM (OpenAI, `gpt-4o-mini` par défaut) avec un prompt structuré en cinq sections | fiche factuelle du catalogue |
 | « Trouve ton histoire » | LLM avec réponse JSON (titre, année, format, plateformes) | correspondance par mots-clés sur le catalogue de démo |
@@ -154,7 +154,7 @@ l'export statique pour le backend ; eslint, tests, build et build statique pour 
 | `GET` | `/` | Mode courant, LLM disponible ou non |
 | `GET` | `/health` | Sonde de santé (utilisée par Docker) |
 | `GET` | `/films` | Titres du catalogue de démo |
-| `GET` | `/search/{titre}?max_results=10` | Avis, répartition des sentiments, résumé neutre |
+| `GET` | `/search/{titre}?max_results=10` | Avis (sources alternées, dans l'ordre de chaque site), répartition des sentiments, résumé neutre |
 | `GET` | `/story/{titre}` | Présentation sans spoiler (LLM ou fiche de démo) |
 | `POST` | `/suggestions` | Recommandations ; corps `{"prompt": "..."}` |
 | `GET` | `/user/{pseudo}?source=imdb` | Profil d'un auteur d'avis (mode live uniquement) |
@@ -169,7 +169,7 @@ flowchart LR
     N -->|/api/*| A[FastAPI]
     A -->|mode démo| D[(demo_films.json<br/>avis fictifs)]
     A -->|mode live| S[Scrapers<br/>IMDb, SensCritique]
-    A --> SE[Sentiment<br/>depuis la note]
+    A --> SE[Sentiment<br/>note, sinon lexique]
     SE --> R[Résumé neutre<br/>points partagés]
     A -.->|si OPENAI_API_KEY| O[OpenAI<br/>histoire, suggestions]
     A -.->|si NEUTRAVIEW_USE_T5| T[T5<br/>résumé abstractif]
@@ -182,7 +182,7 @@ backend/
     config.py           variables d'environnement
     demo.py             catalogue de démo, recherche de titre, repli sans LLM
     data/demo_films.json
-    sentiment.py        sentiment à partir de la note, lexique de secours
+    sentiment.py        sentiment à partir de la note, sinon du lexique
     lexicon.py          mots de jugement et négations
     shared_points.py    points partagés par aspect et par jugement
     neutral_summary.py  résumé neutre
@@ -213,8 +213,10 @@ docker-compose.yml      backend + frontend (nginx)
   simples par une page anti-robot (HTTP 202), et SensCritique est devenu une application Next.js dont le HTML ne
   contient plus les sélecteurs `.elco-*` du scraper. Chaque source en échec est ignorée sans faire tomber l'API.
   C'est la raison d'être du mode démo ; le code de scraping reste testé sur du HTML figé.
-- **Le sentiment vient de la note**, pas d'un modèle de langue. Le lexique de secours (avis sans note) est
-  rudimentaire.
+- **Le sentiment vient de la note**, pas d'un modèle de langue. Le lexique qui classe les avis sans note est
+  rudimentaire et sa précision sur de vrais avis n'est pas mesurée : l'API indique la méthode de chaque avis
+  (`sentiment_source`) et l'interface dit combien d'avis ont été classés d'après leur texte. Les avis du mode démo
+  ont tous une note.
 - **Les points partagés dépendent d'un lexique** : un aspect ou une tournure qu'il ne connaît pas est ignoré, et
   l'ironie lui échappe. Les nombres d'avis pour et contre sont donc des minimums.
 - **Le catalogue de démo compte trois films** et ses avis sont fictifs.

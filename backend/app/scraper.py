@@ -15,6 +15,7 @@ import asyncio
 import logging
 import re
 from datetime import datetime
+from itertools import zip_longest
 from typing import Dict, List, Optional
 from urllib.parse import quote_plus
 
@@ -23,7 +24,7 @@ from bs4 import BeautifulSoup
 from tenacity import retry, stop_after_attempt, wait_fixed
 
 from .models import Review, UserProfile
-from .sentiment import sentiment_from_rating
+from .sentiment import UNDETERMINED, classify
 
 logger = logging.getLogger(__name__)
 
@@ -52,7 +53,6 @@ def _float(element) -> Optional[float]:
 
 
 def _review(title, content, author, date, rating, source, url=None, scale=10.0) -> Review:
-    rated = sentiment_from_rating(rating, scale) or {"sentiment": "neutre", "confidence": 0.0}
     return Review(
         title=title,
         content=content,
@@ -62,8 +62,7 @@ def _review(title, content, author, date, rating, source, url=None, scale=10.0) 
         rating_scale=scale,
         source=source,
         url=url,
-        sentiment=rated["sentiment"],
-        confidence=rated["confidence"],
+        **classify(rating, scale, content),
     )
 
 
@@ -172,20 +171,24 @@ class ReviewScraper:
         self.user_profiles: Dict[str, UserProfile] = {}
 
     async def search_reviews(self, query: str, max_results: int = 10) -> List[Review]:
-        """Interroge toutes les sources en parallèle ; une source en échec est ignorée."""
+        """Interroge toutes les sources en parallèle ; une source en échec est ignorée.
+
+        Les avis gardent l'ordre de leur site et les sources alternent : la limite
+        `max_results` n'écarte ni un sentiment ni une source en particulier.
+        """
         names = list(self.sources)
         results = await asyncio.gather(
             *(self.sources[name].get_reviews(query) for name in names),
             return_exceptions=True,
         )
-        all_reviews: List[Review] = []
+        by_source: List[List[Review]] = []
         for name, result in zip(names, results, strict=False):
             if isinstance(result, Exception):
                 logger.warning("Source %s en échec : %s", name, result)
                 continue
-            all_reviews.extend(result)
-        all_reviews.sort(key=lambda r: r.confidence, reverse=True)
-        return all_reviews[:max_results]
+            by_source.append(result)
+        alternated = [review for rank in zip_longest(*by_source) for review in rank if review is not None]
+        return alternated[:max_results]
 
     async def get_user_profile_imdb(self, username: str) -> Optional[UserProfile]:
         """Profil d'un utilisateur IMDb à partir de sa page d'avis."""
@@ -230,7 +233,7 @@ class ReviewScraper:
     def _store_profile(self, username: str, source: str, reviews: List[Review]) -> UserProfile:
         total = len(reviews)
         ratings = [r.rating for r in reviews if r.rating is not None]
-        counts = {"positif": 0, "neutre": 0, "négatif": 0}
+        counts = {"positif": 0, "neutre": 0, "négatif": 0, UNDETERMINED: 0}
         for review in reviews:
             counts[review.sentiment] += 1
         profile = UserProfile(

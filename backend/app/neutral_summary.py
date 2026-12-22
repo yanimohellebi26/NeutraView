@@ -4,7 +4,7 @@ from collections import Counter
 from typing import Dict, Iterable, List
 
 from .models import Review
-from .sentiment import SentimentAnalyzer
+from .sentiment import LABELS, UNDETERMINED
 from .shared_points import FAVORABLE, find_shared_points
 
 # Mots à exclure des mots-clés
@@ -49,9 +49,6 @@ def _point_line(point: Dict) -> str:
 
 
 class NeutralSummaryGenerator:
-    def __init__(self):
-        self.sentiment_analyzer = SentimentAnalyzer()
-
     def generate_summary(self, reviews: List[Review], cast: Iterable[str] = ()) -> Dict:
         """Résumé neutre : répartition des sentiments, points partagés, mots-clés.
 
@@ -61,23 +58,29 @@ class NeutralSummaryGenerator:
             return {
                 "summary": "Aucun avis disponible pour générer un résumé.",
                 "sentiment_distribution": {"positif": 0.0, "négatif": 0.0, "neutre": 0.0},
-                "dominant_sentiment": "neutre",
+                "dominant_sentiment": UNDETERMINED,
+                "classified_count": 0,
+                "sentiment_sources": {"note": 0, "lexique": 0, "aucune": 0},
                 "key_points": {"top_words": [], "shared_points": []},
-                "sentiment_analysis": self.sentiment_analyzer.analyze_reviews([]),
             }
 
-        # Répartition des sentiments portés par les avis
+        # Répartition des sentiments, sur les avis dont le sentiment est connu (note, sinon
+        # lexique) ; les avis indéterminés sont comptés à part
         counts = Counter(review.sentiment for review in reviews)
+        sources = Counter(review.sentiment_source for review in reviews)
+        classified = sum(counts[label] for label in LABELS)
         distribution = {
-            label: round(counts.get(label, 0) / len(reviews), 3)
-            for label in ("positif", "négatif", "neutre")
+            label: round(counts[label] / classified, 3) if classified else 0.0
+            for label in LABELS
         }
-        dominant = max(distribution, key=distribution.get)
+        dominant = max(distribution, key=distribution.get) if classified else UNDETERMINED
         # Arrondi au demi supérieur, comme Math.round côté frontend (round() de Python
         # arrondit 62,5 à 62 et le frontend afficherait 63 %)
         percents = {label: math.floor(share * 100 + 0.5) for label, share in distribution.items()}
 
-        if distribution[dominant] >= 0.6:
+        if not classified:
+            summary_parts = ["Aucun avis n'a de note ni de jugement reconnu : répartition impossible."]
+        elif distribution[dominant] >= 0.6:
             summary_parts = [f"Les avis sont majoritairement {dominant}s ({percents[dominant]} %)."]
         else:
             summary_parts = [
@@ -101,6 +104,7 @@ class NeutralSummaryGenerator:
             "summary": "\n".join(summary_parts),
             "sentiment_distribution": distribution,
             "dominant_sentiment": dominant,
-            "sentiment_analysis": self.sentiment_analyzer.analyze_reviews(reviews),
+            "classified_count": classified,
+            "sentiment_sources": {source: sources[source] for source in ("note", "lexique", "aucune")},
             "key_points": {"top_words": keywords, "shared_points": points},
         }

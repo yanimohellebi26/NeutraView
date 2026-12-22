@@ -73,7 +73,14 @@ def test_imdb_reviews_are_parsed_with_rating_based_sentiment():
     assert first.source == "IMDb"
     assert second.sentiment == "négatif"
     assert third.title == "Avis sans titre"
-    assert third.rating is None and third.sentiment == "neutre"
+    assert third.rating is None and third.sentiment == "indéterminé"
+
+
+def test_unrated_review_with_a_clearly_negative_text_is_negative():
+    html = '<div class="lister-item-content"><div class="text">Ennuyeux, confus et décevant.</div></div>'
+    [review] = parse_imdb_reviews(html)
+    assert review.rating is None
+    assert (review.sentiment, review.sentiment_source) == ("négatif", "lexique")
 
 
 def test_senscritique_reviews_accept_decimal_comma():
@@ -94,7 +101,17 @@ class _Source:
         return self.result
 
 
-def test_search_ignores_failing_source_and_sorts_by_confidence():
+def test_truncation_does_not_depend_on_confidence():
+    extreme = [Review(title=f"extrême {i}", sentiment="positif", confidence=100.0) for i in range(10)]
+    average = [Review(title=f"moyen {i}", sentiment="neutre", confidence=0.0) for i in range(10)]
+    scraper = ReviewScraper()
+    scraper.sources = {"IMDb": _Source(extreme), "SensCritique": _Source(average)}
+    reviews = asyncio.run(scraper.search_reviews("Pulp Fiction", max_results=10))
+    assert [r.title for r in reviews[:4]] == ["extrême 0", "moyen 0", "extrême 1", "moyen 1"]
+    assert [r.sentiment for r in reviews].count("neutre") == 5
+
+
+def test_search_ignores_failing_source_and_keeps_site_order():
     scraper = ReviewScraper()
     scraper.sources = {
         "IMDb": _Source(RuntimeError("IMDb HTTP 202")),
@@ -104,7 +121,7 @@ def test_search_ignores_failing_source_and_sorts_by_confidence():
         ]),
     }
     reviews = asyncio.run(scraper.search_reviews("Pulp Fiction", max_results=5))
-    assert [r.title for r in reviews] == ["tranché", "tiède"]
+    assert [r.title for r in reviews] == ["tiède", "tranché"]
 
 
 @pytest.mark.live

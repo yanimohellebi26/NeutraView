@@ -4,6 +4,7 @@ import SharedPoints from './SharedPoints';
 
 const NeutralSummary = ({ summary, total }) => {
   const [headline] = summary.summary.split('\n');
+  const { lexique: fromText = 0, aucune: unknown = 0 } = summary.sentiment_sources || {};
   const points = summary.key_points?.shared_points || [];
   const keywords = summary.key_points?.top_words?.slice(0, 10) || [];
 
@@ -17,7 +18,19 @@ const NeutralSummary = ({ summary, total }) => {
           {headline}
         </Typography>
 
-        <SentimentBar distribution={summary.sentiment_distribution} total={total} />
+        {summary.classified_count > 0 && (
+          <SentimentBar distribution={summary.sentiment_distribution} total={summary.classified_count} />
+        )}
+        {(fromText > 0 || unknown > 0) && (
+          <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>
+            {[
+              fromText > 0 && `${fromText} avis sans note classé(s) d'après leur texte`,
+              unknown > 0 && `${unknown} avis non classé(s), hors répartition`,
+            ]
+              .filter(Boolean)
+              .join(' · ')}
+          </Typography>
+        )}
 
         {total > 0 && <SharedPoints points={points} />}
 

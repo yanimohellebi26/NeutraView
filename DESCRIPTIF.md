@@ -16,8 +16,8 @@ and keeps only what several people say, quoted from the reviews themselves.
 - The FastAPI backend gets reviews from an embedded demo catalogue (three films, fictional reviews clearly
   labelled as such) or, in live mode, from IMDb and SensCritique scrapers. Both sites currently block these
   scrapers; their parsing is tested on frozen HTML.
-- Each review's sentiment comes from its rating (≥ 70 % of the scale positive, ≤ 40 % negative), with a small
-  lexicon as a fallback.
+- Each review's sentiment comes from its rating (≥ 70 % of the scale positive, ≤ 40 % negative). A review
+  without a rating goes through a small lexicon; if no judgement word is found, it is counted apart as undetermined.
 - The neutral summary shows the sentiment split, the recurring keywords and the shared points: an aspect of the film
   (plot, music, characters…) judged the same way by at least two distinct reviews, praise and criticism alike, with
   the number of reviews for and against and the source quotes. It relies on a lexicon, without an LLM.

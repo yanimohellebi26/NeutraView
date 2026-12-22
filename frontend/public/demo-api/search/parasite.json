@@ -35,6 +35,7 @@
  },
  "mode": "demo",
  "neutral_summary": {
+  "classified_count": 8,
   "dominant_sentiment": "positif",
   "key_points": {
    "shared_points": [
@@ -390,109 +391,15 @@
     "thriller"
    ]
   },
-  "sentiment_analysis": {
-   "confidence": 0.5,
-   "detailed_analysis": [
-    {
-     "author": "spectateur_demo_09",
-     "confidence": 1.0,
-     "scores": {
-      "neutre": 0.0,
-      "négatif": 0.0,
-      "positif": 1.0
-     },
-     "sentiment": "positif",
-     "title": "Une satire précise"
-    },
-    {
-     "author": "spectateur_demo_10",
-     "confidence": 0.0,
-     "scores": {
-      "neutre": 1.0,
-      "négatif": 0.0,
-      "positif": 0.0
-     },
-     "sentiment": "neutre",
-     "title": "Trois genres en un"
-    },
-    {
-     "author": "spectateur_demo_11",
-     "confidence": 0.0,
-     "scores": {
-      "neutre": 1.0,
-      "négatif": 0.0,
-      "positif": 0.0
-     },
-     "sentiment": "neutre",
-     "title": "Drôle puis glaçant"
-    },
-    {
-     "author": "spectateur_demo_12",
-     "confidence": 1.0,
-     "scores": {
-      "neutre": 0.0,
-      "négatif": 0.0,
-      "positif": 1.0
-     },
-     "sentiment": "positif",
-     "title": "Un dernier acte forcé"
-    },
-    {
-     "author": "spectateur_demo_13",
-     "confidence": 0.0,
-     "scores": {
-      "neutre": 1.0,
-      "négatif": 0.0,
-      "positif": 0.0
-     },
-     "sentiment": "neutre",
-     "title": "Rire et réfléchir"
-    },
-    {
-     "author": "spectateur_demo_14",
-     "confidence": 0.0,
-     "scores": {
-      "neutre": 1.0,
-      "négatif": 0.0,
-      "positif": 0.0
-     },
-     "sentiment": "neutre",
-     "title": "Trop appuyé"
-    },
-    {
-     "author": "spectateur_demo_15",
-     "confidence": 1.0,
-     "scores": {
-      "neutre": 0.0,
-      "négatif": 0.0,
-      "positif": 1.0
-     },
-     "sentiment": "positif",
-     "title": "La pluie et les escaliers"
-    },
-    {
-     "author": "spectateur_demo_16",
-     "confidence": 1.0,
-     "scores": {
-      "neutre": 0.0,
-      "négatif": 0.0,
-      "positif": 1.0
-     },
-     "sentiment": "positif",
-     "title": "Efficace"
-    }
-   ],
-   "overall_sentiment": "positif",
-   "sentiment_distribution": {
-    "neutre": 0.5,
-    "négatif": 0.0,
-    "positif": 0.5
-   }
-  },
   "sentiment_distribution": {
    "neutre": 0.125,
    "négatif": 0.125,
    "positif": 0.75
+  },
+  "sentiment_sources": {
+   "aucune": 0,
+   "lexique": 0,
+   "note": 8
   },
   "summary": "Les avis sont majoritairement positifs (75 %).\nAppréciés par plusieurs avis :\n- Scénario : 4 avis pour, 2 contre\n- Mise en scène : 4 avis pour, 0 contre\n- Interprétation : 4 avis pour, 0 contre\n- Rythme : 2 avis pour, 0 contre\n- Propos : 2 avis pour, 1 contre\n- Humour : 2 avis pour, 0 contre\nCritiqués par plusieurs avis :\n- Scénario : 4 avis pour, 2 contre\n- Fin : 0 avis pour, 2 contre\n\nMots-clés récurrents :\nscénario, acteurs, mise en scène, maison, inégalités, remarquable, social, sociales, thriller"
  },
@@ -507,6 +414,7 @@
    "rating": 10.0,
    "rating_scale": 10.0,
    "sentiment": "positif",
+   "sentiment_source": "note",
    "source": "Démo (avis fictifs)",
    "title": "Une satire précise",
    "url": null
@@ -519,6 +427,7 @@
    "rating": 9.0,
    "rating_scale": 10.0,
    "sentiment": "positif",
+   "sentiment_source": "note",
    "source": "Démo (avis fictifs)",
    "title": "Trois genres en un",
    "url": null
@@ -531,6 +440,7 @@
    "rating": 8.0,
    "rating_scale": 10.0,
    "sentiment": "positif",
+   "sentiment_source": "note",
    "source": "Démo (avis fictifs)",
    "title": "Drôle puis glaçant",
    "url": null
@@ -543,6 +453,7 @@
    "rating": 5.0,
    "rating_scale": 10.0,
    "sentiment": "neutre",
+   "sentiment_source": "note",
    "source": "Démo (avis fictifs)",
    "title": "Un dernier acte forcé",
    "url": null
@@ -555,6 +466,7 @@
    "rating": 9.0,
    "rating_scale": 10.0,
    "sentiment": "positif",
+   "sentiment_source": "note",
    "source": "Démo (avis fictifs)",
    "title": "Rire et réfléchir",
    "url": null
@@ -567,6 +479,7 @@
    "rating": 4.0,
    "rating_scale": 10.0,
    "sentiment": "négatif",
+   "sentiment_source": "note",
    "source": "Démo (avis fictifs)",
    "title": "Trop appuyé",
    "url": null
@@ -579,6 +492,7 @@
    "rating": 8.0,
    "rating_scale": 10.0,
    "sentiment": "positif",
+   "sentiment_source": "note",
    "source": "Démo (avis fictifs)",
    "title": "La pluie et les escaliers",
    "url": null
@@ -591,6 +505,7 @@
    "rating": 7.0,
    "rating_scale": 10.0,
    "sentiment": "positif",
+   "sentiment_source": "note",
    "source": "Démo (avis fictifs)",
    "title": "Efficace",
    "url": null

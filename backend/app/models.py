@@ -14,7 +14,8 @@ class Review(BaseModel):
     url: Optional[str] = None
     rating: Optional[float] = None
     rating_scale: float = 10.0
-    sentiment: str = "neutre"
+    sentiment: str = "indéterminé"
+    sentiment_source: str = "aucune"  # « note », « lexique » ou « aucune »
     confidence: float = 0.0
 
 

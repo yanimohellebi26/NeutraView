@@ -34,6 +34,7 @@
  },
  "mode": "demo",
  "neutral_summary": {
+  "classified_count": 8,
   "dominant_sentiment": "positif",
   "key_points": {
    "shared_points": [
@@ -334,109 +335,15 @@
     "rythme"
    ]
   },
-  "sentiment_analysis": {
-   "confidence": 0.5625,
-   "detailed_analysis": [
-    {
-     "author": "spectateur_demo_01",
-     "confidence": 0.0,
-     "scores": {
-      "neutre": 1.0,
-      "négatif": 0.0,
-      "positif": 0.0
-     },
-     "sentiment": "neutre",
-     "title": "Vertigineux"
-    },
-    {
-     "author": "spectateur_demo_02",
-     "confidence": 1.0,
-     "scores": {
-      "neutre": 0.0,
-      "négatif": 0.0,
-      "positif": 1.0
-     },
-     "sentiment": "positif",
-     "title": "Le couloir en apesanteur"
-    },
-    {
-     "author": "spectateur_demo_03",
-     "confidence": 0.0,
-     "scores": {
-      "neutre": 1.0,
-      "négatif": 0.0,
-      "positif": 0.0
-     },
-     "sentiment": "neutre",
-     "title": "Beaucoup d'explications"
-    },
-    {
-     "author": "spectateur_demo_04",
-     "confidence": 1.0,
-     "scores": {
-      "neutre": 0.0,
-      "négatif": 0.0,
-      "positif": 1.0
-     },
-     "sentiment": "positif",
-     "title": "Un chef-d'œuvre"
-    },
-    {
-     "author": "spectateur_demo_05",
-     "confidence": 0.5,
-     "scores": {
-      "neutre": 0.0,
-      "négatif": 0.5,
-      "positif": 0.5
-     },
-     "sentiment": "positif",
-     "title": "Des longueurs"
-    },
-    {
-     "author": "spectateur_demo_06",
-     "confidence": 1.0,
-     "scores": {
-      "neutre": 0.0,
-      "négatif": 1.0,
-      "positif": 0.0
-     },
-     "sentiment": "négatif",
-     "title": "Prétentieux"
-    },
-    {
-     "author": "spectateur_demo_07",
-     "confidence": 1.0,
-     "scores": {
-      "neutre": 0.0,
-      "négatif": 0.0,
-      "positif": 1.0
-     },
-     "sentiment": "positif",
-     "title": "Un montage remarquable"
-    },
-    {
-     "author": "spectateur_demo_08",
-     "confidence": 0.0,
-     "scores": {
-      "neutre": 1.0,
-      "négatif": 0.0,
-      "positif": 0.0
-     },
-     "sentiment": "neutre",
-     "title": "Exigeant"
-    }
-   ],
-   "overall_sentiment": "positif",
-   "sentiment_distribution": {
-    "neutre": 0.375,
-    "négatif": 0.125,
-    "positif": 0.5
-   }
-  },
   "sentiment_distribution": {
    "neutre": 0.125,
    "négatif": 0.25,
    "positif": 0.625
+  },
+  "sentiment_sources": {
+   "aucune": 0,
+   "lexique": 0,
+   "note": 8
   },
   "summary": "Les avis sont majoritairement positifs (63 %).\nAppréciés par plusieurs avis :\n- Scénario : 5 avis pour, 1 contre\n- Musique : 5 avis pour, 0 contre\n- Image et effets visuels : 4 avis pour, 1 contre\n- Montage : 2 avis pour, 0 contre\n- Interprétation : 2 avis pour, 0 contre\nCritiqués par plusieurs avis :\n- Personnages : 0 avis pour, 2 contre\n- Explications : 0 avis pour, 2 contre\n\nMots-clés récurrents :\nscénario, musique, effets visuels, rêve, attention, dernière, fin, heure, montage, personnages"
  },
@@ -451,6 +358,7 @@
    "rating": 9.0,
    "rating_scale": 10.0,
    "sentiment": "positif",
+   "sentiment_source": "note",
    "source": "Démo (avis fictifs)",
    "title": "Vertigineux",
    "url": null
@@ -463,6 +371,7 @@
    "rating": 8.0,
    "rating_scale": 10.0,
    "sentiment": "positif",
+   "sentiment_source": "note",
    "source": "Démo (avis fictifs)",
    "title": "Le couloir en apesanteur",
    "url": null
@@ -475,6 +384,7 @@
    "rating": 4.0,
    "rating_scale": 10.0,
    "sentiment": "négatif",
+   "sentiment_source": "note",
    "source": "Démo (avis fictifs)",
    "title": "Beaucoup d'explications",
    "url": null
@@ -487,6 +397,7 @@
    "rating": 10.0,
    "rating_scale": 10.0,
    "sentiment": "positif",
+   "sentiment_source": "note",
    "source": "Démo (avis fictifs)",
    "title": "Un chef-d'œuvre",
    "url": null
@@ -499,6 +410,7 @@
    "rating": 6.0,
    "rating_scale": 10.0,
    "sentiment": "neutre",
+   "sentiment_source": "note",
    "source": "Démo (avis fictifs)",
    "title": "Des longueurs",
    "url": null
@@ -511,6 +423,7 @@
    "rating": 3.0,
    "rating_scale": 10.0,
    "sentiment": "négatif",
+   "sentiment_source": "note",
    "source": "Démo (avis fictifs)",
    "title": "Prétentieux",
    "url": null
@@ -523,6 +436,7 @@
    "rating": 9.0,
    "rating_scale": 10.0,
    "sentiment": "positif",
+   "sentiment_source": "note",
    "source": "Démo (avis fictifs)",
    "title": "Un montage remarquable",
    "url": null
@@ -535,6 +449,7 @@
    "rating": 7.0,
    "rating_scale": 10.0,
    "sentiment": "positif",
+   "sentiment_source": "note",
    "source": "Démo (avis fictifs)",
    "title": "Exigeant",
    "url": null

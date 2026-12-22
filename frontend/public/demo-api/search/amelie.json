@@ -36,6 +36,7 @@
  },
  "mode": "demo",
  "neutral_summary": {
+  "classified_count": 8,
   "dominant_sentiment": "positif",
   "key_points": {
    "shared_points": [
@@ -288,109 +289,15 @@
     "touchant"
    ]
   },
-  "sentiment_analysis": {
-   "confidence": 0.75,
-   "detailed_analysis": [
-    {
-     "author": "spectateur_demo_17",
-     "confidence": 0.0,
-     "scores": {
-      "neutre": 1.0,
-      "négatif": 0.0,
-      "positif": 0.0
-     },
-     "sentiment": "neutre",
-     "title": "Un conte poétique"
-    },
-    {
-     "author": "spectateur_demo_18",
-     "confidence": 1.0,
-     "scores": {
-      "neutre": 0.0,
-      "négatif": 0.0,
-      "positif": 1.0
-     },
-     "sentiment": "positif",
-     "title": "Les petits détails"
-    },
-    {
-     "author": "spectateur_demo_19",
-     "confidence": 1.0,
-     "scores": {
-      "neutre": 0.0,
-      "négatif": 1.0,
-      "positif": 0.0
-     },
-     "sentiment": "négatif",
-     "title": "Trop mièvre"
-    },
-    {
-     "author": "spectateur_demo_20",
-     "confidence": 1.0,
-     "scores": {
-      "neutre": 0.0,
-      "négatif": 0.0,
-      "positif": 1.0
-     },
-     "sentiment": "positif",
-     "title": "Un film qui donne le sourire"
-    },
-    {
-     "author": "spectateur_demo_21",
-     "confidence": 1.0,
-     "scores": {
-      "neutre": 0.0,
-      "négatif": 0.0,
-      "positif": 1.0
-     },
-     "sentiment": "positif",
-     "title": "Un rythme qui s'essouffle"
-    },
-    {
-     "author": "spectateur_demo_22",
-     "confidence": 0.0,
-     "scores": {
-      "neutre": 1.0,
-      "négatif": 0.0,
-      "positif": 0.0
-     },
-     "sentiment": "neutre",
-     "title": "Trop appuyé"
-    },
-    {
-     "author": "spectateur_demo_23",
-     "confidence": 1.0,
-     "scores": {
-      "neutre": 0.0,
-      "négatif": 0.0,
-      "positif": 1.0
-     },
-     "sentiment": "positif",
-     "title": "Des personnages attachants"
-    },
-    {
-     "author": "spectateur_demo_24",
-     "confidence": 1.0,
-     "scores": {
-      "neutre": 1.0,
-      "négatif": 0.0,
-      "positif": 0.0
-     },
-     "sentiment": "neutre",
-     "title": "Un classique charmant"
-    }
-   ],
-   "overall_sentiment": "positif",
-   "sentiment_distribution": {
-    "neutre": 0.375,
-    "négatif": 0.125,
-    "positif": 0.5
-   }
-  },
   "sentiment_distribution": {
    "neutre": 0.125,
    "négatif": 0.25,
    "positif": 0.625
+  },
+  "sentiment_sources": {
+   "aucune": 0,
+   "lexique": 0,
+   "note": 8
   },
   "summary": "Les avis sont majoritairement positifs (63 %).\nAppréciés par plusieurs avis :\n- Musique : 6 avis pour, 0 contre\n- Image et effets visuels : 4 avis pour, 1 contre\n- Mise en scène : 2 avis pour, 0 contre\n- Interprétation : 2 avis pour, 0 contre\n- Émotion : 2 avis pour, 0 contre\nCritiqués par plusieurs avis :\n- Personnages : 1 avis pour, 2 contre\n\nMots-clés récurrents :\nmusique, audrey, mise en scène, mièvre, personnages, scénario, tautou, touchant"
  },
@@ -405,6 +312,7 @@
    "rating": 9.0,
    "rating_scale": 10.0,
    "sentiment": "positif",
+   "sentiment_source": "note",
    "source": "Démo (avis fictifs)",
    "title": "Un conte poétique",
    "url": null
@@ -417,6 +325,7 @@
    "rating": 8.0,
    "rating_scale": 10.0,
    "sentiment": "positif",
+   "sentiment_source": "note",
    "source": "Démo (avis fictifs)",
    "title": "Les petits détails",
    "url": null
@@ -429,6 +338,7 @@
    "rating": 3.0,
    "rating_scale": 10.0,
    "sentiment": "négatif",
+   "sentiment_source": "note",
    "source": "Démo (avis fictifs)",
    "title": "Trop mièvre",
    "url": null
@@ -441,6 +351,7 @@
    "rating": 10.0,
    "rating_scale": 10.0,
    "sentiment": "positif",
+   "sentiment_source": "note",
    "source": "Démo (avis fictifs)",
    "title": "Un film qui donne le sourire",
    "url": null
@@ -453,6 +364,7 @@
    "rating": 6.0,
    "rating_scale": 10.0,
    "sentiment": "neutre",
+   "sentiment_source": "note",
    "source": "Démo (avis fictifs)",
    "title": "Un rythme qui s'essouffle",
    "url": null
@@ -465,6 +377,7 @@
    "rating": 4.0,
    "rating_scale": 10.0,
    "sentiment": "négatif",
+   "sentiment_source": "note",
    "source": "Démo (avis fictifs)",
    "title": "Trop appuyé",
    "url": null
@@ -477,6 +390,7 @@
    "rating": 9.0,
    "rating_scale": 10.0,
    "sentiment": "positif",
+   "sentiment_source": "note",
    "source": "Démo (avis fictifs)",
    "title": "Des personnages attachants",
    "url": null
@@ -489,6 +403,7 @@
    "rating": 7.0,
    "rating_scale": 10.0,
    "sentiment": "positif",
+   "sentiment_source": "note",
    "source": "Démo (avis fictifs)",
    "title": "Un classique charmant",
    "url": null
