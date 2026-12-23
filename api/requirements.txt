@@ -1,0 +1,4 @@
+# Dépendances de la fonction Vercel (api/index.py), sans le serveur uvicorn.
+fastapi>=0.115,<1
+httpx>=0.28,<1
+python-dotenv>=1.0,<2

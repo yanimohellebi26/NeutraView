@@ -1,0 +1,73 @@
+{
+ "reviewer": "Assistant IA (Claude) qui a écrit la méthode, seul annotateur",
+ "date": "2026-12-23",
+ "question": "La phrase exprime-t-elle ce jugement, sur cet aspect, de la part d'un critique ? Seuls les jugements faux ou discutables sont listés.",
+ "films": {
+  "Titanic": [
+   {
+    "mark": 13,
+    "critic": "Barbara Shulgasser",
+    "aspect": "Dialogues",
+    "verdict": "discutable",
+    "why": "vise l'écriture du scénario autant que les dialogues"
+   },
+   {
+    "mark": 14,
+    "critic": "Jacques Rivette",
+    "aspect": "Interprétation",
+    "verdict": "discutable",
+    "why": "Rivette est surtout cinéaste, ancien critique"
+   },
+   {
+    "mark": 15,
+    "critic": "Almar Haflidason",
+    "aspect": "Rythme",
+    "verdict": "faux",
+    "why": "éloge du film malgré sa durée, pas du rythme"
+   }
+  ],
+  "La Haine": [
+   {
+    "mark": 2,
+    "critic": "Alain Juppé",
+    "aspect": "Propos",
+    "verdict": "faux",
+    "why": "Alain Juppé est un responsable politique, pas un critique"
+   },
+   {
+    "mark": 3,
+    "critic": "Alain Juppé",
+    "aspect": "Film dans son ensemble",
+    "verdict": "faux",
+    "why": "Alain Juppé est un responsable politique, pas un critique"
+   }
+  ],
+  "Joker": [
+   {
+    "mark": 27,
+    "critic": "Glen Weldon",
+    "aspect": "Mise en scène",
+    "verdict": "faux",
+    "why": "porte sur l'adaptation des comics, pas sur la mise en scène"
+   }
+  ],
+  "Le Parrain": [
+   {
+    "mark": 18,
+    "critic": "Ophélie Wiel",
+    "aspect": "Propos",
+    "verdict": "discutable",
+    "why": "phrase descriptive, éloge implicite"
+   }
+  ],
+  "Portrait de la jeune fille en feu": [
+   {
+    "mark": 1,
+    "critic": "A. O. Scott",
+    "aspect": "Scénario",
+    "verdict": "discutable",
+    "why": "phrase descriptive, plutôt le propos que le scénario"
+   }
+  ]
+ }
+}

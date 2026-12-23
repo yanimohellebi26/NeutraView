@@ -1,0 +1,133 @@
+{
+ "status": "ok",
+ "query": "Le Fabuleux Destin d'Amélie Poulain",
+ "film": {
+  "title": "Le Fabuleux Destin d'Amélie Poulain",
+  "year": 2001,
+  "article": "Le Fabuleux Destin d'Amélie Poulain",
+  "lang": "fr",
+  "url": "https://fr.wikipedia.org/wiki/Le_Fabuleux_Destin_d%27Am%C3%A9lie_Poulain",
+  "revision": 242224990,
+  "revision_url": "https://fr.wikipedia.org/w/index.php?oldid=242224990",
+  "section": "Accueil critique",
+  "license": "CC BY-SA 4.0"
+ },
+ "alternatives": [],
+ "kind": "wikipedia",
+ "method": "llm",
+ "model": "gemini-3.5-flash",
+ "critics": 7,
+ "enough": true,
+ "extracted": 7,
+ "rejected": {},
+ "rows": [
+  {
+   "aspect": "Image et effets visuels",
+   "favorable": 1,
+   "unfavorable": 0,
+   "mixed": 0,
+   "critics": 1,
+   "shared": []
+  },
+  {
+   "aspect": "Mise en scène",
+   "favorable": 0,
+   "unfavorable": 1,
+   "mixed": 0,
+   "critics": 1,
+   "shared": []
+  },
+  {
+   "aspect": "Propos",
+   "favorable": 0,
+   "unfavorable": 1,
+   "mixed": 0,
+   "critics": 1,
+   "shared": []
+  },
+  {
+   "aspect": "Film dans son ensemble",
+   "favorable": 4,
+   "unfavorable": 0,
+   "mixed": 0,
+   "critics": 4,
+   "shared": [
+    "favorable"
+   ]
+  }
+ ],
+ "marks": [
+  {
+   "critic": "Le Journal du dimanche",
+   "outlet": "",
+   "quote": "un « petit bijou » qui met « la tête et le cœur en joie »",
+   "own_words": false,
+   "context": "Le Journal du dimanche parle d'un « petit bijou » qui met « la tête et le cœur en joie », Le Parisien estime que « le mot chef-d'œuvre reprend tout son sens », Première « en redemande pour le plaisir des yeux, pour rêver qu'on va changer de vie », Positif met en avant « une esthétisation du moindre plan et une composition minutieuse du décor », Le Monde évoque une « débauche de moyens et de talents » qui aurait pu conduire à l'indigestion s'il n'y avait « un vrai mystère, un espace pour l'imagination et le rêve ».",
+   "aspect": "Film dans son ensemble",
+   "judgement": "favorable"
+  },
+  {
+   "critic": "Le Parisien",
+   "outlet": "",
+   "quote": "le mot chef-d'œuvre reprend tout son sens",
+   "own_words": true,
+   "context": "Le Journal du dimanche parle d'un « petit bijou » qui met « la tête et le cœur en joie », Le Parisien estime que « le mot chef-d'œuvre reprend tout son sens », Première « en redemande pour le plaisir des yeux, pour rêver qu'on va changer de vie », Positif met en avant « une esthétisation du moindre plan et une composition minutieuse du décor », Le Monde évoque une « débauche de moyens et de talents » qui aurait pu conduire à l'indigestion s'il n'y avait « un vrai mystère, un espace pour l'imagination et le rêve ».",
+   "aspect": "Film dans son ensemble",
+   "judgement": "favorable"
+  },
+  {
+   "critic": "Première",
+   "outlet": "",
+   "quote": "en redemande pour le plaisir des yeux, pour rêver qu'on va changer de vie",
+   "own_words": true,
+   "context": "Le Journal du dimanche parle d'un « petit bijou » qui met « la tête et le cœur en joie », Le Parisien estime que « le mot chef-d'œuvre reprend tout son sens », Première « en redemande pour le plaisir des yeux, pour rêver qu'on va changer de vie », Positif met en avant « une esthétisation du moindre plan et une composition minutieuse du décor », Le Monde évoque une « débauche de moyens et de talents » qui aurait pu conduire à l'indigestion s'il n'y avait « un vrai mystère, un espace pour l'imagination et le rêve ».",
+   "aspect": "Film dans son ensemble",
+   "judgement": "favorable"
+  },
+  {
+   "critic": "Positif",
+   "outlet": "",
+   "quote": "une esthétisation du moindre plan et une composition minutieuse du décor",
+   "own_words": true,
+   "context": "Le Journal du dimanche parle d'un « petit bijou » qui met « la tête et le cœur en joie », Le Parisien estime que « le mot chef-d'œuvre reprend tout son sens », Première « en redemande pour le plaisir des yeux, pour rêver qu'on va changer de vie », Positif met en avant « une esthétisation du moindre plan et une composition minutieuse du décor », Le Monde évoque une « débauche de moyens et de talents » qui aurait pu conduire à l'indigestion s'il n'y avait « un vrai mystère, un espace pour l'imagination et le rêve ».",
+   "aspect": "Image et effets visuels",
+   "judgement": "favorable"
+  },
+  {
+   "critic": "Le Monde",
+   "outlet": "",
+   "quote": "une « débauche de moyens et de talents » qui aurait pu conduire à l'indigestion s'il n'y avait « un vrai mystère, un espace pour l'imagination et le rêve »",
+   "own_words": false,
+   "context": "Le Journal du dimanche parle d'un « petit bijou » qui met « la tête et le cœur en joie », Le Parisien estime que « le mot chef-d'œuvre reprend tout son sens », Première « en redemande pour le plaisir des yeux, pour rêver qu'on va changer de vie », Positif met en avant « une esthétisation du moindre plan et une composition minutieuse du décor », Le Monde évoque une « débauche de moyens et de talents » qui aurait pu conduire à l'indigestion s'il n'y avait « un vrai mystère, un espace pour l'imagination et le rêve ».",
+   "aspect": "Film dans son ensemble",
+   "judgement": "favorable"
+  },
+  {
+   "critic": "Serge Kaganski",
+   "outlet": "Les Inrockuptibles",
+   "quote": "attaqué pour sa représentation irréaliste et pittoresque de la société française contemporaine dans un univers de carte postale",
+   "own_words": false,
+   "context": "Toutefois, certains critiques comme Serge Kaganski des Inrockuptibles l'ont attaqué pour sa représentation irréaliste et pittoresque de la société française contemporaine dans un univers de carte postale d'une France d'autrefois avec très peu de minorités ethniques — ce qu'il considère être une forme de lepénisme latent.",
+   "aspect": "Propos",
+   "judgement": "défavorable"
+  },
+  {
+   "critic": "L'Humanité",
+   "outlet": "",
+   "quote": "une bluette au style publicitaire » « dans un Montmartre de carte postale",
+   "own_words": false,
+   "context": "L'Humanité, de son côté, évoque « une bluette au style publicitaire » « dans un Montmartre de carte postale ».",
+   "aspect": "Mise en scène",
+   "judgement": "défavorable"
+  }
+ ],
+ "summary": "Appréciés par au moins deux critiques : film dans son ensemble (4).",
+ "story": {
+  "general_summary": "Cette comédie romantique au ton de réalisme magique se déroule à Paris, principalement dans le quartier de Montmartre. Suite à une découverte fortuite la nuit de la mort de la princesse Diana, une jeune femme décide de changer de vie. Elle se lance le défi de retrouver le propriétaire d'une vieille boîte de souvenirs d'enfance pour la lui restituer anonymement. Si cette action réussit, elle choisit de consacrer son existence à faire le bien autour d'elle.",
+  "character_analysis": "Amélie Poulain est une jeune femme de vingt-trois ans timide, à l'imagination très riche, qui mène une vie simple et travaille comme serveuse. Son père est un homme taciturne et renfermé, autrefois médecin, qui l'a élevée dans l'isolement en lui diagnostiquant à tort une maladie cardiaque. Nino Quincampoix est un jeune homme décalé, ancien souffre-douleur à l'école, qui collectionne les photos d'identité jetées sous les cabines de photomaton.",
+  "additional_info": "Le film est une production franco-allemande coécrite et réalisée par Jean-Pierre Jeunet, sortie sur les écrans en 2001.",
+  "mode": "llm",
+  "model": "gemini-3.5-flash"
+ },
+ "recorded": "2026-12-23"
+}

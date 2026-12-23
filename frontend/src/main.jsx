@@ -1,19 +1,12 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { CssBaseline, ThemeProvider, createTheme } from '@mui/material';
-import './index.css';
+import '@fontsource-variable/archivo/wdth.css';
+import '@fontsource-variable/literata/wght.css';
+import './styles.css';
 import App from './App.jsx';
-
-const theme = createTheme({
-  palette: { mode: 'light', background: { default: '#fafafa' } },
-  shape: { borderRadius: 8 },
-});
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <ThemeProvider theme={theme}>
-      <CssBaseline />
-      <App />
-    </ThemeProvider>
+    <App />
   </StrictMode>,
 );

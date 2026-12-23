@@ -1,7 +1,8 @@
-"""Mode démo : catalogue embarqué d'avis FICTIFS, sans réseau ni clé API.
+"""Sans clé : catalogue embarqué de trois films, et corpus d'avis FICTIFS du lexique.
 
 Les fiches (année, réalisation, synopsis) sont factuelles ; les avis ont été
-rédigés pour la démonstration et sont signalés comme tels dans l'API et l'UI.
+rédigés pour mettre au point le lexique (shared_points.py) et ne servent qu'aux tests
+et à son évaluation : l'interface ne les montre pas.
 """
 import json
 import re
@@ -11,7 +12,6 @@ from pathlib import Path
 from typing import Dict, List, Optional
 
 from .models import Review
-from .sentiment import classify
 
 DATA_FILE = Path(__file__).parent / "data" / "demo_films.json"
 DEMO_SOURCE = "Démo (avis fictifs)"
@@ -81,7 +81,6 @@ def reviews_for(film: Dict) -> List[Review]:
             source=DEMO_SOURCE,
             rating=raw.get("rating"),
             rating_scale=10.0,
-            **classify(raw.get("rating"), 10.0, raw.get("content", "")),
         ))
     return reviews
 
@@ -122,15 +121,13 @@ def recommend_from_catalog(prompt: str, limit: int = 3) -> Dict:
             {
                 "title": film["title"],
                 "year": str(film["year"]),
-                "format": "film",
                 "description": film["synopsis"],
-                "platforms": "",
             }
             for film in matches
         ],
         "justification": (
             "Mode démo : correspondance par mots-clés sur trois films. "
-            "Avec OPENAI_API_KEY, les recommandations sont générées par un LLM."
+            "Avec une clé Gemini, les films sont proposés par le modèle."
         ),
         "mode": "demo",
     }

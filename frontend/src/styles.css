@@ -1,0 +1,603 @@
+/* Un relevé de mesures : une ligne centrale, le neutre, et des traits de part et d'autre. */
+:root {
+  --ground: #f3f7fa;
+  --ink: #14233a;
+  --soft: #53627a;
+  --rule: #d3dde6;
+  --against: #99600a; /* ocre */
+  --for: #14606e; /* bleu pétrole */
+  --gutter: 2rem; /* distance entre l'axe et le texte */
+  --stroke: 3.5rem;
+  --edge: 12rem; /* colonnes extérieures : aspect et décompte */
+  color-scheme: light;
+  font-family: 'Archivo Variable', 'Archivo', Arial, sans-serif;
+  font-size: 100%;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--ground);
+}
+
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  min-width: 320px;
+}
+h1, h2, h3, p, ul, blockquote {
+  margin: 0;
+  padding: 0;
+}
+ul {
+  list-style: none;
+}
+button, input, textarea {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+a:hover {
+  text-decoration-thickness: 2px;
+}
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* --- L'axe et les deux moitiés --- */
+.page {
+  position: relative;
+  max-width: 76rem;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: flex;
+  flex-direction: column;
+}
+.page::before {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  left: calc(50% - 1px);
+  width: 2px;
+  background: var(--ink);
+}
+main {
+  flex: 1;
+  scroll-margin-top: 1rem;
+}
+.halves {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: calc(2 * var(--gutter));
+}
+.halves > * {
+  min-width: 0;
+}
+
+h1, h2, h3 {
+  font-stretch: 72%;
+  font-weight: 650;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+/* --- Tête : le nom, et le point de départ --- */
+.masthead {
+  padding-block: 2.25rem 2rem;
+}
+.masthead h1 {
+  font-size: 1.75rem;
+  margin-bottom: 0.75rem;
+}
+.masthead p {
+  max-width: 27rem;
+}
+.modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+  margin-bottom: 0.75rem;
+}
+.modes button {
+  min-height: 2.75rem;
+  color: var(--soft);
+  border-bottom: 2px solid transparent;
+}
+.modes button:hover {
+  color: var(--ink);
+}
+.modes button[aria-pressed='true'] {
+  color: var(--ink);
+  font-weight: 600;
+  border-color: var(--ink);
+}
+.field {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.375rem 0.5rem;
+}
+.field label, .field .hint {
+  grid-column: 1 / -1;
+  font-size: 0.875rem;
+  color: var(--soft);
+}
+.field.tall > * {
+  grid-column: 1 / -1;
+}
+.field.tall .submit {
+  justify-self: start;
+}
+input, textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 3rem;
+  padding: 0.625rem 0.75rem;
+  background: #fff;
+  border: 1px solid #8493a6;
+  border-radius: 2px;
+}
+textarea {
+  font-family: 'Literata Variable', Georgia, serif;
+  resize: vertical;
+}
+::placeholder {
+  color: #66758a;
+  opacity: 1;
+}
+.submit {
+  min-height: 3rem;
+  padding: 0 1.125rem;
+  color: #fff;
+  background: var(--ink);
+  border-radius: 2px;
+  font-weight: 550;
+}
+.submit:hover {
+  background: #24395c;
+}
+.submit:active {
+  background: #0b1526;
+}
+.submit:disabled {
+  background: var(--soft);
+  cursor: progress;
+}
+
+/* --- Le film --- */
+.film {
+  padding-block: 1.5rem 2.25rem;
+}
+h2 {
+  font-size: clamp(2.5rem, 5.4vw, 4.5rem);
+  overflow-wrap: break-word;
+}
+.lead {
+  margin-top: 0.75rem;
+  font-size: 1.125rem;
+  color: var(--soft);
+  font-variant-numeric: tabular-nums;
+}
+.summary {
+  font-size: 1.1875rem;
+  max-width: 34rem;
+  padding-top: 0.5rem;
+}
+.origin, .hint {
+  font-size: 0.875rem;
+  color: var(--soft);
+}
+.origin {
+  margin-top: 1rem;
+  max-width: 32rem;
+}
+.quiet, .choices button {
+  min-height: 2.75rem;
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+.quiet:hover, .choices button:hover {
+  text-decoration-thickness: 2px;
+}
+.story {
+  margin-top: 0.75rem;
+}
+.prose {
+  max-width: 32rem;
+  display: grid;
+  gap: 0.75rem;
+  font-family: 'Literata Variable', Georgia, serif;
+}
+.prose .hint {
+  font-family: 'Archivo Variable', Arial, sans-serif;
+}
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+}
+.namesakes {
+  margin-top: 1rem;
+  font-size: 0.9375rem;
+}
+
+/* --- La mesure --- */
+.ends {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: calc(2 * var(--gutter));
+  padding-block: 0.625rem;
+  font-weight: 600;
+  /* Le fond s'arrête de chaque côté de l'axe, qui reste visible. */
+  background: linear-gradient(90deg, var(--ground) calc(50% - 1px), transparent 0 calc(50% + 1px), var(--ground) 0);
+}
+.ends span:first-child {
+  text-align: right;
+  color: var(--against);
+}
+.ends span:last-child {
+  color: var(--for);
+}
+.row {
+  display: grid;
+  grid-template-columns: var(--edge) 1fr var(--edge);
+  align-items: start;
+  padding-block: 0.875rem;
+  /* Filet interrompu autour de l'axe. */
+  background: linear-gradient(90deg, var(--rule) calc(50% - 1.25rem), transparent 0 calc(50% + 1.25rem), var(--rule) 0)
+    top / 100% 1px no-repeat;
+}
+.row h3 {
+  grid-area: 1 / 1;
+  font-size: 1.375rem;
+  line-height: 2.25rem;
+  font-weight: 400;
+  color: var(--soft);
+  text-wrap: wrap;
+}
+.row.shared h3 {
+  font-weight: 700;
+  color: var(--ink);
+}
+.count {
+  grid-area: 1 / 3;
+  text-align: right;
+  line-height: 2.25rem;
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--soft);
+}
+.marks {
+  grid-area: 1 / 2;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.side.against {
+  grid-area: 1 / 1;
+}
+.side.for {
+  grid-area: 1 / 2;
+}
+.side.mixed {
+  grid-column: 1 / -1;
+}
+
+.stroke button {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  width: 100%;
+  min-height: 2.25rem;
+  text-align: left;
+}
+.stroke .line {
+  flex: none;
+  width: var(--stroke);
+  height: 3px;
+  background: currentColor;
+  transition: width 0.18s ease-out, height 0.18s ease-out;
+  animation: draw 0.5s calc(var(--order) * 45ms) ease-out backwards;
+}
+.against .line {
+  color: var(--against);
+  transform-origin: right;
+}
+.for .line {
+  color: var(--for);
+  transform-origin: left;
+}
+@keyframes draw {
+  from {
+    transform: scaleX(0);
+  }
+}
+.stroke button:hover .line, .stroke.open .line {
+  height: 7px;
+}
+.stroke button:hover .who {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.stroke.open .who {
+  font-weight: 650;
+}
+.outlet {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.875rem;
+  color: var(--soft);
+}
+.who {
+  flex: none;
+  max-width: 60%;
+}
+.stroke.against button {
+  flex-direction: row-reverse;
+  text-align: right;
+}
+
+/* Mitigé : le trait est à cheval sur l'axe, le nom d'un côté, le journal de l'autre. */
+.stroke.mixed button {
+  display: grid;
+  grid-template-columns: 1fr var(--stroke) 1fr;
+}
+.stroke.mixed .line {
+  grid-area: 1 / 2;
+  color: var(--soft);
+}
+.stroke.mixed .who {
+  grid-area: 1 / 3;
+  max-width: none;
+}
+.stroke.mixed .outlet {
+  grid-area: 1 / 1;
+  text-align: right;
+}
+
+.quote {
+  padding: 0.25rem 0 1.25rem;
+  font-size: 0.875rem;
+  color: var(--soft);
+}
+.quote blockquote {
+  margin-bottom: 0.5rem;
+  font-family: 'Literata Variable', Georgia, serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+.quote mark {
+  color: var(--ink);
+  background: none;
+  text-decoration: underline 2px;
+  text-underline-offset: 0.25em;
+}
+.for .quote {
+  margin-left: calc(var(--stroke) + 0.625rem);
+}
+.for mark {
+  text-decoration-color: var(--for);
+}
+.against .quote {
+  margin-right: calc(var(--stroke) + 0.625rem);
+}
+.against mark {
+  text-decoration-color: var(--against);
+}
+.stroke.mixed .quote {
+  margin-left: calc(50% + var(--stroke) / 2 + 0.625rem);
+}
+
+/* --- Attente, messages, propositions --- */
+.waiting {
+  position: relative;
+  min-height: 24rem;
+  padding-top: 3rem;
+}
+.waiting p {
+  width: 50%;
+  margin-left: auto;
+  padding-left: var(--gutter);
+  font-size: 1.1875rem;
+}
+.needle {
+  position: absolute;
+  top: 7rem;
+  left: calc(50% - 5rem);
+  width: 10rem;
+  height: 3px;
+  background: var(--ink);
+  animation: seek 1.6s ease-in-out infinite alternate;
+}
+@keyframes seek {
+  from {
+    transform: translateX(-3rem) scaleX(0.35);
+  }
+  to {
+    transform: translateX(3rem) scaleX(0.35);
+  }
+}
+.notice, .wishes {
+  padding-block: 2rem 5rem;
+}
+.notice h2, .wishes h2 {
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+.notice div, .wishes > div {
+  display: grid;
+  gap: 0.75rem;
+  align-content: start;
+  max-width: 34rem;
+}
+.wishes li {
+  padding-block: 0.75rem;
+  border-top: 1px solid var(--rule);
+}
+.wishes li button {
+  min-height: 2.5rem;
+  font-size: 1.375rem;
+  font-stretch: 72%;
+  font-weight: 650;
+  text-decoration: underline 1px;
+  text-underline-offset: 0.2em;
+}
+.wishes .year {
+  margin-left: 0.625rem;
+  color: var(--soft);
+  font-variant-numeric: tabular-nums;
+}
+
+footer {
+  margin-top: 4rem;
+  padding-block: 2rem 3rem;
+  font-size: 0.875rem;
+  color: var(--soft);
+}
+footer p {
+  max-width: 30rem;
+  margin-bottom: 0.5rem;
+}
+
+/* --- Tablette : l'aspect et le décompte passent au-dessus des traits --- */
+@media (max-width: 1060px) {
+  :root {
+    --edge: 0rem;
+  }
+  .row {
+    grid-template-columns: 1fr 1fr;
+    column-gap: calc(2 * var(--gutter));
+  }
+  .row h3 {
+    grid-area: 1 / 1;
+  }
+  .count {
+    grid-area: 1 / 2;
+    text-align: left;
+  }
+  .marks {
+    grid-area: 2 / 1 / 2 / -1;
+  }
+}
+
+/* --- Téléphone : la tête se lit d'un bloc, l'axe commence avec la mesure --- */
+@media (max-width: 760px) {
+  :root {
+    --gutter: 0.875rem;
+    --stroke: 1.375rem;
+  }
+  .page {
+    padding: 0 1rem;
+  }
+  .page::before {
+    display: none;
+  }
+  .halves {
+    grid-template-columns: 1fr;
+    row-gap: 1.5rem;
+  }
+  .masthead {
+    padding-block: 1.5rem 2rem;
+  }
+  .film {
+    padding-block: 1rem 2rem;
+  }
+  .scale, .waiting {
+    position: relative;
+  }
+  .scale::before, .waiting::before {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    left: calc(50% - 1px);
+    width: 2px;
+    background: var(--ink);
+  }
+  .row h3 {
+    font-size: 1.25rem;
+    line-height: 1.15;
+    padding-block: 0.5rem;
+  }
+  .stroke button {
+    min-height: 2.75rem;
+    gap: 0.5rem;
+    line-height: 1.2;
+  }
+  .stroke:not(.mixed) .outlet {
+    display: none;
+  }
+  .stroke .outlet {
+    white-space: normal;
+  }
+  .who {
+    flex: 0 1 auto;
+    max-width: none;
+    min-width: 0;
+  }
+  .count {
+    line-height: 1.3;
+    padding-block: 0.625rem 0.5rem;
+  }
+  /* La citation prend toute la largeur, sur sa propre rangée : elle passe devant
+     l'axe sans recouvrir les critiques d'en face. */
+  .marks {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .side, .stroke {
+    display: contents;
+  }
+  .stroke button {
+    grid-row: calc(2 * var(--at) + 1);
+  }
+  .against button {
+    grid-column: 1;
+  }
+  .for button {
+    grid-column: 2;
+  }
+  .stroke.mixed button {
+    grid-column: 1 / -1;
+  }
+  .stroke .quote, .stroke.mixed .quote {
+    grid-row: calc(2 * var(--at) + 2);
+    grid-column: 1 / -1;
+    position: relative;
+    z-index: 1;
+    margin: 0;
+    padding: 0.75rem 0 1rem;
+    background: var(--ground);
+  }
+  footer {
+    margin-top: 2.5rem;
+  }
+  .waiting p {
+    padding-top: 6rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .field:not(.tall) {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before {
+    animation: none !important;
+    transition: none !important;
+  }
+}

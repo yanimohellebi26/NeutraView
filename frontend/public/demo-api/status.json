@@ -1,9 +1,0 @@
-{
- "docs": "/docs",
- "llm": false,
- "llm_model": null,
- "message": "Bienvenue sur l'API NeutraView",
- "mode": "demo",
- "static": true,
- "t5": false
-}

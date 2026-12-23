@@ -1,182 +1,187 @@
-"""API NeutraView : avis agrégés, sentiment, résumé neutre et recommandations."""
+"""API NeutraView : ce que disent les critiques d'un film, aspect par aspect, citations vérifiées."""
+import asyncio
 import logging
-from typing import Dict, List, Optional
+from dataclasses import replace
+from typing import Awaitable, Dict, Literal, Optional
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
 
 from . import config, demo
-from .models import Review, SuggestionRequest
-from .neutral_summary import NeutralSummaryGenerator
-from .scraper import ReviewScraper
-from .story_summary import StorySummarizer
-from .suggestion import SuggestionGenerator
+from .critics import MAX_PASTED_CHARS, MAX_PASTED_REVIEWS, read_pasted, read_section, split_pasted
+from .limits import Cache, CallLimiter, LimitReached
+from .llm import Gemini, LLMError
+from .models import PastedReviews, SuggestionRequest
+from .story_summary import tell_story
+from .suggestion import suggest
+from .wikipedia import LICENSE, FilmPage, NotExact, Wikipedia, WikipediaError
 
-logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("neutraview")
 
 app = FastAPI(
     title="NeutraView API",
-    description="Agrégation d'avis, analyse de sentiment et résumé neutre.",
-    version="1.0.0",
+    description="Jugements de critiques nommés, classés par aspect, avec citations vérifiées mot pour mot.",
+    version="2.0.0",
 )
-
 app.add_middleware(
-    CORSMiddleware,
-    allow_origins=config.CORS_ORIGINS,
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    CORSMiddleware, allow_origins=config.CORS_ORIGINS, allow_methods=["GET", "POST"], allow_headers=["Content-Type"],
 )
 
-scraper = ReviewScraper()
-neutral_summarizer = NeutralSummaryGenerator()
-story_summarizer = StorySummarizer(config.OPENAI_API_KEY, config.OPENAI_MODEL)
-suggestion_generator = SuggestionGenerator(config.OPENAI_API_KEY, config.OPENAI_MODEL)
+llm = Gemini.from_config()
+wikipedia = Wikipedia(config.WIKIPEDIA_CONTACT)
+limiter = CallLimiter(config.LIMIT_PER_HOUR, config.LIMIT_PER_DAY)
+queries = Cache()   # (langue, titre demandé) -> réponse complète
+readings = Cache()  # (langue, article, révision) -> relevé
+pages = Cache()     # (langue, article) -> page, pour l'histoire
 
-_t5 = None
 
-
-def _abstractive_summary(reviews: List[Review]) -> Optional[Dict]:
-    """Résumé T5, seulement si NEUTRAVIEW_USE_T5=1 et requirements-ml.txt installé."""
-    global _t5
-    if not config.USE_T5 or not reviews:
-        return None
+def _count_call(request: Request) -> None:
+    # Vercel et nginx écrivent X-Real-IP ; X-Forwarded-For peut être complété par le client.
+    visitor = request.headers.get("x-real-ip") or (request.client.host if request.client else "inconnu")
     try:
-        if _t5 is None:
-            from .summarizer import ReviewSummarizer
-            _t5 = ReviewSummarizer()
-        return _t5.summarize_reviews(reviews)
-    except Exception as exc:  # torch absent, modèle introuvable, etc.
-        logger.warning("Résumé T5 indisponible : %s", exc)
-        return None
+        limiter.hit(visitor)
+    except LimitReached as exc:
+        raise HTTPException(429, str(exc), headers={"Retry-After": str(exc.retry_after)}) from exc
+
+
+async def _within_deadline(work: Awaitable):
+    try:
+        return await asyncio.wait_for(work, config.REQUEST_TIMEOUT)
+    except asyncio.TimeoutError as exc:
+        raise HTTPException(504, "L'analyse a dépassé le délai prévu. Réessayez dans un instant.") from exc
+    except (WikipediaError, LLMError) as exc:
+        logger.warning("%s", exc)
+        raise HTTPException(502, str(exc)) from exc
+
+
+def _require_llm() -> None:
+    if not llm.available:
+        raise HTTPException(503, "Analyse en direct indisponible : aucune clé Gemini sur ce serveur.")
 
 
 @app.get("/")
 async def read_root() -> Dict:
     return {
-        "message": "Bienvenue sur l'API NeutraView",
-        "mode": config.MODE,
-        "llm": story_summarizer.available,
-        "llm_model": config.OPENAI_MODEL if story_summarizer.available else None,
-        "t5": config.USE_T5,
-        "docs": "/docs",
+        "name": "NeutraView",
+        "live": llm.available,
+        "model": llm.model if llm.available else None,
+        "limits": {
+            "per_hour": config.LIMIT_PER_HOUR, "reviews": MAX_PASTED_REVIEWS, "characters": MAX_PASTED_CHARS,
+        },
     }
 
 
 @app.get("/health")
 async def health() -> Dict:
-    return {"status": "ok"}
+    return {"status": "ok", "live": llm.available}
 
 
-@app.get("/films")
-async def list_demo_films() -> Dict:
-    """Titres disponibles hors ligne (mode démo)."""
-    return {"mode": config.MODE, "notice": demo.notice(), "films": demo.list_films()}
-
-
-@app.get("/search/{title}")
-async def search_reviews(title: str, max_results: int = 10) -> Dict:
-    """Avis, répartition des sentiments et résumé neutre pour un film ou une série."""
-    film = None
-    if config.MODE == "demo":
-        film = demo.find_film(title)
-        if film is None:
-            titles = ", ".join(f["title"] for f in demo.list_films())
-            raise HTTPException(
-                status_code=404,
-                detail=f"« {title} » n'est pas dans le catalogue de démo. Titres disponibles : {titles}.",
-            )
-        reviews = demo.reviews_for(film)[:max_results]
-    else:
-        reviews = await scraper.search_reviews(title, max_results)
-
+def film_info(page: FilmPage) -> Dict:
     return {
-        "query": title,
-        "mode": config.MODE,
-        "notice": demo.notice() if config.MODE == "demo" else None,
-        "film": demo.film_info(film) if film else None,
-        "total": len(reviews),
-        "reviews": [review.model_dump() for review in reviews],
-        "neutral_summary": neutral_summarizer.generate_summary(reviews, film["cast"] if film else ()),
-        "abstractive_summary": _abstractive_summary(reviews),
+        "title": page.name, "year": page.year, "article": page.title, "lang": page.lang,
+        "url": page.url, "revision": page.revision, "revision_url": page.revision_url,
+        "section": page.section_title, "license": LICENSE,
     }
 
 
-@app.get("/story/{title}")
-async def get_story_summary(
-    title: str,
-    year: Optional[int] = None,
-    director: Optional[str] = None,
-    genre: Optional[str] = None,
-) -> Dict:
-    """Présentation de l'œuvre sans spoilers : LLM si une clé est fournie, fiche de démo sinon."""
-    film = demo.find_film(title)
-    if story_summarizer.available:
-        context = {"year": year, "director": director, "genre": genre}
-        if film:
-            context = {
-                "year": year or film["year"],
-                "director": director or film["director"],
-                "genre": genre or ", ".join(film["genres"]),
-            }
-        summary = await story_summarizer.generate_summary(
-            film["title"] if film else title,
-            {key: value for key, value in context.items() if value},
-        )
-        if "error" not in summary:
-            return summary
-        logger.warning("Résumé LLM en échec : %s", summary.get("details"))
-        if film is None:
-            raise HTTPException(status_code=502, detail=summary["error"])
+async def _read(page: FilmPage) -> Dict:
+    pages.put((page.lang, page.title), page)
+    key = (page.lang, page.title, page.revision)
+    reading = readings.get(key)
+    if reading is None:
+        reading = await read_section(llm, page.name, page.section)
+        readings.put(key, reading)
+    return reading
 
-    if film is None:
-        raise HTTPException(
-            status_code=503,
-            detail="Résumé LLM indisponible (OPENAI_API_KEY absente) et titre hors catalogue de démo.",
-        )
-    return demo.story_from_catalog(film)
+
+async def _analyse(title: str, page_title: Optional[str], lang: str) -> Dict:
+    if page_title:
+        page = await wikipedia.open(lang, page_title)
+        if page is None:
+            raise HTTPException(404, f"« {page_title} » n'est pas un article de film.")
+    else:
+        page = await wikipedia.find(title)
+    if isinstance(page, NotExact):
+        return {"status": "not_found", "query": title, "alternatives": list(page.alternatives)}
+    reading = await _read(page)
+    if not reading["enough"]:
+        # L'article de l'autre langue nomme parfois davantage de critiques.
+        other = await wikipedia.translated(page)
+        if other:
+            second = await _read(other)
+            if second["critics"] > reading["critics"]:
+                page, reading = replace(other, alternatives=page.alternatives), second
+    status = "ok" if reading["enough"] else "too_few"
+    return {"status": status, "query": title, "film": film_info(page), "alternatives": list(page.alternatives), **reading}
+
+
+@app.get("/critics")
+async def critics(
+    request: Request, response: Response, title: str, page: Optional[str] = None, lang: Literal["en", "fr"] = "en",
+) -> Dict:
+    """Critiques cités par Wikipédia pour un film. `page` et `lang` : article choisi parmi les homonymes."""
+    title = title.strip()
+    if not title or len(title) > 120 or len(page or "") > 200:
+        raise HTTPException(422, "Indiquez un titre de film (120 caractères au plus).")
+    _require_llm()
+    key = (lang, page) if page else ("", demo.normalize(title) or title)
+    result = queries.get(key)
+    if result is None:
+        _count_call(request)
+        result = await _within_deadline(_analyse(title, page, lang))
+        queries.put(key, result)
+    response.headers["Cache-Control"] = "public, max-age=0, s-maxage=86400"
+    return result
+
+
+@app.post("/paste")
+async def paste(body: PastedReviews, request: Request) -> Dict:
+    """Même relevé sur des avis collés. Rien n'est enregistré ni écrit dans les journaux."""
+    if len(body.text) > MAX_PASTED_CHARS:
+        raise HTTPException(422, f"Texte trop long : {MAX_PASTED_CHARS} caractères au plus.")
+    reviews = split_pasted(body.text)
+    if len(reviews) < 2:
+        raise HTTPException(422, "Collez au moins deux avis, séparés par une ligne vide.")
+    if len(reviews) > MAX_PASTED_REVIEWS:
+        raise HTTPException(422, f"{len(reviews)} avis reçus, {MAX_PASTED_REVIEWS} au plus.")
+    _count_call(request)
+    reading = await _within_deadline(read_pasted(llm, reviews))
+    status = "ok" if reading["enough"] else "too_few"
+    return {"status": status, "title": body.title.strip(), "reviews": len(reviews), **reading}
+
+
+async def _story(title: str, lang: str) -> Dict:
+    page = pages.get((lang, title)) or await wikipedia.open(lang, title)
+    if page is None:
+        raise HTTPException(404, f"« {title} » n'est pas un article de film.")
+    return await tell_story(llm, page.name, page.lead, page.plot)
+
+
+@app.get("/story")
+async def story(request: Request, response: Response, page: str, lang: Literal["en", "fr"] = "en") -> Dict:
+    """Présentation sans spoiler d'après l'article ; sans clé, fiche des trois films de démo."""
+    if not llm.available:
+        film = demo.find_film(page)
+        if film is None:
+            _require_llm()
+        return demo.story_from_catalog(film)
+    key = ("story", lang, page)
+    result = queries.get(key)
+    if result is None:
+        _count_call(request)
+        result = await _within_deadline(_story(page, lang))
+        queries.put(key, result)
+    response.headers["Cache-Control"] = "public, max-age=0, s-maxage=86400"
+    return result
 
 
 @app.post("/suggestions")
-async def get_suggestions(request: SuggestionRequest) -> Dict:
-    """Recommandations à partir d'une envie : LLM si une clé est fournie, catalogue de démo sinon."""
-    if not request.prompt.strip():
-        raise HTTPException(status_code=422, detail="La demande est vide.")
-    if suggestion_generator.available:
-        preferences = {
-            key: value
-            for key, value in {
-                "favorite_genres": request.favorite_genres,
-                "available_platforms": request.available_platforms,
-                "recent_watched": request.recent_watched,
-            }.items()
-            if value
-        }
-        result = await suggestion_generator.generate_recommendations(request.prompt, preferences)
-        if "error" not in result:
-            return result
-        logger.warning("Recommandations LLM en échec : %s", result.get("details"))
-    return demo.recommend_from_catalog(request.prompt)
-
-
-@app.get("/user/{username}")
-async def get_user_profile(username: str, source: str = "imdb") -> Dict:
-    """Profil d'un auteur d'avis (mode live uniquement)."""
-    if config.MODE == "demo":
-        raise HTTPException(status_code=404, detail="Profils utilisateurs indisponibles en mode démo.")
-    if source == "imdb":
-        profile = await scraper.get_user_profile_imdb(username)
-    elif source == "senscritique":
-        profile = await scraper.get_user_profile_senscritique(username)
-    else:
-        raise HTTPException(status_code=400, detail="Source non supportée")
-    if profile is None:
-        raise HTTPException(status_code=404, detail=f"Profil {username!r} introuvable sur {source}")
-    return profile.model_dump()
-
-
-if __name__ == "__main__":
-    import uvicorn
-
-    uvicorn.run(app, host="0.0.0.0", port=8000)
+async def suggestions(body: SuggestionRequest, request: Request) -> Dict:
+    """Films proposés à partir d'une envie ; sans clé, mots-clés sur les trois films de démo."""
+    wish = body.prompt.strip()
+    if not wish:
+        raise HTTPException(422, "Décrivez une envie en quelques mots.")
+    if not llm.available:
+        return demo.recommend_from_catalog(wish)
+    _count_call(request)
+    return await _within_deadline(suggest(llm, wish))
