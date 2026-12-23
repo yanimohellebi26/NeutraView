@@ -9,6 +9,7 @@ from app.models import Review
 from app.shared_points import FAVORABLE, UNFAVORABLE, find_shared_points, judge_sentence
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+from evaluate_critics import evaluate as evaluate_critics  # noqa: E402
 from evaluate_points import evaluate  # noqa: E402
 
 
@@ -33,6 +34,13 @@ def test_every_displayed_point_has_two_distinct_reviews_and_real_quotes(film_id)
         assert len({q["author"] for q in quotes}) == point[f"{side}_count"] >= 2
         for quote in point["favorable_quotes"] + point["unfavorable_quotes"]:
             assert all(sentence in texts[quote["author"]] for sentence in quote["sentences"])
+
+
+def test_critics_figures_match_the_readme():
+    scores = evaluate_critics()
+    assert (scores["films"], scores["films_with_points"]) == (10, 9)
+    assert (scores["extracted"], scores["rejected"]) == (162, 1)
+    assert (scores["judgements"], scores["wrong"], scores["doubtful"]) == (158, 4, 4)
 
 
 def test_displayed_points_match_the_manual_review():

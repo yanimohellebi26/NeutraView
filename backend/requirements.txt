@@ -1,9 +1,6 @@
-# Dépendances d'exécution du backend (mode démo, et mode live sans navigateur).
+# Dépendances d'exécution du backend.
 fastapi==0.115.6
 uvicorn==0.34.0
 pydantic==2.10.4
 python-dotenv==1.0.1
-openai==1.59.3
-aiohttp==3.11.11
-beautifulsoup4==4.12.3
-tenacity==9.0.0
+httpx==0.28.1

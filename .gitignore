@@ -34,6 +34,10 @@ yarn-error.log*
 *.pid
 docker-compose.override.yml
 
+# === DÉPLOIEMENT / TRAVAIL ===
+.vercel
+.travail/
+
 # === OS ===
 .DS_Store
 Thumbs.db

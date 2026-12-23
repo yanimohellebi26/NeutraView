@@ -24,13 +24,9 @@ jobs:
           cache: pip
           cache-dependency-path: backend/requirements*.txt
       - run: pip install -r requirements-dev.txt
-      - run: ruff check app tests scripts
+      - run: ruff check app tests scripts ../api
       - run: pytest -q
-      - name: Export de la démo statique à jour
-        run: |
-          python scripts/export_static_demo.py
-          git status --porcelain -- ../frontend/public/demo-api ../frontend/src/api/static-parity.json
-          test -z "$(git status --porcelain -- ../frontend/public/demo-api ../frontend/src/api/static-parity.json)"
+      - run: python scripts/evaluate_critics.py
 
   frontend:
     name: Frontend (eslint + build)
@@ -49,7 +45,6 @@ jobs:
       - run: npm run lint
       - run: npm test
       - run: npm run build
-      - run: npm run build:static
 
   docker:
     name: Docker Compose (smoke test)
@@ -61,10 +56,10 @@ jobs:
       - name: Parcours complet via le proxy nginx
         run: |
           curl -fsS http://localhost:3000/ | grep -q "<title>NeutraView</title>"
-          curl -fsS http://localhost:3000/api/search/Inception | grep -q '"neutral_summary"'
-          curl -fsS http://localhost:3000/api/story/Inception | grep -q '"general_summary"'
+          curl -fsS http://localhost:3000/api/health | grep -q '"ok"'
           curl -fsS -X POST -H 'Content-Type: application/json' \
-            -d '{"prompt":"un film sur les rêves"}' \
-            http://localhost:3000/api/suggestions | grep -q '"recommendations"'
+            -d '{"text":"La musique est superbe.\n\nUne musique magnifique."}' \
+            http://localhost:3000/api/paste | grep -q '"method":"lexique"'
+          test "$(curl -s -o /dev/null -w '%{http_code}' 'http://localhost:3000/api/critics?title=Dune')" = 503
       - if: always()
         run: docker compose down

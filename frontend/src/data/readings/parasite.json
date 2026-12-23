@@ -1,0 +1,209 @@
+{
+ "status": "ok",
+ "query": "Parasite",
+ "film": {
+  "title": "Parasite",
+  "year": 2019,
+  "article": "Parasite (film, 2019)",
+  "lang": "fr",
+  "url": "https://fr.wikipedia.org/wiki/Parasite_(film,_2019)",
+  "revision": 242088004,
+  "revision_url": "https://fr.wikipedia.org/w/index.php?oldid=242088004",
+  "section": "Accueil critique",
+  "license": "CC BY-SA 4.0"
+ },
+ "alternatives": [
+  {
+   "title": "Parasite (film, 1982)",
+   "lang": "fr"
+  },
+  {
+   "title": "Parasite (film, 2004)",
+   "lang": "fr"
+  }
+ ],
+ "kind": "wikipedia",
+ "method": "llm",
+ "model": "gemini-3.5-flash",
+ "critics": 10,
+ "enough": true,
+ "extracted": 14,
+ "rejected": {},
+ "rows": [
+  {
+   "aspect": "Propos",
+   "favorable": 4,
+   "unfavorable": 0,
+   "mixed": 0,
+   "critics": 4,
+   "shared": [
+    "favorable"
+   ]
+  },
+  {
+   "aspect": "Mise en scène",
+   "favorable": 3,
+   "unfavorable": 0,
+   "mixed": 0,
+   "critics": 3,
+   "shared": [
+    "favorable"
+   ]
+  },
+  {
+   "aspect": "Scénario",
+   "favorable": 1,
+   "unfavorable": 0,
+   "mixed": 0,
+   "critics": 1,
+   "shared": []
+  },
+  {
+   "aspect": "Film dans son ensemble",
+   "favorable": 6,
+   "unfavorable": 0,
+   "mixed": 0,
+   "critics": 6,
+   "shared": [
+    "favorable"
+   ]
+  }
+ ],
+ "marks": [
+  {
+   "critic": "A. O. Scott",
+   "outlet": "New York Times",
+   "quote": "follement divertissant, le type de film intelligent, généreux et esthétiquement stimulant qui fait tomber les distinctions dépassées entre les films d'auteur et les films de divertissement",
+   "own_words": true,
+   "context": "Dans un article du New York Times, le critique A. O. Scott décrit le film comme « follement divertissant, le type de film intelligent, généreux et esthétiquement stimulant qui fait tomber les distinctions dépassées entre les films d'auteur et les films de divertissement ».",
+   "aspect": "Film dans son ensemble",
+   "judgement": "favorable"
+  },
+  {
+   "critic": "Bilge Ebiri",
+   "outlet": "Vulture",
+   "quote": "œuvre qui est elle-même en état de transformation constante et mouvementée, un chef-d'œuvre angoissant dont le charme persiste longtemps après la vision de son image finale, obsédante",
+   "own_words": true,
+   "context": "Bilge Ebiri, du magazine Vulture, qualifie Parasite d'« œuvre qui est elle-même en état de transformation constante et mouvementée, un chef-d'œuvre angoissant dont le charme persiste longtemps après la vision de son image finale, obsédante ».",
+   "aspect": "Film dans son ensemble",
+   "judgement": "favorable"
+  },
+  {
+   "critic": "Dave Calhoun",
+   "outlet": "Time Out",
+   "quote": "loue le commentaire social du film, auquel il attribue cinq étoiles",
+   "own_words": false,
+   "context": "Dans sa critique, Dave Calhoun de Time Out loue le commentaire social du film, auquel il attribue cinq étoiles, et qu'il qualifie de « surprenant et totalement captivant du début à la fin, rempli de grands chocs et de petites merveilles ».",
+   "aspect": "Propos",
+   "judgement": "favorable"
+  },
+  {
+   "critic": "Dave Calhoun",
+   "outlet": "Time Out",
+   "quote": "surprenant et totalement captivant du début à la fin, rempli de grands chocs et de petites merveilles",
+   "own_words": true,
+   "context": "Dans sa critique, Dave Calhoun de Time Out loue le commentaire social du film, auquel il attribue cinq étoiles, et qu'il qualifie de « surprenant et totalement captivant du début à la fin, rempli de grands chocs et de petites merveilles ».",
+   "aspect": "Film dans son ensemble",
+   "judgement": "favorable"
+  },
+  {
+   "critic": "Jessica Kiang",
+   "outlet": "Variety",
+   "quote": "une virée sauvage, sauvage",
+   "own_words": true,
+   "context": "Jessica Kiang, de Variety, décrit le film comme « une virée sauvage, sauvage », écrivant que « Bong Joon-ho est de retour et en grande forme, mais il est incontestablement furieux, une rage communicative car sa cible est si légitime, énorme et actuelle : Parasite est en ce sens une tique, gonflée du sang âpre de la colère sociale ».",
+   "aspect": "Film dans son ensemble",
+   "judgement": "favorable"
+  },
+  {
+   "critic": "Jessica Kiang",
+   "outlet": "Variety",
+   "quote": "Bong Joon-ho est de retour et en grande forme, mais il est incontestablement furieux",
+   "own_words": true,
+   "context": "Jessica Kiang, de Variety, décrit le film comme « une virée sauvage, sauvage », écrivant que « Bong Joon-ho est de retour et en grande forme, mais il est incontestablement furieux, une rage communicative car sa cible est si légitime, énorme et actuelle : Parasite est en ce sens une tique, gonflée du sang âpre de la colère sociale ».",
+   "aspect": "Mise en scène",
+   "judgement": "favorable"
+  },
+  {
+   "critic": "Jessica Kiang",
+   "outlet": "Variety",
+   "quote": "une rage communicative car sa cible est si légitime, énorme et actuelle : Parasite est en ce sens une tique, gonflée du sang âpre de la colère sociale",
+   "own_words": true,
+   "context": "Jessica Kiang, de Variety, décrit le film comme « une virée sauvage, sauvage », écrivant que « Bong Joon-ho est de retour et en grande forme, mais il est incontestablement furieux, une rage communicative car sa cible est si légitime, énorme et actuelle : Parasite est en ce sens une tique, gonflée du sang âpre de la colère sociale ».",
+   "aspect": "Propos",
+   "judgement": "favorable"
+  },
+  {
+   "critic": "Joshua Rivera",
+   "outlet": "GQ",
+   "quote": "fait une critique élogieuse du film et déclare qu'il pourrait être l'un des meilleurs films de 2019",
+   "own_words": false,
+   "context": "Joshua Rivera, de GQ, fait une critique élogieuse du film et déclare qu'il pourrait être l'un des meilleurs films de 2019.",
+   "aspect": "Film dans son ensemble",
+   "judgement": "favorable"
+  },
+  {
+   "critic": "Michael Wood",
+   "outlet": "London Review of Books",
+   "quote": "le thème de l'ascension sociale, ou des inégalités sociales en tant que décor, pourrait difficilement être plus évident, mais nous commençons à comprendre l'idée du film : ne pas éviter les stéréotypes mais continuer à s'y heurter",
+   "own_words": true,
+   "context": "Il déclare ainsi que « le thème de l'ascension sociale, ou des inégalités sociales en tant que décor, pourrait difficilement être plus évident, mais nous commençons à comprendre l'idée du film : ne pas éviter les stéréotypes mais continuer à s'y heurter ».",
+   "aspect": "Propos",
+   "judgement": "favorable"
+  },
+  {
+   "critic": "A. A. Dowd",
+   "outlet": "The A.V. Club",
+   "quote": "louant ses rebondissements amusants et surprenants",
+   "own_words": false,
+   "context": "A. A. Dowd, de The A.V. Club, accorde au film la note A-, louant ses rebondissements amusants et surprenants.",
+   "aspect": "Scénario",
+   "judgement": "favorable"
+  },
+  {
+   "critic": "Jacques Morice",
+   "outlet": "Télérama",
+   "quote": "entre film d'horreur, farce populaire terrifiante et manifeste libertaire, [Bong Joon-ho] revient à Cannes avec un prétendant sérieux pour la Palme d'or",
+   "own_words": true,
+   "context": "Jacques Morice, de Télérama, affirme le 22 mai 2019, pendant le festival de Cannes, qu'« entre film d'horreur, farce populaire terrifiante et manifeste libertaire, [Bong Joon-ho] revient à Cannes avec un prétendant sérieux pour la Palme d'or ».",
+   "aspect": "Film dans son ensemble",
+   "judgement": "favorable"
+  },
+  {
+   "critic": "Yannick Vely",
+   "outlet": "Paris Match",
+   "quote": "passe de la comédie sociale à la comédie noire, de la comédie noire au film d’horreur, du film d’horreur au film catastrophe, avec une maîtrise et une fluidité incroyables",
+   "own_words": true,
+   "context": "Son confrère de Paris Match, Yannick Vely, donne cinq étoiles au film : « […] [un] chef-d'œuvre. […] [Bong Joon-ho] passe de la comédie sociale à la comédie noire, de la comédie noire au film d’horreur, du film d’horreur au film catastrophe, avec une maîtrise et une fluidité incroyables et des scènes vouées à devenir cultes ».",
+   "aspect": "Mise en scène",
+   "judgement": "favorable"
+  },
+  {
+   "critic": "Mathieu Macheret",
+   "outlet": "Le Monde",
+   "quote": "le réalisateur « ne s’est jamais montré plus mordant, détonnant, incisif qu’à domicile",
+   "own_words": false,
+   "context": "Mathieu Macheret du Monde remarque que le réalisateur « ne s’est jamais montré plus mordant, détonnant, incisif qu’à domicile, dans une Corée […].",
+   "aspect": "Mise en scène",
+   "judgement": "favorable"
+  },
+  {
+   "critic": "Mathieu Macheret",
+   "outlet": "Le Monde",
+   "quote": "Bong Joon-ho n’est pas seulement un styliste virtuose, mais un véritable cinéaste politique",
+   "own_words": true,
+   "context": "C’est précisément de cela que parle Parasite, ne laissant à ce titre aucun doute sur le fait que Bong Joon-ho n’est pas seulement un styliste virtuose, mais un véritable cinéaste politique ».",
+   "aspect": "Propos",
+   "judgement": "favorable"
+  }
+ ],
+ "summary": "Appréciés par au moins deux critiques : propos (4), mise en scène (3), film dans son ensemble (6).",
+ "story": {
+  "general_summary": "Ce film met en scène les membres d'une famille pauvre vivant dans un appartement insalubre en sous-sol. Sans emploi, ils élaborent un stratagème pour infiltrer le foyer d'une famille riche en se faisant passer pour des professionnels qualifiés. Ils usurpent ainsi différents rôles au sein de cette maison sans jamais révéler leur lien de parenté.",
+  "character_analysis": "Au début de l'histoire, le père Ki-taek, sa femme Chung-sook, leur fils Ki-woo et leur fille Ki-jung sont tous au chômage et luttent pour survivre au quotidien. Ki-woo est le premier à intégrer la riche demeure des Park en devenant professeur d'anglais grâce à un faux diplôme fabriqué par sa sœur. Quant à la mère de famille, Mme Park, elle se révèle être une femme au foyer assez naïve.",
+  "additional_info": "Sorti en 2019, ce long-métrage est un film sud-coréen coécrit et réalisé par Bong Joon-ho. Il a notamment remporté la Palme d'or au Festival de Cannes et l'Oscar du meilleur film.",
+  "mode": "llm",
+  "model": "gemini-3.5-flash"
+ },
+ "recorded": "2026-12-23"
+}

@@ -1,225 +1,144 @@
-# NeutraView — ce que disent les avis, sans le bruit
+# NeutraView : ce que les critiques disent d'un film, aspect par aspect
 
-**Démo en ligne : [neutraview.vercel.app](https://neutraview.vercel.app)** — sans compte ni clé API ; version
-statique qui rejoue les réponses du backend sur les trois films de démo (Inception, Parasite, Amélie).
+**Démo en ligne : [neutraview.vercel.app](https://neutraview.vercel.app)**, sans compte.
+
+> État au 23 décembre 2026 : la démo en ligne est encore la version précédente (trois films, avis fictifs signalés comme tels).
+> La version décrite ici fonctionne en local ; son déploiement et la pose de la clé Gemini chez l'hébergeur restent à faire.
 
 [![CI](https://github.com/yanimohellebi26/NeutraView/actions/workflows/ci.yml/badge.svg)](https://github.com/yanimohellebi26/NeutraView/actions/workflows/ci.yml)
 
-Pour un film, NeutraView rassemble les avis, mesure leur répartition (positif, neutre, négatif), extrait les
-points que plusieurs avis partagent et présente l'œuvre sans spoiler. Un assistant propose aussi des œuvres à
-partir d'une envie décrite en une phrase.
+NeutraView lit la section critique d'un film sur Wikipédia et place chaque critique nommé de part et d'autre d'un axe :
+contre à gauche, pour à droite, mitigé au milieu, un aspect du film par rangée. Un clic sur un trait ouvre la phrase d'où
+vient le jugement. Chaque citation est comparée mot pour mot au texte source avant d'être affichée.
 
-Backend FastAPI, frontend React (Vite, MUI), LLM OpenAI optionnel, le tout lancé par Docker Compose.
+![Relevé d'Inception : chaque critique est un trait placé à gauche (contre), à droite (pour) ou sur l'axe (mitigé), une citation est ouverte](docs/inception.png)
 
-![Recherche « Inception » en mode démo : fiche du film, répartition des sentiments, points appréciés et critiqués par plusieurs avis avec leurs citations, mots-clés récurrents](docs/search-inception.png)
+On peut aussi coller ses propres avis (de 2 à 20), ou décrire une envie pour recevoir des idées de films.
 
-<details>
-<summary>Autres écrans : l'histoire sans spoiler, les suggestions</summary>
+## Comment ça marche
 
-![Onglet Histoire : présentation sans spoiler (fiche de démo, sans LLM)](docs/story-inception.png)
+1. **Trouver le film.** Recherche sur Wikipédia en anglais, puis en français. Les homonymes sont proposés (*Dune* de 2021
+   ou de 1984) ; si aucun film ne porte ce titre, l'application propose des titres proches au lieu de choisir.
+2. **Relever les jugements.** Gemini reçoit la section « Critical response » ou « Accueil critique » comme une donnée, et
+   rend sous schéma JSON une liste {critique, média, citation, aspect, sens}.
+3. **Vérifier.** Le serveur rejette toute citation absente du texte (mêmes mots, même ordre, sans trou) et tout critique
+   dont le nom n'est pas dans le paragraphe de la citation. Le texte affiché est celui de la source, pas celui du modèle.
+4. **Compter.** Un point est partagé si au moins deux critiques distincts vont dans le même sens. Le résumé est composé de
+   ces points, sans second appel au modèle.
 
-![Onglet Suggestions : recommandations à partir d'une envie (mode démo, par mots-clés)](docs/suggestions.png)
+L'interface donne le lien vers la révision lue et sa licence (CC BY-SA 4.0). Quand la phrase est celle de Wikipédia et
+non celle du critique, elle le dit.
 
-</details>
+## Mesures
 
-Captures du mode démo, sans clé API. Pour les régénérer, l'application étant lancée :
-`cd frontend && npm install --no-save playwright-core && node scripts/screenshots.mjs` (utilise le Chrome installé).
+Dix films hors des relevés enregistrés, lus le 23 décembre 2026 : Titanic, The Matrix, Dune, Intouchables, La Haine,
+Mad Max: Fury Road, Joker, Le Parrain, Avatar, Portrait de la jeune fille en feu.
 
-## Démarrage rapide
+| | Résultat |
+|---|---|
+| Films avec assez de critiques nommés | 9 / 10 (*Intouchables* : aucun critique relevé) |
+| Citations rejetées par la vérification | 1 / 162 |
+| Jugements faux à la relecture | 4 / 158 |
+| Jugements discutables à la relecture | 4 / 158 |
+
+La relecture (sens, aspect, qualité de critique de l'auteur) a été faite par l'assistant IA qui a écrit la méthode, sans second
+annotateur : à prendre comme un ordre de grandeur. Elle ne mesure pas les jugements oubliés. Deux des quatre erreurs
+viennent d'Alain Juppé, cité à propos de *La Haine* et pris pour un critique. Les annotations sont dans `backend/evaluation/`.
+Pour tout relire : `cd backend && python scripts/evaluate_critics.py --quotes`.
+
+## Limites
+
+- Les critiques cités par Wikipédia sont choisis par ses rédacteurs. Le relevé ne dit rien de l'opinion du public, d'où
+  l'absence de pourcentage et de note.
+- La vérification porte sur les mots de la citation. L'aspect et le sens viennent du modèle, qui peut se tromper et ne rend
+  pas exactement la même liste à chaque lecture.
+- Les films peu documentés n'ont pas assez de critiques nommés ; l'application le dit.
+- Les idées de films (« Une envie ») viennent de la mémoire du modèle et ne sont pas vérifiées.
+- Wikimedia limite les clients sans contact : après une rafale, une recherche peut échouer. Renseigner
+  `WIKIPEDIA_CONTACT` desserre cette limite.
+
+## Lancer en local
 
 ```bash
-docker compose up --build
-# puis ouvrir http://localhost:3000
+cp .env.example .env          # puis renseigner VERTEX_API_KEY et VERTEX_PROJECT
+docker compose up --build     # http://localhost:3000
 ```
 
-Aucune clé n'est nécessaire : par défaut, l'application tourne en **mode démo** sur un petit catalogue embarqué
-(Inception, Parasite, Le Fabuleux Destin d'Amélie Poulain). Pour activer le LLM, copier `.env.example` en
-`.env` et renseigner `OPENAI_API_KEY` (voir [Configuration](#configuration)).
+Sans clé, l'interface montre trois relevés enregistrés (Inception, Parasite, Amélie Poulain), les avis collés sont lus par un
+lexique français, et les suggestions se font par mots-clés sur ces trois films.
 
-> Les avis du mode démo sont **fictifs** : ils ont été rédigés pour la démonstration et sont signalés comme tels
-> dans l'API et dans l'interface. Les fiches des films (année, réalisation, synopsis) sont factuelles.
-
-## Démo statique, sans backend
-
-Pour héberger une démo gratuite et sans clé, le frontend peut aussi se construire en site 100 % statique qui
-**rejoue des réponses réelles du backend** (mode démo), exportées en JSON :
+Sans Docker :
 
 ```bash
-cd backend && python scripts/export_static_demo.py   # régénère frontend/public/demo-api (déjà versionné)
-cd ../frontend && npm ci && npm run build:static      # site statique dans frontend/dist
+cd backend && python -m venv .venv && source .venv/bin/activate
+pip install -r requirements-dev.txt
+uvicorn app.main:app --reload --port 8000
+
+cd frontend && npm ci && npm run dev      # http://localhost:3000, /api est redirigé vers le port 8000
 ```
-
-La recherche de titre et les suggestions par mots-clés sont portées en JavaScript (`src/api/static.js`) ; un
-test (`npm test`) vérifie qu'elles donnent les mêmes résultats que la version Python, et la CI vérifie que
-l'export est à jour. L'interface signale ce mode (« réponses pré-calculées par le backend »).
-
-Hébergement : cette démo est en ligne sur [neutraview.vercel.app](https://neutraview.vercel.app), déployée
-avec `frontend/vercel.json` (répertoire racine `frontend`, build `npm run build:static`, sortie `dist`). Tout
-hébergeur de fichiers statiques convient.
-
-## Ce que fait l'application
-
-| Fonction | Comment | Sans clé API |
-|---|---|---|
-| Avis d'un film | Mode démo : catalogue JSON embarqué. Mode live : scraping IMDb et SensCritique (hors service, voir [Limites](#limites)) | oui |
-| Sentiment par avis | Déduit de la note : ≥ 70 % de l'échelle positif, ≤ 40 % négatif, neutre entre les deux. Sans note : lexique ; si le lexique ne reconnaît rien, l'avis est « indéterminé » et compté hors répartition | oui |
-| Résumé neutre | Répartition des sentiments, [points partagés](#points-partagés) par au moins deux avis avec citations, mots-clés récurrents | oui |
-| L'histoire sans spoiler | LLM (OpenAI, `gpt-4o-mini` par défaut) avec un prompt structuré en cinq sections | fiche factuelle du catalogue |
-| « Trouve ton histoire » | LLM avec réponse JSON (titre, année, format, plateformes) | correspondance par mots-clés sur le catalogue de démo |
-| Résumé abstractif (optionnel) | T5 (`t5-base`) si `NEUTRAVIEW_USE_T5=1` et `requirements-ml.txt` installé ; non couvert par les tests (torch absent de la CI) | — |
-
-L'interface indique toujours le mode utilisé (démo ou live, avec ou sans LLM).
-
-### Points partagés
-
-Un point est un aspect du film (scénario, musique, personnages, fin…) jugé dans le même sens par **au moins deux
-avis distincts**. Chaque phrase est découpée en propositions, rattachées à un aspect et à un jugement par un
-lexique qui tient compte des négations ; les avis sont ensuite comptés. Chaque point affiche le nombre d'avis pour
-et contre et les phrases d'origine. Éloges et critiques ont la même place. Tout est déterministe et sans LLM
-(`backend/app/shared_points.py`).
-
-Relecture des points affichés sur les trois films de démo, phrase par phrase :
-
-| | Ancienne méthode (phrases ayant deux mots en commun avec d'autres avis) | Méthode actuelle |
-|---|---|---|
-| Jugements présentés comme partagés et qui le sont vraiment | 26 / 30 | 21 / 21 |
-| Citations qui soutiennent leur point | pas de citation | 62 / 62 |
-
-**Ces chiffres ne disent rien de la précision sur de vrais avis.** Ils portent sur 24 avis fictifs, le lexique a été
-écrit en ayant ces avis sous les yeux, et la relecture a été faite par l'assistant IA qui a écrit la méthode, sans
-second annotateur. La méthode manque aussi trois points relevés à la lecture, comme la maison de *Parasite*, faute
-d'aspect correspondant. Annotations dans `backend/evaluation/shared_points.json` ; pour refaire le calcul et relire
-les citations : `cd backend && python scripts/evaluate_points.py --quotes`.
-
-## Configuration
-
-Toutes les variables sont optionnelles ; la liste complète est dans [`.env.example`](.env.example).
 
 | Variable | Défaut | Rôle |
 |---|---|---|
-| `OPENAI_API_KEY` | vide | Active le LLM pour l'histoire et les recommandations |
-| `OPENAI_MODEL` | `gpt-4o-mini` | Modèle OpenAI utilisé |
-| `NEUTRAVIEW_MODE` | `demo` | `demo` (catalogue embarqué) ou `live` (scraping) |
-| `NEUTRAVIEW_USE_T5` | `0` | Résumé abstractif T5, en local uniquement (l'image Docker n'embarque pas torch) |
-| `FRONTEND_PORT`, `BACKEND_PORT` | `3000`, `8000` | Ports publiés par Docker Compose |
+| `VERTEX_API_KEY`, `VERTEX_PROJECT` | vides | Gemini par Vertex AI, côté serveur seulement |
+| `VERTEX_LOCATION`, `GEMINI_MODEL` | `global`, `gemini-3.5-flash` | Région et modèle |
+| `WIKIPEDIA_CONTACT` | vide | URL ou adresse jointe au User-Agent envoyé à Wikipédia |
+| `LIMIT_PER_HOUR`, `LIMIT_PER_DAY` | `10`, `200` | Demandes par visiteur et par heure, et en tout par jour |
+| `REQUEST_TIMEOUT` | `25` | Délai maximal d'une analyse, en secondes |
 
-## Développement sans Docker
-
-```bash
-# Backend (Python 3.10+)
-cd backend
-python -m venv .venv && source .venv/bin/activate
-pip install -r requirements-dev.txt
-uvicorn app.main:app --reload --port 8000     # documentation interactive : http://localhost:8000/docs
-
-# Frontend (Node 20+), dans un autre terminal
-cd frontend
-npm ci
-npm run dev                                   # http://localhost:3000, /api est redirigé vers le port 8000
-```
-
-Dépendances optionnelles du backend :
-
-- `requirements-ml.txt` : torch, transformers et sentencepiece pour le résumé T5 (plusieurs Go) ;
-- `requirements-scraping.txt` : Playwright pour SensCritique et Babelio, puis `playwright install chromium`.
-
-## Tests
-
-```bash
-cd backend
-pip install -r requirements-dev.txt
-pytest                      # tests hors ligne : API, sentiment, résumé neutre, parsing des scrapers, LLM simulé
-ruff check app tests        # lint
-
-cd ../frontend
-npm ci
-npm run lint && npm test && npm run build    # npm test : parité JS/Python de la démo statique
-```
-
-Les tests de scraping utilisent du HTML figé et un client LLM simulé : ils ne font aucun appel réseau. Deux tests
-interrogent les vrais sites ; ils sont désactivés par défaut :
-
-```bash
-NEUTRAVIEW_LIVE_TESTS=1 pytest -m live
-```
-
-La CI GitHub Actions ([`ci.yml`](.github/workflows/ci.yml)) enchaîne trois jobs : ruff, pytest et fraîcheur de
-l'export statique pour le backend ; eslint, tests, build et build statique pour le frontend ; puis
-`docker compose up` suivi d'un parcours complet via le proxy nginx.
+Les compteurs vivent en mémoire : sur Vercel, chaque instance a les siens. C'est un frein à l'abus, pas un plafond exact. Les
+relevés réussis sont gardés un jour par le CDN.
 
 ## API
 
 | Méthode | Route | Description |
 |---|---|---|
-| `GET` | `/` | Mode courant, LLM disponible ou non |
-| `GET` | `/health` | Sonde de santé (utilisée par Docker) |
-| `GET` | `/films` | Titres du catalogue de démo |
-| `GET` | `/search/{titre}?max_results=10` | Avis (sources alternées, dans l'ordre de chaque site), répartition des sentiments, résumé neutre |
-| `GET` | `/story/{titre}` | Présentation sans spoiler (LLM ou fiche de démo) |
-| `POST` | `/suggestions` | Recommandations ; corps `{"prompt": "..."}` |
-| `GET` | `/user/{pseudo}?source=imdb` | Profil d'un auteur d'avis (mode live uniquement) |
+| `GET` | `/critics?title=Dune` | Relevé d'un film ; `page` et `lang` pour choisir un homonyme |
+| `POST` | `/paste` | Même relevé sur des avis collés : `{"text": "..."}`, séparés par une ligne vide. Rien n'est enregistré |
+| `GET` | `/story?page=Dune (2021 film)` | Histoire sans spoiler, d'après l'article |
+| `POST` | `/suggestions` | Idées de films : `{"prompt": "..."}` |
+| `GET` | `/`, `/health` | État du service |
 
-Derrière Docker, le frontend appelle l'API sous `/api/...` (proxy nginx).
+Erreurs : 422 (demande à corriger), 429 (quota, avec `Retry-After`), 502 et 504 (Wikipédia ou Gemini), 503 (pas de clé).
 
 ## Architecture
 
 ```mermaid
 flowchart LR
-    U[Navigateur] -->|/| N[nginx<br/>build React]
-    N -->|/api/*| A[FastAPI]
-    A -->|mode démo| D[(demo_films.json<br/>avis fictifs)]
-    A -->|mode live| S[Scrapers<br/>IMDb, SensCritique]
-    A --> SE[Sentiment<br/>note, sinon lexique]
-    SE --> R[Résumé neutre<br/>points partagés]
-    A -.->|si OPENAI_API_KEY| O[OpenAI<br/>histoire, suggestions]
-    A -.->|si NEUTRAVIEW_USE_T5| T[T5<br/>résumé abstractif]
+    U[Interface React] -->|/api| A[FastAPI]
+    A -->|titre| W[Wikipédia<br/>section critique]
+    W --> G[Gemini<br/>jugements en JSON]
+    G --> V[Vérification<br/>mot pour mot]
+    V --> C[Comptage par aspect<br/>points partagés]
+    C --> U
+    P[Avis collés] --> G
 ```
 
 ```
-backend/
-  app/
-    main.py             routes FastAPI
-    config.py           variables d'environnement
-    demo.py             catalogue de démo, recherche de titre, repli sans LLM
-    data/demo_films.json
-    sentiment.py        sentiment à partir de la note, sinon du lexique
-    lexicon.py          mots de jugement et négations
-    shared_points.py    points partagés par aspect et par jugement
-    neutral_summary.py  résumé neutre
-    story_summary.py    présentation sans spoiler (OpenAI)
-    suggestion.py       recommandations (OpenAI, réponse JSON)
-    summarizer.py       résumé abstractif T5 (optionnel)
-    scraper.py          IMDb et SensCritique (mode live)
-    scrapers.py         Babelio (expérimental, non branché sur l'API)
-    user_profile.py     profil d'auteur d'avis (expérimental)
-  scripts/
-    export_static_demo.py  export des réponses pour la démo statique
-    evaluate_points.py     points partagés comparés à la relecture manuelle
-  evaluation/           annotations de cette relecture
-  tests/
-frontend/
-  public/demo-api/      réponses exportées (démo statique)
-  scripts/screenshots.mjs  captures du README
-  src/
-    App.jsx
-    api/                client HTTP (/api) et démo statique (static.js)
-    components/         recherche, résumé neutre, barre de sentiments, avis, histoire, suggestions
-docker-compose.yml      backend + frontend (nginx)
+api/index.py            fonction Vercel : l'API sous /api
+backend/app/
+  wikipedia.py          recherche du film, homonymes, section critique
+  critics.py            consignes, vérification des citations, comptage, résumé
+  llm.py                client Gemini, sortie JSON sous schéma
+  limits.py             quotas et cache
+  shared_points.py      lexique sans LLM (avis collés sans clé)
+  story_summary.py, suggestion.py, demo.py, main.py
+backend/evaluation/     relevés des dix films et annotations
+frontend/src/           App.jsx, Entry.jsx (formulaire), Scale.jsx (l'axe), data/readings (relevés enregistrés)
 ```
 
-## Limites
+## Tests
 
-- **Le mode live ne renvoie aujourd'hui aucun avis.** Vérifié en décembre 2026 : IMDb répond aux requêtes HTTP
-  simples par une page anti-robot (HTTP 202), et SensCritique est devenu une application Next.js dont le HTML ne
-  contient plus les sélecteurs `.elco-*` du scraper. Chaque source en échec est ignorée sans faire tomber l'API.
-  C'est la raison d'être du mode démo ; le code de scraping reste testé sur du HTML figé.
-- **Le sentiment vient de la note**, pas d'un modèle de langue. Le lexique qui classe les avis sans note est
-  rudimentaire et sa précision sur de vrais avis n'est pas mesurée : l'API indique la méthode de chaque avis
-  (`sentiment_source`) et l'interface dit combien d'avis ont été classés d'après leur texte. Les avis du mode démo
-  ont tous une note.
-- **Les points partagés dépendent d'un lexique** : un aspect ou une tournure qu'il ne connaît pas est ignoré, et
-  l'ironie lui échappe. Les nombres d'avis pour et contre sont donc des minimums.
-- **Le catalogue de démo compte trois films** et ses avis sont fictifs.
+```bash
+cd backend && pytest && ruff check app tests scripts ../api
+cd frontend && npm run lint && npm test && npm run build
+```
+
+Les tests n'appellent ni Wikipédia ni Gemini. Ils vérifient notamment qu'une citation changée d'un seul mot est rejetée et
+qu'une consigne glissée dans un avis collé ne change pas le format de la réponse. La CI lance aussi l'ensemble avec Docker Compose.
+
+Le lexique sans LLM a sa propre évaluation, sur 24 avis fictifs écrits pour le mettre au point (21 points sur 21
+vraiment partagés, 62 citations sur 62 justes). Elle ne dit rien de sa précision sur de vrais avis :
+`python scripts/evaluate_points.py --quotes`.
 
 ## Projet voisin : RAWVIEW
 
@@ -230,17 +149,14 @@ culturels. Ils l'attaquent par les deux bouts :
 | | NeutraView (ce dépôt) | RAWVIEW (`review`) |
 |---|---|---|
 | Côté | Lecture : synthétiser les avis qui existent déjà | Écriture : recueillir des avis sans influence |
-| Principe | Répartition des sentiments, points partagés, résumé neutre | Noter une œuvre à l'aveugle avant de voir ce qu'en pensent les autres |
-| Pile | FastAPI, React, OpenAI (optionnel) | SvelteKit, FastAPI, PostgreSQL, moteur d'analyse en Python standard |
-| État | Fonctionnel : démo statique en ligne, tests, CI, Docker | Fonctionnel : démo et API en ligne, tests, CI, Docker |
+| Principe | Jugements de critiques nommés, classés par aspect, citations vérifiées | Noter une œuvre à l'aveugle avant de voir ce qu'en pensent les autres |
+| Pile | FastAPI, React, Gemini (Vertex AI) | SvelteKit, FastAPI, PostgreSQL, moteur d'analyse en Python standard |
+| État | Fonctionnel en local, version précédente en ligne, tests, CI, Docker | Fonctionnel : démo et API en ligne, tests, CI, Docker |
 
 Les deux dépôts sont indépendants et ne partagent pas de code.
 
-## Technologies
-
-`Python` · `FastAPI` · `Pydantic` · `OpenAI API` · `BeautifulSoup` · `aiohttp` · `React` · `Vite` · `MUI` ·
-`Docker Compose` · `nginx` · `pytest` · `ruff` · optionnel : `T5 (transformers, torch)`, `Playwright`
-
 ## Licence
 
-[MIT](LICENSE). Les avis du catalogue de démo sont fictifs et ont été rédigés pour ce projet.
+Code sous licence [MIT](LICENSE). Les extraits de Wikipédia (`backend/evaluation/`, `frontend/src/data/readings/`) restent sous
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr) ; chaque relevé contient le lien vers la révision d'origine.
+Polices : Archivo et Literata (SIL Open Font License).

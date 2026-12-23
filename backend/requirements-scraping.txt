@@ -1,4 +1,0 @@
-# Optionnel : scraping SensCritique / Babelio avec un navigateur headless.
-# Après installation : playwright install chromium
--r requirements.txt
-playwright==1.49.1

@@ -1,37 +1,26 @@
-# NeutraView — What Reviews Say, Without the Noise
+# NeutraView: what critics say about a film, aspect by aspect
 
-## Description
-
-A full-stack web app that analyses the reviews of a film and presents them neutrally: how they split between
-positive, neutral and negative, which points several reviewers share, which keywords keep coming back. It also
-presents the story without spoilers and suggests works from a one-line wish ("Find your story").
-
-## What it brings
-
-A star average hides disagreement and amplifies hype. NeutraView shows the distribution instead of a single score
-and keeps only what several people say, quoted from the reviews themselves.
+NeutraView reads the critical response section of a film's Wikipedia article and places every named critic on an axis:
+against on the left, for on the right, mixed in the middle, with one row per aspect (plot, music, acting...). Opening a mark
+shows the sentence the judgement comes from.
 
 ## How it works
 
-- The FastAPI backend gets reviews from an embedded demo catalogue (three films, fictional reviews clearly
-  labelled as such) or, in live mode, from IMDb and SensCritique scrapers. Both sites currently block these
-  scrapers; their parsing is tested on frozen HTML.
-- Each review's sentiment comes from its rating (≥ 70 % of the scale positive, ≤ 40 % negative). A review
-  without a rating goes through a small lexicon; if no judgement word is found, it is counted apart as undetermined.
-- The neutral summary shows the sentiment split, the recurring keywords and the shared points: an aspect of the film
-  (plot, music, characters…) judged the same way by at least two distinct reviews, praise and criticism alike, with
-  the number of reviews for and against and the source quotes. It relies on a lexicon, without an LLM.
-- With an OpenAI key, an LLM (`gpt-4o-mini` by default) writes the spoiler-free presentation and the
-  recommendations (JSON output). Without a key, the app falls back to the catalogue sheet and keyword matching.
-- The React + Vite + MUI frontend shows the sentiment bar, shared points and reviews. It can also be built as a
-  fully static demo that replays real backend responses.
+- FastAPI finds the film on English or French Wikipedia and offers namesakes (Dune 2021 or 1984).
+- Gemini (Vertex AI) extracts {critic, outlet, quote, aspect, judgement} under a JSON schema.
+- The server rejects any quote that is not in the source word for word, and any critic not named in that paragraph.
+- A point is shared when at least two distinct critics agree. The summary is built from those points, with no second call.
+- Visitors can paste their own reviews (2 to 20). Nothing is stored.
 
-## Status
+## Results
 
-Working end to end in demo mode: Docker Compose, pytest suite, JS/Python parity tests, GitHub Actions CI. Live
-scraping is blocked by the sites; an optional T5 abstractive summary exists in the code but is not tested.
+On ten films: 9 had enough named critics, 1 of 162 quotes was rejected, and 4 of 158 judgements were wrong on review (4 more
+debatable). The review was done by the AI assistant that wrote the method, with no second annotator.
 
-## Tech Stack
+## Limits
 
-`Python` · `FastAPI` · `Pydantic` · `OpenAI API` · `BeautifulSoup` · `React` · `Vite` · `MUI` · `Docker Compose` ·
-`nginx` · `pytest` · `GitHub Actions`
+The critics quoted on Wikipedia are an editors' selection, so the app shows no percentage and no score.
+
+## Stack
+
+Python, FastAPI, Gemini on Vertex AI, React, Vite, Docker Compose, GitHub Actions, Vercel.

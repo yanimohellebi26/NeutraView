@@ -1,5 +1,5 @@
-"""Lexique de jugement (français, quelques mots anglais) partagé par le classement des
-avis sans note (sentiment.py) et le regroupement par aspect (shared_points.py).
+"""Lexique de jugement (français, quelques mots anglais) qui sert au
+regroupement par aspect sans LLM (shared_points.py).
 
 Les motifs s'appliquent à un texte passé par `fold` : minuscules, sans accents,
 apostrophes remplacées par des espaces, ponctuation conservée.

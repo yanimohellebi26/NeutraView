@@ -1,5 +1,0 @@
-# Optionnel : résumé abstractif T5 (NEUTRAVIEW_USE_T5=1). Lourd (torch, plusieurs Go).
--r requirements.txt
-torch
-transformers
-sentencepiece

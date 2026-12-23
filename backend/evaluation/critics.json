@@ -1,0 +1,2332 @@
+{
+ "date": "2026-12-23",
+ "films": [
+  {
+   "status": "ok",
+   "query": "Titanic",
+   "film": {
+    "title": "Titanic",
+    "year": 1997,
+    "article": "Titanic (1997 film)",
+    "lang": "en",
+    "url": "https://en.wikipedia.org/wiki/Titanic_(1997_film)",
+    "revision": 1392560300,
+    "revision_url": "https://en.wikipedia.org/w/index.php?oldid=1392560300",
+    "section": "Critical response",
+    "license": "CC BY-SA 4.0"
+   },
+   "alternatives": [
+    {
+     "title": "Titanic (2026 film)",
+     "lang": "en"
+    },
+    {
+     "title": "Titanic (1953 film)",
+     "lang": "en"
+    },
+    {
+     "title": "Titanic (1943 film)",
+     "lang": "en"
+    }
+   ],
+   "kind": "wikipedia",
+   "method": "llm",
+   "model": "gemini-3.5-flash",
+   "critics": 15,
+   "enough": true,
+   "extracted": 17,
+   "rejected": {},
+   "rows": [
+    {
+     "aspect": "Scénario",
+     "favorable": 1,
+     "unfavorable": 2,
+     "mixed": 0,
+     "critics": 3,
+     "shared": [
+      "défavorable"
+     ]
+    },
+    {
+     "aspect": "Émotion",
+     "favorable": 2,
+     "unfavorable": 1,
+     "mixed": 0,
+     "critics": 3,
+     "shared": [
+      "favorable"
+     ]
+    },
+    {
+     "aspect": "Interprétation",
+     "favorable": 1,
+     "unfavorable": 1,
+     "mixed": 0,
+     "critics": 2,
+     "shared": []
+    },
+    {
+     "aspect": "Mise en scène",
+     "favorable": 1,
+     "unfavorable": 0,
+     "mixed": 0,
+     "critics": 1,
+     "shared": []
+    },
+    {
+     "aspect": "Rythme",
+     "favorable": 1,
+     "unfavorable": 0,
+     "mixed": 0,
+     "critics": 1,
+     "shared": []
+    },
+    {
+     "aspect": "Dialogues",
+     "favorable": 0,
+     "unfavorable": 1,
+     "mixed": 0,
+     "critics": 1,
+     "shared": []
+    },
+    {
+     "aspect": "Film dans son ensemble",
+     "favorable": 6,
+     "unfavorable": 0,
+     "mixed": 0,
+     "critics": 6,
+     "shared": [
+      "favorable"
+     ]
+    }
+   ],
+   "marks": [
+    {
+     "critic": "Roger Ebert",
+     "outlet": "",
+     "quote": "It is flawlessly crafted, intelligently constructed, strongly acted, and spellbinding",
+     "own_words": true,
+     "context": "With regard to the overall design, Roger Ebert stated: \"It is flawlessly crafted, intelligently constructed, strongly acted, and spellbinding ...",
+     "aspect": "Film dans son ensemble",
+     "judgement": "favorable"
+    },
+    {
+     "critic": "Roger Ebert",
+     "outlet": "",
+     "quote": "found [himself] convinced by both the story and the sad saga",
+     "own_words": true,
+     "context": "He credited the \"technical difficulties\" with being \"so daunting that it's a wonder when the filmmakers are also able to bring the drama and history into proportion\" and \"found [himself] convinced by both the story and the sad saga\".",
+     "aspect": "Scénario",
+     "judgement": "favorable"
+    },
+    {
+     "critic": "Gene Siskel",
+     "outlet": "Siskel & Ebert",
+     "quote": "found Leonardo DiCaprio \"captivating\"",
+     "own_words": false,
+     "context": "The television program Siskel & Ebert gave Titanic \"two thumbs up\" and praised its accuracy in recreating the ship's sinking; Ebert described it as \"a glorious Hollywood epic\" and \"well worth the wait,\" and Gene Siskel found Leonardo DiCaprio \"captivating\".",
+     "aspect": "Interprétation",
+     "judgement": "favorable"
+    },
+    {
+     "critic": "James Berardinelli",
+     "outlet": "",
+     "quote": "Meticulous in detail, yet vast in scope and intent, Titanic is the kind of epic motion picture event",
+     "own_words": true,
+     "context": "James Berardinelli stated: \"Meticulous in detail, yet vast in scope and intent, Titanic is the kind of epic motion picture event that has become a rarity.",
+     "aspect": "Film dans son ensemble",
+     "judgement": "favorable"
+    },
+    {
+     "critic": "Joseph McBride",
+     "outlet": "Boxoffice Magazine",
+     "quote": "one of the most magnificent pieces of serious popular entertainment ever to emanate from Hollywood",
+     "own_words": true,
+     "context": "James Cameron's recreation of the 1912 sinking of the 'unsinkable' liner is one of the most magnificent pieces of serious popular entertainment ever to emanate from Hollywood.",
+     "aspect": "Film dans son ensemble",
+     "judgement": "favorable"
+    },
+    {
+     "critic": "Jay Stone",
+     "outlet": "Ottawa Citizen",
+     "quote": "As big and glorious as the ship itself, unwieldy, unstoppable, packed with all the corny histrionics",
+     "own_words": true,
+     "context": "In a four out of five review, Jay Stone of Ottawa Citizen said, \"The verdict: As big and glorious as the ship itself, unwieldy, unstoppable, packed with all the corny histrionics of the grand old Hollywood blockbusters and culminating in the most breathtaking maritime disaster since Waterworld.\"",
+     "aspect": "Film dans son ensemble",
+     "judgement": "favorable"
+    },
+    {
+     "critic": "Andrew L. Urban",
+     "outlet": "Urban Cinefile",
+     "quote": "You will walk out of Titanic not talking about budget or running time, but of its enormous emotive power",
+     "own_words": true,
+     "context": "Andrew L. Urban of Urban Cinefile said: \"You will walk out of Titanic not talking about budget or running time, but of its enormous emotive power, big as the engines of the ship itself, determined as its giant propellers to gouge into your heart, and as lasting as the love story that propels it.",
+     "aspect": "Émotion",
+     "judgement": "favorable"
+    },
+    {
+     "critic": "Owen Gleiberman",
+     "outlet": "Entertainment Weekly",
+     "quote": "a lush and terrifying spectacle of romantic doom",
+     "own_words": true,
+     "context": "Owen Gleiberman of Entertainment Weekly described the film as \"a lush and terrifying spectacle of romantic doom.",
+     "aspect": "Film dans son ensemble",
+     "judgement": "favorable"
+    },
+    {
+     "critic": "Janet Maslin",
+     "outlet": "The New York Times",
+     "quote": "Cameron's magnificent Titanic is the first spectacle in decades that honestly invites comparison to Gone With the Wind",
+     "own_words": true,
+     "context": "Janet Maslin of The New York Times commented that \"Cameron's magnificent Titanic is the first spectacle in decades that honestly invites comparison to Gone With the Wind.",
+     "aspect": "Film dans son ensemble",
+     "judgement": "favorable"
+    },
+    {
+     "critic": "Adrian Turner",
+     "outlet": "Radio Times",
+     "quote": "Cameron's script wouldn't have sustained Clark Gable and Vivien Leigh for 80 minutes",
+     "own_words": true,
+     "context": "Adrian Turner of Radio Times awarded it four stars out of five, stating \"Cameron's script wouldn't have sustained Clark Gable and Vivien Leigh for 80 minutes, but, somehow, he and his magical cast revive that old-style studio gloss for three riveting hours.",
+     "aspect": "Scénario",
+     "judgement": "défavorable"
+    },
+    {
+     "critic": "Adrian Turner",
+     "outlet": "Radio Times",
+     "quote": "Titanic is a sumptuous assault on the emotions, with a final hour that fully captures the horror",
+     "own_words": true,
+     "context": "Titanic is a sumptuous assault on the emotions, with a final hour that fully captures the horror and the freezing, paralysing fear of the moment.",
+     "aspect": "Émotion",
+     "judgement": "favorable"
+    },
+    {
+     "critic": "Richard Corliss",
+     "outlet": "Time",
+     "quote": "criticizing the lack of interesting emotional elements",
+     "own_words": false,
+     "context": "Richard Corliss of Time magazine wrote a mostly negative review, criticizing the lack of interesting emotional elements.",
+     "aspect": "Émotion",
+     "judgement": "défavorable"
+    },
+    {
+     "critic": "Kenneth Turan",
+     "outlet": "Los Angeles Times",
+     "quote": "What really brings on the tears is Cameron's insistence that writing this kind of movie is within his abilities. Not only is it not",
+     "own_words": true,
+     "context": "Dismissing the emotive elements, he stated, \"What really brings on the tears is Cameron's insistence that writing this kind of movie is within his abilities. Not only is it not, it is not even close.",
+     "aspect": "Scénario",
+     "judgement": "défavorable"
+    },
+    {
+     "critic": "Barbara Shulgasser",
+     "outlet": "The San Francisco Examiner",
+     "quote": "unbelievably badly written script that the two [lead characters] refer to each other by name was an indication of just how dramatically the script lacked",
+     "own_words": true,
+     "context": "Barbara Shulgasser of The San Francisco Examiner gave Titanic one star out of four, citing a friend as saying, \"The number of times in this unbelievably badly written script that the two [lead characters] refer to each other by name was an indication of just how dramatically the script lacked anything more interesting for the actors to say.\"",
+     "aspect": "Dialogues",
+     "judgement": "défavorable"
+    },
+    {
+     "critic": "Jacques Rivette",
+     "outlet": "Cahiers du Cinéma",
+     "quote": "particularly critical of Winslet's performance, who he said was \"unwatchable, the most slovenly girl to appear on the screen in a long, long time",
+     "own_words": false,
+     "context": "Similarly, French New Wave director and former Cahiers du Cinéma editor Jacques Rivette referred to it as \"garbage\" in a 1998 interview with Frédéric Bonnaud and was particularly critical of Winslet's performance, who he said was \"unwatchable, the most slovenly girl to appear on the screen in a long, long time.",
+     "aspect": "Interprétation",
+     "judgement": "défavorable"
+    },
+    {
+     "critic": "Almar Haflidason",
+     "outlet": "BBC",
+     "quote": "when you consider that [the film] tops a bum-numbing three-hour running time, then you have a truly impressive feat of entertainment",
+     "own_words": true,
+     "context": "He added that \"the sinking of the great ship is no secret, yet for many exceeded expectations in sheer scale and tragedy\" and that \"when you consider that [the film] tops a bum-numbing three-hour running time, then you have a truly impressive feat of entertainment achieved by Cameron\".",
+     "aspect": "Rythme",
+     "judgement": "favorable"
+    },
+    {
+     "critic": "Dalin Rowell",
+     "outlet": "/Film",
+     "quote": "Titanic demonstrates that Cameron is truly capable of everything he can imagine",
+     "own_words": true,
+     "context": "Even with all of the jokes the Internet loves to throw its way, Titanic demonstrates that Cameron is truly capable of everything he can imagine.\"",
+     "aspect": "Mise en scène",
+     "judgement": "favorable"
+    }
+   ],
+   "summary": "Appréciés par au moins deux critiques : émotion (2), film dans son ensemble (6). Critiqués par au moins deux critiques : scénario (2)."
+  },
+  {
+   "status": "ok",
+   "query": "The Matrix",
+   "film": {
+    "title": "The Matrix",
+    "year": 1999,
+    "article": "The Matrix",
+    "lang": "en",
+    "url": "https://en.wikipedia.org/wiki/The_Matrix",
+    "revision": 1392934872,
+    "revision_url": "https://en.wikipedia.org/w/index.php?oldid=1392934872",
+    "section": "Critical response",
+    "license": "CC BY-SA 4.0"
+   },
+   "alternatives": [],
+   "kind": "wikipedia",
+   "method": "llm",
+   "model": "gemini-3.5-flash",
+   "critics": 8,
+   "enough": true,
+   "extracted": 25,
+   "rejected": {},
+   "rows": [
+    {
+     "aspect": "Scénario",
+     "favorable": 2,
+     "unfavorable": 3,
+     "mixed": 1,
+     "critics": 5,
+     "shared": [
+      "favorable",
+      "défavorable"
+     ]
+    },
+    {
+     "aspect": "Image et effets visuels",
+     "favorable": 4,
+     "unfavorable": 0,
+     "mixed": 1,
+     "critics": 5,
+     "shared": [
+      "favorable"
+     ]
+    },
+    {
+     "aspect": "Mise en scène",
+     "favorable": 2,
+     "unfavorable": 0,
+     "mixed": 0,
+     "critics": 2,
+     "shared": [
+      "favorable"
+     ]
+    },
+    {
+     "aspect": "Interprétation",
+     "favorable": 2,
+     "unfavorable": 0,
+     "mixed": 0,
+     "critics": 2,
+     "shared": [
+      "favorable"
+     ]
+    },
+    {
+     "aspect": "Rythme",
+     "favorable": 0,
+     "unfavorable": 2,
+     "mixed": 0,
+     "critics": 2,
+     "shared": [
+      "défavorable"
+     ]
+    },
+    {
+     "aspect": "Personnages",
+     "favorable": 0,
+     "unfavorable": 1,
+     "mixed": 0,
+     "critics": 1,
+     "shared": []
+    },
+    {
+     "aspect": "Propos",
+     "favorable": 1,
+     "unfavorable": 0,
+     "mixed": 0,
+     "critics": 1,
+     "shared": []
+    },
+    {
+     "aspect": "Humour",
+     "favorable": 0,
+     "unfavorable": 1,
+     "mixed": 0,
+     "critics": 1,
+     "shared": []
+    },
+    {
+     "aspect": "Émotion",
+     "favorable": 0,
+     "unfavorable": 1,
+     "mixed": 0,
+     "critics": 1,
+     "shared": []
+    },
+    {
+     "aspect": "Film dans son ensemble",
+     "favorable": 3,
+     "unfavorable": 1,
+     "mixed": 0,
+     "critics": 4,
+     "shared": [
+      "favorable"
+     ]
+    }
+   ],
+   "marks": [
+    {
+     "critic": "Philip Strick",
+     "outlet": "Sight & Sound",
+     "quote": "if the Wachowskis \"claim no originality of message, they are startling innovators of method,\"",
+     "own_words": false,
+     "context": "Philip Strick commented in Sight & Sound, if the Wachowskis \"claim no originality of message, they are startling innovators of method,\" praising the film's details and its \"broadside of astonishing images\".",
+     "aspect": "Mise en scène",
+     "judgement": "favorable"
+    },
+    {
+     "critic": "Philip Strick",
+     "outlet": "Sight & Sound",
+     "quote": "praising the film's details and its \"broadside of astonishing images\"",
+     "own_words": false,
+     "context": "Philip Strick commented in Sight & Sound, if the Wachowskis \"claim no originality of message, they are startling innovators of method,\" praising the film's details and its \"broadside of astonishing images\".",
+     "aspect": "Image et effets visuels",
+     "judgement": "favorable"
+    },
+    {
+     "critic": "Roger Ebert",
+     "outlet": "",
+     "quote": "he praised the film's visuals and premise",
+     "own_words": false,
+     "context": "Roger Ebert gave the film three stars out of four: he praised the film's visuals and premise, but disliked the third act's focus on action.",
+     "aspect": "Image et effets visuels",
+     "judgement": "favorable"
+    },
+    {
+     "critic": "Roger Ebert",
+     "outlet": "",
+     "quote": "but disliked the third act's focus on action",
+     "own_words": false,
+     "context": "Roger Ebert gave the film three stars out of four: he praised the film's visuals and premise, but disliked the third act's focus on action.",
+     "aspect": "Scénario",
+     "judgement": "défavorable"
+    },
+    {
+     "critic": "Time Out",
+     "outlet": "",
+     "quote": "praised the \"entertainingly ingenious\" switches between different realities",
+     "own_words": false,
+     "context": "Similarly, Time Out praised the \"entertainingly ingenious\" switches between different realities, Hugo Weaving's \"engagingly odd\" performance, and the film's cinematography and production design, but concluded, \"the promising premise is steadily wasted as the film turns into a fairly routine action pic ... yet another slice of overlong, high-concept hokum.\"",
+     "aspect": "Scénario",
+     "judgement": "favorable"
+    },
+    {
+     "critic": "Time Out",
+     "outlet": "",
+     "quote": "Hugo Weaving's \"engagingly odd\" performance",
+     "own_words": false,
+     "context": "Similarly, Time Out praised the \"entertainingly ingenious\" switches between different realities, Hugo Weaving's \"engagingly odd\" performance, and the film's cinematography and production design, but concluded, \"the promising premise is steadily wasted as the film turns into a fairly routine action pic ... yet another slice of overlong, high-concept hokum.\"",
+     "aspect": "Interprétation",
+     "judgement": "favorable"
+    },
+    {
+     "critic": "Time Out",
+     "outlet": "",
+     "quote": "and the film's cinematography and production design",
+     "own_words": false,
+     "context": "Similarly, Time Out praised the \"entertainingly ingenious\" switches between different realities, Hugo Weaving's \"engagingly odd\" performance, and the film's cinematography and production design, but concluded, \"the promising premise is steadily wasted as the film turns into a fairly routine action pic ... yet another slice of overlong, high-concept hokum.\"",
+     "aspect": "Image et effets visuels",
+     "judgement": "favorable"
+    },
+    {
+     "critic": "Time Out",
+     "outlet": "",
+     "quote": "the promising premise is steadily wasted as the film turns into a fairly routine action pic",
+     "own_words": true,
+     "context": "Similarly, Time Out praised the \"entertainingly ingenious\" switches between different realities, Hugo Weaving's \"engagingly odd\" performance, and the film's cinematography and production design, but concluded, \"the promising premise is steadily wasted as the film turns into a fairly routine action pic ... yet another slice of overlong, high-concept hokum.\"",
+     "aspect": "Scénario",
+     "judgement": "défavorable"
+    },
+    {
+     "critic": "Time Out",
+     "outlet": "",
+     "quote": "yet another slice of overlong, high-concept hokum",
+     "own_words": true,
+     "context": "Similarly, Time Out praised the \"entertainingly ingenious\" switches between different realities, Hugo Weaving's \"engagingly odd\" performance, and the film's cinematography and production design, but concluded, \"the promising premise is steadily wasted as the film turns into a fairly routine action pic ... yet another slice of overlong, high-concept hokum.\"",
+     "aspect": "Rythme",
+     "judgement": "défavorable"
+    },
+    {
+     "critic": "Jonathan Rosenbaum",
+     "outlet": "Chicago Reader",
+     "quote": "criticizing it as \"simpleminded fun for roughly the first hour, until the movie becomes overwhelmed by its many sources",
+     "own_words": false,
+     "context": "Jonathan Rosenbaum of the Chicago Reader reviewed the film negatively, criticizing it as \"simpleminded fun for roughly the first hour, until the movie becomes overwhelmed by its many sources ...",
+     "aspect": "Film dans son ensemble",
+     "judgement": "défavorable"
+    },
+    {
+     "critic": "Jonathan Rosenbaum",
+     "outlet": "Chicago Reader",
+     "quote": "There's not much humor to keep it all life-size",
+     "own_words": true,
+     "context": "There's not much humor to keep it all life-size, and by the final stretch it's become bloated, mechanical, and tiresome.\"",
+     "aspect": "Humour",
+     "judgement": "défavorable"
+    },
+    {
+     "critic": "Jonathan Rosenbaum",
+     "outlet": "Chicago Reader",
+     "quote": "by the final stretch it's become bloated, mechanical, and tiresome",
+     "own_words": true,
+     "context": "There's not much humor to keep it all life-size, and by the final stretch it's become bloated, mechanical, and tiresome.\"",
+     "aspect": "Rythme",
+     "judgement": "défavorable"
+    },
+    {
+     "critic": "Ian Nathan",
+     "outlet": "Empire",
+     "quote": "described Carrie-Anne Moss as \"a major find\"",
+     "own_words": false,
+     "context": "Ian Nathan of Empire described Carrie-Anne Moss as \"a major find\", praised the \"surreal visual highs\" enabled by the bullet time (or \"flo-mo\") effect, and described the film as \"technically mind-blowing, style merged perfectly with content and just so damn cool\".",
+     "aspect": "Interprétation",
+     "judgement": "favorable"
+    },
+    {
+     "critic": "Ian Nathan",
+     "outlet": "Empire",
+     "quote": "praised the \"surreal visual highs\" enabled by the bullet time",
+     "own_words": false,
+     "context": "Ian Nathan of Empire described Carrie-Anne Moss as \"a major find\", praised the \"surreal visual highs\" enabled by the bullet time (or \"flo-mo\") effect, and described the film as \"technically mind-blowing, style merged perfectly with content and just so damn cool\".",
+     "aspect": "Image et effets visuels",
+     "judgement": "favorable"
+    },
+    {
+     "critic": "Ian Nathan",
+     "outlet": "Empire",
+     "quote": "described the film as \"technically mind-blowing, style merged perfectly with content and just so damn cool\"",
+     "own_words": false,
+     "context": "Ian Nathan of Empire described Carrie-Anne Moss as \"a major find\", praised the \"surreal visual highs\" enabled by the bullet time (or \"flo-mo\") effect, and described the film as \"technically mind-blowing, style merged perfectly with content and just so damn cool\".",
+     "aspect": "Film dans son ensemble",
+     "judgement": "favorable"
+    },
+    {
+     "critic": "Ian Nathan",
+     "outlet": "Empire",
+     "quote": "although the film's \"looney plot\" would not stand up to scrutiny",
+     "own_words": false,
+     "context": "Nathan remarked that although the film's \"looney plot\" would not stand up to scrutiny, that was not a big flaw because \"The Matrix is about pure experience\".",
+     "aspect": "Scénario",
+     "judgement": "mitigé"
+    },
+    {
+     "critic": "Maitland McDonagh",
+     "outlet": "TV Guide",
+     "quote": "through-the-looking-glass plot... manages to work surprisingly well on a number of levels",
+     "own_words": true,
+     "context": "Maitland McDonagh said in her review for TV Guide, the Wachowskis' \"through-the-looking-glass plot... manages to work surprisingly well on a number of levels: as a dystopian sci-fi thriller, as a brilliant excuse for the film's lavish and hyperkinetic fight scenes, and as a pretty compelling call to the dead-above-the-eyeballs masses to unite and cast off their chains...",
+     "aspect": "Scénario",
+     "judgement": "favorable"
+    },
+    {
+     "critic": "Maitland McDonagh",
+     "outlet": "TV Guide",
+     "quote": "as a brilliant excuse for the film's lavish and hyperkinetic fight scenes",
+     "own_words": true,
+     "context": "Maitland McDonagh said in her review for TV Guide, the Wachowskis' \"through-the-looking-glass plot... manages to work surprisingly well on a number of levels: as a dystopian sci-fi thriller, as a brilliant excuse for the film's lavish and hyperkinetic fight scenes, and as a pretty compelling call to the dead-above-the-eyeballs masses to unite and cast off their chains...",
+     "aspect": "Mise en scène",
+     "judgement": "favorable"
+    },
+    {
+     "critic": "Maitland McDonagh",
+     "outlet": "TV Guide",
+     "quote": "This dazzling pop allegory is steeped in a dark, pulpy sensibility that transcends nostalgic pastiche",
+     "own_words": true,
+     "context": "This dazzling pop allegory is steeped in a dark, pulpy sensibility that transcends nostalgic pastiche and stands firmly on its own merits.",
+     "aspect": "Propos",
+     "judgement": "favorable"
+    },
+    {
+     "critic": "Joe Williams",
+     "outlet": "St. Louis Post-Dispatch",
+     "quote": "won't win any prizes for its script or its acting",
+     "own_words": true,
+     "context": "Louis Post-Dispatch earned a 3 out of 4 review, stating that \"while the new sci-fi thriller The Matrix won't win any prizes for its script or its acting, it may be the most outlandish feat of futurism since Blade Runner.\"",
+     "aspect": "Scénario",
+     "judgement": "défavorable"
+    },
+    {
+     "critic": "Joe Williams",
+     "outlet": "St. Louis Post-Dispatch",
+     "quote": "it may be the most outlandish feat of futurism since Blade Runner",
+     "own_words": true,
+     "context": "Louis Post-Dispatch earned a 3 out of 4 review, stating that \"while the new sci-fi thriller The Matrix won't win any prizes for its script or its acting, it may be the most outlandish feat of futurism since Blade Runner.\"",
+     "aspect": "Film dans son ensemble",
+     "judgement": "favorable"
+    },
+    {
+     "critic": "Andrew O'Hehir",
+     "outlet": "Salon",
+     "quote": "It lacks anything like adult emotion... all this pseudo-spiritual hokum",
+     "own_words": true,
+     "context": "Salon's reviewer Andrew O'Hehir acknowledged that although The Matrix is in his view a fundamentally immature and unoriginal film (\"It lacks anything like adult emotion... all this pseudo-spiritual hokum, along with the over-ramped onslaught of special effects—some of them quite amazing—will hold 14-year-old boys in rapture, not to mention those of us of all ages and genders who still harbor a 14-year-old boy somewhere inside\"), he concluded, \"as in Bound, there's an appealing scope and daring to the Wachowskis' work, and their eagerness for more plot twists and more crazy images becomes increasingly infectious.",
+     "aspect": "Émotion",
+     "judgement": "défavorable"
+    },
+    {
+     "critic": "Andrew O'Hehir",
+     "outlet": "Salon",
+     "quote": "the over-ramped onslaught of special effects—some of them quite amazing",
+     "own_words": true,
+     "context": "Salon's reviewer Andrew O'Hehir acknowledged that although The Matrix is in his view a fundamentally immature and unoriginal film (\"It lacks anything like adult emotion... all this pseudo-spiritual hokum, along with the over-ramped onslaught of special effects—some of them quite amazing—will hold 14-year-old boys in rapture, not to mention those of us of all ages and genders who still harbor a 14-year-old boy somewhere inside\"), he concluded, \"as in Bound, there's an appealing scope and daring to the Wachowskis' work, and their eagerness for more plot twists and more crazy images becomes increasingly infectious.",
+     "aspect": "Image et effets visuels",
+     "judgement": "mitigé"
+    },
+    {
+     "critic": "Andrew O'Hehir",
+     "outlet": "Salon",
+     "quote": "their eagerness for more plot twists and more crazy images becomes increasingly infectious",
+     "own_words": true,
+     "context": "Salon's reviewer Andrew O'Hehir acknowledged that although The Matrix is in his view a fundamentally immature and unoriginal film (\"It lacks anything like adult emotion... all this pseudo-spiritual hokum, along with the over-ramped onslaught of special effects—some of them quite amazing—will hold 14-year-old boys in rapture, not to mention those of us of all ages and genders who still harbor a 14-year-old boy somewhere inside\"), he concluded, \"as in Bound, there's an appealing scope and daring to the Wachowskis' work, and their eagerness for more plot twists and more crazy images becomes increasingly infectious.",
+     "aspect": "Film dans son ensemble",
+     "judgement": "favorable"
+    },
+    {
+     "critic": "Andrew O'Hehir",
+     "outlet": "Salon",
+     "quote": "The Wachowskis have little feeling for character or human interaction",
+     "own_words": true,
+     "context": "The Wachowskis have little feeling for character or human interaction, but their passion for movies—for making them, watching them, inhabiting their world—is pure and deep.\"",
+     "aspect": "Personnages",
+     "judgement": "défavorable"
+    }
+   ],
+   "summary": "Divisent : scénario (3 contre, 2 pour). Appréciés par au moins deux critiques : image et effets visuels (4), mise en scène (2), interprétation (2), film dans son ensemble (3). Critiqués par au moins deux critiques : rythme (2)."
+  },
+  {
+   "status": "ok",
+   "query": "Dune",
+   "film": {
+    "title": "Dune",
+    "year": 2021,
+    "article": "Dune (2021 film)",
+    "lang": "en",
+    "url": "https://en.wikipedia.org/wiki/Dune_(2021_film)",
+    "revision": 1392983954,
+    "revision_url": "https://en.wikipedia.org/w/index.php?oldid=1392983954",
+    "section": "Critical response",
+    "license": "CC BY-SA 4.0"
+   },
+   "alternatives": [
+    {
+     "title": "Dune (1984 film)",
+     "lang": "en"
+    },
+    {
+     "title": "Dune (cancelled film)",
+     "lang": "en"
+    }
+   ],
+   "kind": "wikipedia",
+   "method": "llm",
+   "model": "gemini-3.5-flash",
+   "critics": 9,
+   "enough": true,
+   "extracted": 25,
+   "rejected": {},
+   "rows": [
+    {
+     "aspect": "Scénario",
+     "favorable": 3,
+     "unfavorable": 1,
+     "mixed": 0,
+     "critics": 4,
+     "shared": [
+      "favorable"
+     ]
+    },
+    {
+     "aspect": "Explications",
+     "favorable": 1,
+     "unfavorable": 1,
+     "mixed": 0,
+     "critics": 2,
+     "shared": []
+    },
+    {
+     "aspect": "Image et effets visuels",
+     "favorable": 5,
+     "unfavorable": 0,
+     "mixed": 1,
+     "critics": 6,
+     "shared": [
+      "favorable"
+     ]
+    },
+    {
+     "aspect": "Interprétation",
+     "favorable": 4,
+     "unfavorable": 0,
+     "mixed": 0,
+     "critics": 4,
+     "shared": [
+      "favorable"
+     ]
+    },
+    {
+     "aspect": "Mise en scène",
+     "favorable": 3,
+     "unfavorable": 0,
+     "mixed": 0,
+     "critics": 3,
+     "shared": [
+      "favorable"
+     ]
+    },
+    {
+     "aspect": "Fin",
+     "favorable": 0,
+     "unfavorable": 2,
+     "mixed": 0,
+     "critics": 2,
+     "shared": [
+      "défavorable"
+     ]
+    },
+    {
+     "aspect": "Musique",
+     "favorable": 1,
+     "unfavorable": 0,
+     "mixed": 0,
+     "critics": 1,
+     "shared": []
+    },
+    {
+     "aspect": "Propos",
+     "favorable": 0,
+     "unfavorable": 1,
+     "mixed": 0,
+     "critics": 1,
+     "shared": []
+    },
+    {
+     "aspect": "Émotion",
+     "favorable": 0,
+     "unfavorable": 1,
+     "mixed": 0,
+     "critics": 1,
+     "shared": []
+    },
+    {
+     "aspect": "Film dans son ensemble",
+     "favorable": 1,
+     "unfavorable": 0,
+     "mixed": 0,
+     "critics": 1,
+     "shared": []
+    }
+   ],
+   "marks": [
+    {
+     "critic": "Ben Travis",
+     "outlet": "Empire",
+     "quote": "praised the writing and direction, feeling it helped properly establish elements of worldbuilding",
+     "own_words": false,
+     "context": "Ben Travis of Empire praised the writing and direction, feeling it helped properly establish elements of worldbuilding.",
+     "aspect": "Scénario",
+     "judgement": "favorable"
+    },
+    {
+     "critic": "Ben Travis",
+     "outlet": "Empire",
+     "quote": "praised the writing and direction, feeling it helped properly establish elements of worldbuilding",
+     "own_words": false,
+     "context": "Ben Travis of Empire praised the writing and direction, feeling it helped properly establish elements of worldbuilding.",
+     "aspect": "Mise en scène",
+     "judgement": "favorable"
+    },
+    {
+     "critic": "Ben Travis",
+     "outlet": "Empire",
+     "quote": "lauded Fraser's cinematography and Zimmer's score",
+     "own_words": false,
+     "context": "He also lauded Fraser's cinematography and Zimmer's score, calling the film \"blockbuster filmmaking in the Christopher Nolan mould\", and praising Chalamet and Ferguson's performances.",
+     "aspect": "Image et effets visuels",
+     "judgement": "favorable"
+    },
+    {
+     "critic": "Ben Travis",
+     "outlet": "Empire",
+     "quote": "lauded Fraser's cinematography and Zimmer's score",
+     "own_words": false,
+     "context": "He also lauded Fraser's cinematography and Zimmer's score, calling the film \"blockbuster filmmaking in the Christopher Nolan mould\", and praising Chalamet and Ferguson's performances.",
+     "aspect": "Musique",
+     "judgement": "favorable"
+    },
+    {
+     "critic": "Ben Travis",
+     "outlet": "Empire",
+     "quote": "praising Chalamet and Ferguson's performances",
+     "own_words": false,
+     "context": "He also lauded Fraser's cinematography and Zimmer's score, calling the film \"blockbuster filmmaking in the Christopher Nolan mould\", and praising Chalamet and Ferguson's performances.",
+     "aspect": "Interprétation",
+     "judgement": "favorable"
+    },
+    {
+     "critic": "Ben Travis",
+     "outlet": "Empire",
+     "quote": "he felt that the \"emotional strings\" did not work as well",
+     "own_words": false,
+     "context": "However, he felt that the \"emotional strings\" did not work as well.",
+     "aspect": "Émotion",
+     "judgement": "défavorable"
+    },
+    {
+     "critic": "Xan Brooks",
+     "outlet": "The Guardian",
+     "quote": "described the film as high-quality and called it \"the missing link bridging the multiplex and the arthouse\"",
+     "own_words": false,
+     "context": "Xan Brooks of The Guardian described the film as high-quality and called it \"the missing link bridging the multiplex and the arthouse\", citing the worldbuilding, ensemble cast, and set pieces as positive elements.",
+     "aspect": "Film dans son ensemble",
+     "judgement": "favorable"
+    },
+    {
+     "critic": "Xan Brooks",
+     "outlet": "The Guardian",
+     "quote": "citing the worldbuilding, ensemble cast, and set pieces as positive elements",
+     "own_words": false,
+     "context": "Xan Brooks of The Guardian described the film as high-quality and called it \"the missing link bridging the multiplex and the arthouse\", citing the worldbuilding, ensemble cast, and set pieces as positive elements.",
+     "aspect": "Interprétation",
+     "judgement": "favorable"
+    },
+    {
+     "critic": "Robbie Collin",
+     "outlet": "The Daily Telegraph",
+     "quote": "praised the writing and Chalamet and Ferguson's performances",
+     "own_words": false,
+     "context": "Robbie Collin of The Daily Telegraph praised the writing and Chalamet and Ferguson's performances, feeling the exposition was written well.",
+     "aspect": "Scénario",
+     "judgement": "favorable"
+    },
+    {
+     "critic": "Robbie Collin",
+     "outlet": "The Daily Telegraph",
+     "quote": "praised the writing and Chalamet and Ferguson's performances",
+     "own_words": false,
+     "context": "Robbie Collin of The Daily Telegraph praised the writing and Chalamet and Ferguson's performances, feeling the exposition was written well.",
+     "aspect": "Interprétation",
+     "judgement": "favorable"
+    },
+    {
+     "critic": "Robbie Collin",
+     "outlet": "The Daily Telegraph",
+     "quote": "feeling the exposition was written well",
+     "own_words": false,
+     "context": "Robbie Collin of The Daily Telegraph praised the writing and Chalamet and Ferguson's performances, feeling the exposition was written well.",
+     "aspect": "Explications",
+     "judgement": "favorable"
+    },
+    {
+     "critic": "Justin Chang",
+     "outlet": "Los Angeles Times",
+     "quote": "praised the film's production value and its use of thematic elements from the novel",
+     "own_words": false,
+     "context": "Justin Chang of the Los Angeles Times praised the film's production value and its use of thematic elements from the novel, while describing its overall aesthetic as monochromatic.",
+     "aspect": "Image et effets visuels",
+     "judgement": "favorable"
+    },
+    {
+     "critic": "Justin Chang",
+     "outlet": "Los Angeles Times",
+     "quote": "praised the film's production value and its use of thematic elements from the novel",
+     "own_words": false,
+     "context": "Justin Chang of the Los Angeles Times praised the film's production value and its use of thematic elements from the novel, while describing its overall aesthetic as monochromatic.",
+     "aspect": "Scénario",
+     "judgement": "favorable"
+    },
+    {
+     "critic": "Justin Chang",
+     "outlet": "Los Angeles Times",
+     "quote": "He lauded the role of women in the story and the directing of the action sequences",
+     "own_words": false,
+     "context": "He lauded the role of women in the story and the directing of the action sequences, although he disliked the \"abrupt, unsatisfying\" ending.",
+     "aspect": "Mise en scène",
+     "judgement": "favorable"
+    },
+    {
+     "critic": "Justin Chang",
+     "outlet": "Los Angeles Times",
+     "quote": "disliked the \"abrupt, unsatisfying\" ending",
+     "own_words": false,
+     "context": "He lauded the role of women in the story and the directing of the action sequences, although he disliked the \"abrupt, unsatisfying\" ending.",
+     "aspect": "Fin",
+     "judgement": "défavorable"
+    },
+    {
+     "critic": "Leah Greenblatt",
+     "outlet": "Entertainment Weekly",
+     "quote": "appreciated the worldbuilding and aesthetics of Dune as well as the performances of Chalamet and Isaac",
+     "own_words": false,
+     "context": "Leah Greenblatt of Entertainment Weekly appreciated the worldbuilding and aesthetics of Dune as well as the performances of Chalamet and Isaac, but thought the film had insufficient exposition.",
+     "aspect": "Image et effets visuels",
+     "judgement": "favorable"
+    },
+    {
+     "critic": "Leah Greenblatt",
+     "outlet": "Entertainment Weekly",
+     "quote": "appreciated the worldbuilding and aesthetics of Dune as well as the performances of Chalamet and Isaac",
+     "own_words": false,
+     "context": "Leah Greenblatt of Entertainment Weekly appreciated the worldbuilding and aesthetics of Dune as well as the performances of Chalamet and Isaac, but thought the film had insufficient exposition.",
+     "aspect": "Interprétation",
+     "judgement": "favorable"
+    },
+    {
+     "critic": "Leah Greenblatt",
+     "outlet": "Entertainment Weekly",
+     "quote": "thought the film had insufficient exposition",
+     "own_words": false,
+     "context": "Leah Greenblatt of Entertainment Weekly appreciated the worldbuilding and aesthetics of Dune as well as the performances of Chalamet and Isaac, but thought the film had insufficient exposition.",
+     "aspect": "Explications",
+     "judgement": "défavorable"
+    },
+    {
+     "critic": "Manohla Dargis",
+     "outlet": "The New York Times",
+     "quote": "admired the production value and worldbuilding",
+     "own_words": false,
+     "context": "Writing for The New York Times, Manohla Dargis also admired the production value and worldbuilding, although she criticized the ending, describing it as a \"white man leading a fateful charge\".",
+     "aspect": "Image et effets visuels",
+     "judgement": "favorable"
+    },
+    {
+     "critic": "Manohla Dargis",
+     "outlet": "The New York Times",
+     "quote": "criticized the ending, describing it as a \"white man leading a fateful charge\"",
+     "own_words": false,
+     "context": "Writing for The New York Times, Manohla Dargis also admired the production value and worldbuilding, although she criticized the ending, describing it as a \"white man leading a fateful charge\".",
+     "aspect": "Fin",
+     "judgement": "défavorable"
+    },
+    {
+     "critic": "Owen Gleiberman",
+     "outlet": "Variety",
+     "quote": "appreciated the film's extensive worldbuilding but felt the spectacles, such as the sandworm and ornithopter sequences, distract from the story",
+     "own_words": false,
+     "context": "Owen Gleiberman of Variety appreciated the film's extensive worldbuilding but felt the spectacles, such as the sandworm and ornithopter sequences, distract from the story.",
+     "aspect": "Image et effets visuels",
+     "judgement": "mitigé"
+    },
+    {
+     "critic": "Steve Pond",
+     "outlet": "TheWrap",
+     "quote": "praised the production design, action sequences and \"mystical elements\"",
+     "own_words": false,
+     "context": "Writing for TheWrap, Steve Pond praised the production design, action sequences and \"mystical elements\", calling Dune a \"giant mood piece that can be exhilarating in its dark beauty\".",
+     "aspect": "Image et effets visuels",
+     "judgement": "favorable"
+    },
+    {
+     "critic": "Steve Pond",
+     "outlet": "TheWrap",
+     "quote": "praised the production design, action sequences and \"mystical elements\"",
+     "own_words": false,
+     "context": "Writing for TheWrap, Steve Pond praised the production design, action sequences and \"mystical elements\", calling Dune a \"giant mood piece that can be exhilarating in its dark beauty\".",
+     "aspect": "Mise en scène",
+     "judgement": "favorable"
+    },
+    {
+     "critic": "Roxana Hadadi",
+     "outlet": "Vulture",
+     "quote": "criticized the way the film flattened the cultural and religious complexities of the novel and failed to include Middle Eastern or North African (MENA) actors",
+     "own_words": false,
+     "context": "Roxana Hadadi of Vulture criticized the way the film flattened the cultural and religious complexities of the novel and failed to include Middle Eastern or North African (MENA) actors.",
+     "aspect": "Scénario",
+     "judgement": "défavorable"
+    },
+    {
+     "critic": "Roxana Hadadi",
+     "outlet": "Vulture",
+     "quote": "criticized the way the film flattened the cultural and religious complexities of the novel and failed to include Middle Eastern or North African (MENA) actors",
+     "own_words": false,
+     "context": "Roxana Hadadi of Vulture criticized the way the film flattened the cultural and religious complexities of the novel and failed to include Middle Eastern or North African (MENA) actors.",
+     "aspect": "Propos",
+     "judgement": "défavorable"
+    }
+   ],
+   "summary": "Appréciés par au moins deux critiques : scénario (3), image et effets visuels (5), interprétation (4), mise en scène (3). Critiqués par au moins deux critiques : fin (2)."
+  },
+  {
+   "status": "too_few",
+   "query": "Intouchables",
+   "film": {
+    "title": "The Intouchables",
+    "year": 2011,
+    "article": "The Intouchables",
+    "lang": "en",
+    "url": "https://en.wikipedia.org/wiki/The_Intouchables",
+    "revision": 1390591866,
+    "revision_url": "https://en.wikipedia.org/w/index.php?oldid=1390591866",
+    "section": "Critical response",
+    "license": "CC BY-SA 4.0"
+   },
+   "alternatives": [],
+   "kind": "wikipedia",
+   "method": "llm",
+   "model": "gemini-3.5-flash",
+   "critics": 0,
+   "enough": false,
+   "extracted": 0,
+   "rejected": {},
+   "rows": [],
+   "marks": [],
+   "summary": "Aucun jugement vérifiable dans ce texte."
+  },
+  {
+   "status": "ok",
+   "query": "La Haine",
+   "film": {
+    "title": "La Haine",
+    "year": 1995,
+    "article": "La Haine",
+    "lang": "en",
+    "url": "https://en.wikipedia.org/wiki/La_Haine",
+    "revision": 1391938916,
+    "revision_url": "https://en.wikipedia.org/w/index.php?oldid=1391938916",
+    "section": "Reception",
+    "license": "CC BY-SA 4.0"
+   },
+   "alternatives": [],
+   "kind": "wikipedia",
+   "method": "llm",
+   "model": "gemini-3.5-flash",
+   "critics": 3,
+   "enough": true,
+   "extracted": 4,
+   "rejected": {},
+   "rows": [
+    {
+     "aspect": "Propos",
+     "favorable": 0,
+     "unfavorable": 1,
+     "mixed": 0,
+     "critics": 1,
+     "shared": []
+    },
+    {
+     "aspect": "Film dans son ensemble",
+     "favorable": 3,
+     "unfavorable": 0,
+     "mixed": 0,
+     "critics": 3,
+     "shared": [
+      "favorable"
+     ]
+    }
+   ],
+   "marks": [
+    {
+     "critic": "Kevin Thomas",
+     "outlet": "Los Angeles Times",
+     "quote": "raw, vital and captivating",
+     "own_words": true,
+     "context": "Kevin Thomas of the Los Angeles Times called the film \"raw, vital and captivating\".",
+     "aspect": "Film dans son ensemble",
+     "judgement": "favorable"
+    },
+    {
+     "critic": "Wendy Ide",
+     "outlet": "The Times",
+     "quote": "o]ne of the most blisteringly effective pieces of urban cinema ever made",
+     "own_words": true,
+     "context": "Wendy Ide of The Times stated that La Haine is \"[o]ne of the most blisteringly effective pieces of urban cinema ever made.\"",
+     "aspect": "Film dans son ensemble",
+     "judgement": "favorable"
+    },
+    {
+     "critic": "Alain Juppé",
+     "outlet": "",
+     "quote": "despite resenting some of the anti-police themes present in the film",
+     "own_words": false,
+     "context": "A spokesman for the Prime Minister said that, despite resenting some of the anti-police themes present in the film, Juppé found La Haine to be \"a beautiful work of cinematographic art that can make us more aware of certain realities.\"",
+     "aspect": "Propos",
+     "judgement": "défavorable"
+    },
+    {
+     "critic": "Alain Juppé",
+     "outlet": "",
+     "quote": "a beautiful work of cinematographic art that can make us more aware of certain realities",
+     "own_words": true,
+     "context": "A spokesman for the Prime Minister said that, despite resenting some of the anti-police themes present in the film, Juppé found La Haine to be \"a beautiful work of cinematographic art that can make us more aware of certain realities.\"",
+     "aspect": "Film dans son ensemble",
+     "judgement": "favorable"
+    }
+   ],
+   "summary": "Appréciés par au moins deux critiques : film dans son ensemble (3)."
+  },
+  {
+   "status": "ok",
+   "query": "Mad Max: Fury Road",
+   "film": {
+    "title": "Mad Max: Fury Road",
+    "year": 2015,
+    "article": "Mad Max: Fury Road",
+    "lang": "en",
+    "url": "https://en.wikipedia.org/wiki/Mad_Max:_Fury_Road",
+    "revision": 1392177263,
+    "revision_url": "https://en.wikipedia.org/w/index.php?oldid=1392177263",
+    "section": "Critical response",
+    "license": "CC BY-SA 4.0"
+   },
+   "alternatives": [],
+   "kind": "wikipedia",
+   "method": "llm",
+   "model": "gemini-3.5-flash",
+   "critics": 8,
+   "enough": true,
+   "extracted": 15,
+   "rejected": {},
+   "rows": [
+    {
+     "aspect": "Image et effets visuels",
+     "favorable": 3,
+     "unfavorable": 0,
+     "mixed": 0,
+     "critics": 3,
+     "shared": [
+      "favorable"
+     ]
+    },
+    {
+     "aspect": "Interprétation",
+     "favorable": 3,
+     "unfavorable": 0,
+     "mixed": 0,
+     "critics": 3,
+     "shared": [
+      "favorable"
+     ]
+    },
+    {
+     "aspect": "Scénario",
+     "favorable": 1,
+     "unfavorable": 0,
+     "mixed": 0,
+     "critics": 1,
+     "shared": []
+    },
+    {
+     "aspect": "Musique",
+     "favorable": 1,
+     "unfavorable": 0,
+     "mixed": 0,
+     "critics": 1,
+     "shared": []
+    },
+    {
+     "aspect": "Mise en scène",
+     "favorable": 1,
+     "unfavorable": 0,
+     "mixed": 0,
+     "critics": 1,
+     "shared": []
+    },
+    {
+     "aspect": "Montage",
+     "favorable": 1,
+     "unfavorable": 0,
+     "mixed": 0,
+     "critics": 1,
+     "shared": []
+    },
+    {
+     "aspect": "Personnages",
+     "favorable": 1,
+     "unfavorable": 0,
+     "mixed": 0,
+     "critics": 1,
+     "shared": []
+    },
+    {
+     "aspect": "Rythme",
+     "favorable": 0,
+     "unfavorable": 1,
+     "mixed": 0,
+     "critics": 1,
+     "shared": []
+    },
+    {
+     "aspect": "Humour",
+     "favorable": 1,
+     "unfavorable": 0,
+     "mixed": 0,
+     "critics": 1,
+     "shared": []
+    },
+    {
+     "aspect": "Film dans son ensemble",
+     "favorable": 2,
+     "unfavorable": 0,
+     "mixed": 0,
+     "critics": 2,
+     "shared": [
+      "favorable"
+     ]
+    }
+   ],
+   "marks": [
+    {
+     "critic": "Robbie Collin",
+     "outlet": "The Daily Telegraph",
+     "quote": "praised its acting, screenplay, choreography, stunts, humour, and direction",
+     "own_words": false,
+     "context": "Robbie Collin of The Daily Telegraph gave the film a full five out of five and praised its acting, screenplay, choreography, stunts, humour, and direction, describing it as a \"Krakatoan eruption of craziness\".",
+     "aspect": "Interprétation",
+     "judgement": "favorable"
+    },
+    {
+     "critic": "Robbie Collin",
+     "outlet": "The Daily Telegraph",
+     "quote": "praised its acting, screenplay, choreography, stunts, humour, and direction",
+     "own_words": false,
+     "context": "Robbie Collin of The Daily Telegraph gave the film a full five out of five and praised its acting, screenplay, choreography, stunts, humour, and direction, describing it as a \"Krakatoan eruption of craziness\".",
+     "aspect": "Scénario",
+     "judgement": "favorable"
+    },
+    {
+     "critic": "Robbie Collin",
+     "outlet": "The Daily Telegraph",
+     "quote": "praised its acting, screenplay, choreography, stunts, humour, and direction",
+     "own_words": false,
+     "context": "Robbie Collin of The Daily Telegraph gave the film a full five out of five and praised its acting, screenplay, choreography, stunts, humour, and direction, describing it as a \"Krakatoan eruption of craziness\".",
+     "aspect": "Mise en scène",
+     "judgement": "favorable"
+    },
+    {
+     "critic": "Robbie Collin",
+     "outlet": "The Daily Telegraph",
+     "quote": "praised its acting, screenplay, choreography, stunts, humour, and direction",
+     "own_words": false,
+     "context": "Robbie Collin of The Daily Telegraph gave the film a full five out of five and praised its acting, screenplay, choreography, stunts, humour, and direction, describing it as a \"Krakatoan eruption of craziness\".",
+     "aspect": "Humour",
+     "judgement": "favorable"
+    },
+    {
+     "critic": "Peter Bradshaw",
+     "outlet": "The Guardian",
+     "quote": "extravagantly deranged, ear-splittingly cacophonous, and entirely over the top",
+     "own_words": true,
+     "context": "Peter Bradshaw of The Guardian awarded it four out of five and wrote that it is \"extravagantly deranged, ear-splittingly cacophonous, and entirely over the top\", a \"bizarre convoy chase action-thriller in the post-apocalyptic desert\".",
+     "aspect": "Film dans son ensemble",
+     "judgement": "favorable"
+    },
+    {
+     "critic": "Lindsay Bahr",
+     "outlet": "Associated Press",
+     "quote": "described the film as \"radically visionary\"",
+     "own_words": false,
+     "context": "Lindsay Bahr of the Associated Press described the film as \"radically visionary\".",
+     "aspect": "Film dans son ensemble",
+     "judgement": "favorable"
+    },
+    {
+     "critic": "Robert W. Butler",
+     "outlet": "The Kansas City Star",
+     "quote": "achieving the sort of visual poetry typically ascribed to Ben-Hur's chariot race",
+     "own_words": true,
+     "context": "Robert W. Butler of The Kansas City Star gave the film a scoring of three out of four, saying, \"A mind-boggling exercise in pure action Mad Max: Fury Road is overwhelming, achieving the sort of visual poetry typically ascribed to Ben-Hur's chariot race or one of Sam Peckinpah's blood ballets\".",
+     "aspect": "Image et effets visuels",
+     "judgement": "favorable"
+    },
+    {
+     "critic": "Scott Collura",
+     "outlet": "IGN",
+     "quote": "The over-the-top stunts and eccentric characters and designs are all hugely important to Fury Road",
+     "own_words": true,
+     "context": "IGN reviewer Scott Collura gave the film 9.2 out of 10, writing, \"The over-the-top stunts and eccentric characters and designs are all hugely important to Fury Road, as are the troubled figures like Max himself and Furiosa, but it's the overriding sense of the film's uniqueness, its striving to be something more than just another action movie, that is most impressive.",
+     "aspect": "Personnages",
+     "judgement": "favorable"
+    },
+    {
+     "critic": "Richard Roeper",
+     "outlet": "Chicago Sun-Times",
+     "quote": "Theron and Hardy are \"one of the best action duos ever, in one of the best action movies\"",
+     "own_words": false,
+     "context": "Richard Roeper of the Chicago Sun-Times gave the film four out of four and wrote that Theron and Hardy are \"one of the best action duos ever, in one of the best action movies\".",
+     "aspect": "Interprétation",
+     "judgement": "favorable"
+    },
+    {
+     "critic": "Peter Travers",
+     "outlet": "Rolling Stone",
+     "quote": "called the film \"a new action classic\", and gave particular praise to its editing, costumes, and soundtrack",
+     "own_words": false,
+     "context": "Similarly, Rolling Stone's Peter Travers called the film \"a new action classic\", and gave particular praise to its editing, costumes, and soundtrack.",
+     "aspect": "Montage",
+     "judgement": "favorable"
+    },
+    {
+     "critic": "Peter Travers",
+     "outlet": "Rolling Stone",
+     "quote": "called the film \"a new action classic\", and gave particular praise to its editing, costumes, and soundtrack",
+     "own_words": false,
+     "context": "Similarly, Rolling Stone's Peter Travers called the film \"a new action classic\", and gave particular praise to its editing, costumes, and soundtrack.",
+     "aspect": "Image et effets visuels",
+     "judgement": "favorable"
+    },
+    {
+     "critic": "Peter Travers",
+     "outlet": "Rolling Stone",
+     "quote": "called the film \"a new action classic\", and gave particular praise to its editing, costumes, and soundtrack",
+     "own_words": false,
+     "context": "Similarly, Rolling Stone's Peter Travers called the film \"a new action classic\", and gave particular praise to its editing, costumes, and soundtrack.",
+     "aspect": "Musique",
+     "judgement": "favorable"
+    },
+    {
+     "critic": "Mick LaSalle",
+     "outlet": "San Francisco Chronicle",
+     "quote": "praising the cinematography and Theron's performance",
+     "own_words": false,
+     "context": "Mick LaSalle of the San Francisco Chronicle wrote a mixed review, praising the cinematography and Theron's performance, but describing the film as a \"long, dull chase\".",
+     "aspect": "Image et effets visuels",
+     "judgement": "favorable"
+    },
+    {
+     "critic": "Mick LaSalle",
+     "outlet": "San Francisco Chronicle",
+     "quote": "praising the cinematography and Theron's performance",
+     "own_words": false,
+     "context": "Mick LaSalle of the San Francisco Chronicle wrote a mixed review, praising the cinematography and Theron's performance, but describing the film as a \"long, dull chase\".",
+     "aspect": "Interprétation",
+     "judgement": "favorable"
+    },
+    {
+     "critic": "Mick LaSalle",
+     "outlet": "San Francisco Chronicle",
+     "quote": "describing the film as a \"long, dull chase\"",
+     "own_words": false,
+     "context": "Mick LaSalle of the San Francisco Chronicle wrote a mixed review, praising the cinematography and Theron's performance, but describing the film as a \"long, dull chase\".",
+     "aspect": "Rythme",
+     "judgement": "défavorable"
+    }
+   ],
+   "summary": "Appréciés par au moins deux critiques : image et effets visuels (3), interprétation (3), film dans son ensemble (2)."
+  },
+  {
+   "status": "ok",
+   "query": "Joker",
+   "film": {
+    "title": "Joker",
+    "year": 2019,
+    "article": "Joker (2019 film)",
+    "lang": "en",
+    "url": "https://en.wikipedia.org/wiki/Joker_(2019_film)",
+    "revision": 1392919207,
+    "revision_url": "https://en.wikipedia.org/w/index.php?oldid=1392919207",
+    "section": "Critical response",
+    "license": "CC BY-SA 4.0"
+   },
+   "alternatives": [
+    {
+     "title": "Joker (2012 film)",
+     "lang": "en"
+    },
+    {
+     "title": "Joker (2016 film)",
+     "lang": "en"
+    },
+    {
+     "title": "Joker (2000 film)",
+     "lang": "en"
+    }
+   ],
+   "kind": "wikipedia",
+   "method": "llm",
+   "model": "gemini-3.5-flash",
+   "critics": 13,
+   "enough": true,
+   "extracted": 32,
+   "rejected": {},
+   "rows": [
+    {
+     "aspect": "Propos",
+     "favorable": 2,
+     "unfavorable": 4,
+     "mixed": 0,
+     "critics": 6,
+     "shared": [
+      "favorable",
+      "défavorable"
+     ]
+    },
+    {
+     "aspect": "Scénario",
+     "favorable": 3,
+     "unfavorable": 2,
+     "mixed": 0,
+     "critics": 5,
+     "shared": [
+      "favorable",
+      "défavorable"
+     ]
+    },
+    {
+     "aspect": "Interprétation",
+     "favorable": 10,
+     "unfavorable": 1,
+     "mixed": 0,
+     "critics": 11,
+     "shared": [
+      "favorable"
+     ]
+    },
+    {
+     "aspect": "Mise en scène",
+     "favorable": 1,
+     "unfavorable": 3,
+     "mixed": 0,
+     "critics": 4,
+     "shared": [
+      "défavorable"
+     ]
+    },
+    {
+     "aspect": "Personnages",
+     "favorable": 1,
+     "unfavorable": 1,
+     "mixed": 0,
+     "critics": 2,
+     "shared": []
+    },
+    {
+     "aspect": "Image et effets visuels",
+     "favorable": 1,
+     "unfavorable": 0,
+     "mixed": 0,
+     "critics": 1,
+     "shared": []
+    },
+    {
+     "aspect": "Film dans son ensemble",
+     "favorable": 1,
+     "unfavorable": 1,
+     "mixed": 0,
+     "critics": 2,
+     "shared": []
+    }
+   ],
+   "marks": [
+    {
+     "critic": "Mark Kermode",
+     "outlet": "The Observer",
+     "quote": "Joker has an ace card in the form of Joaquin Phoenix's mesmerisingly physical portrayal of a man who would be king",
+     "own_words": true,
+     "context": "Mark Kermode of The Observer rated the film 4 out of 5 stars, stating \"Joker has an ace card in the form of Joaquin Phoenix's mesmerisingly physical portrayal of a man who would be king\".",
+     "aspect": "Interprétation",
+     "judgement": "favorable"
+    },
+    {
+     "critic": "Jim Vejvoda",
+     "outlet": "IGN",
+     "quote": "would work just as well as an engrossing character study without any of its DC Comics trappings",
+     "own_words": true,
+     "context": "Writing for IGN, Jim Vejvoda gave Joker a perfect score, saying that the film \"would work just as well as an engrossing character study without any of its DC Comics trappings; that it just so happens to be a brilliant Batman-universe movie is icing on the Batfan cake\".",
+     "aspect": "Personnages",
+     "judgement": "favorable"
+    },
+    {
+     "critic": "Jim Vejvoda",
+     "outlet": "IGN",
+     "quote": "He found it a powerful and unsettling allegory of contemporary neglect and violence",
+     "own_words": false,
+     "context": "He found it a powerful and unsettling allegory of contemporary neglect and violence and described Phoenix's performance as the Joker as engrossing and \"Oscar-worthy\".",
+     "aspect": "Propos",
+     "judgement": "favorable"
+    },
+    {
+     "critic": "Jim Vejvoda",
+     "outlet": "IGN",
+     "quote": "described Phoenix's performance as the Joker as engrossing and \"Oscar-worthy\"",
+     "own_words": false,
+     "context": "He found it a powerful and unsettling allegory of contemporary neglect and violence and described Phoenix's performance as the Joker as engrossing and \"Oscar-worthy\".",
+     "aspect": "Interprétation",
+     "judgement": "favorable"
+    },
+    {
+     "critic": "Xan Brooks",
+     "outlet": "The Observer",
+     "quote": "called it \"gloriously daring and explosive\" and appreciated how Phillips used elements from Scorsese films to create an original story",
+     "own_words": false,
+     "context": "Similarly, Xan Brooks of The Observer—who also gave the film a perfect score—called it \"gloriously daring and explosive\" and appreciated how Phillips used elements from Scorsese films to create an original story.",
+     "aspect": "Scénario",
+     "judgement": "favorable"
+    },
+    {
+     "critic": "Owen Gleiberman",
+     "outlet": "Variety",
+     "quote": "Phoenix is astonishing as a mentally ill geek who becomes the killer-clown Joker",
+     "own_words": true,
+     "context": "Variety's Owen Gleiberman wrote, \"Phoenix is astonishing as a mentally ill geek who becomes the killer-clown Joker in Todd Phillips' neo-Taxi Driver knockout: the rare comic-book movie that expresses what's happening in the real world\".",
+     "aspect": "Interprétation",
+     "judgement": "favorable"
+    },
+    {
+     "critic": "Owen Gleiberman",
+     "outlet": "Variety",
+     "quote": "the rare comic-book movie that expresses what's happening in the real world",
+     "own_words": true,
+     "context": "Variety's Owen Gleiberman wrote, \"Phoenix is astonishing as a mentally ill geek who becomes the killer-clown Joker in Todd Phillips' neo-Taxi Driver knockout: the rare comic-book movie that expresses what's happening in the real world\".",
+     "aspect": "Propos",
+     "judgement": "favorable"
+    },
+    {
+     "critic": "Brandon Davis",
+     "outlet": "ComicBook.com",
+     "quote": "praised the cinematography and performances and called it a film that needed to be seen to be believed",
+     "own_words": false,
+     "context": "Davis compared it favorably to the 2008 Batman film The Dark Knight, praised the cinematography and performances and called it a film that needed to be seen to be believed.",
+     "aspect": "Image et effets visuels",
+     "judgement": "favorable"
+    },
+    {
+     "critic": "Brandon Davis",
+     "outlet": "ComicBook.com",
+     "quote": "praised the cinematography and performances and called it a film that needed to be seen to be believed",
+     "own_words": false,
+     "context": "Davis compared it favorably to the 2008 Batman film The Dark Knight, praised the cinematography and performances and called it a film that needed to be seen to be believed.",
+     "aspect": "Interprétation",
+     "judgement": "favorable"
+    },
+    {
+     "critic": "Pete Hammond",
+     "outlet": "Deadline Hollywood",
+     "quote": "Hammond also praised the story and performances",
+     "own_words": false,
+     "context": "Hammond also praised the story and performances and summarized the film as \"a bravura piece of filmmaking that speaks to the world we are actually living in today in ways that few movies do\".",
+     "aspect": "Scénario",
+     "judgement": "favorable"
+    },
+    {
+     "critic": "Pete Hammond",
+     "outlet": "Deadline Hollywood",
+     "quote": "Hammond also praised the story and performances",
+     "own_words": false,
+     "context": "Hammond also praised the story and performances and summarized the film as \"a bravura piece of filmmaking that speaks to the world we are actually living in today in ways that few movies do\".",
+     "aspect": "Interprétation",
+     "judgement": "favorable"
+    },
+    {
+     "critic": "Pete Hammond",
+     "outlet": "Deadline Hollywood",
+     "quote": "a bravura piece of filmmaking that speaks to the world we are actually living in today",
+     "own_words": true,
+     "context": "Hammond also praised the story and performances and summarized the film as \"a bravura piece of filmmaking that speaks to the world we are actually living in today in ways that few movies do\".",
+     "aspect": "Mise en scène",
+     "judgement": "favorable"
+    },
+    {
+     "critic": "Peter Travers",
+     "outlet": "Rolling Stone",
+     "quote": "lost for words in describing Phoenix's performance, calling the film \"gut-wrenching\" and \"simply stupendous\"",
+     "own_words": false,
+     "context": "Peter Travers of Rolling Stone said he was lost for words in describing Phoenix's performance, calling the film \"gut-wrenching\" and \"simply stupendous\".",
+     "aspect": "Interprétation",
+     "judgement": "favorable"
+    },
+    {
+     "critic": "David Ehrlich",
+     "outlet": "IndieWire",
+     "quote": "Joker is the boldest and most exciting superhero movie since The Dark Knight",
+     "own_words": true,
+     "context": "He felt that while \"Joker is the boldest and most exciting superhero movie since The Dark Knight\", it was \"also incendiary, confused and potentially toxic\".",
+     "aspect": "Film dans son ensemble",
+     "judgement": "favorable"
+    },
+    {
+     "critic": "David Ehrlich",
+     "outlet": "IndieWire",
+     "quote": "it was \"also incendiary, confused and potentially toxic\"",
+     "own_words": false,
+     "context": "He felt that while \"Joker is the boldest and most exciting superhero movie since The Dark Knight\", it was \"also incendiary, confused and potentially toxic\".",
+     "aspect": "Propos",
+     "judgement": "défavorable"
+    },
+    {
+     "critic": "David Ehrlich",
+     "outlet": "IndieWire",
+     "quote": "Ehrlich thought that the film would make DC fans happy and praised Phoenix's performance",
+     "own_words": false,
+     "context": "Ehrlich thought that the film would make DC fans happy and praised Phoenix's performance, but criticized Phillips' direction and the lack of originality.",
+     "aspect": "Interprétation",
+     "judgement": "favorable"
+    },
+    {
+     "critic": "David Ehrlich",
+     "outlet": "IndieWire",
+     "quote": "but criticized Phillips' direction and the lack of originality",
+     "own_words": false,
+     "context": "Ehrlich thought that the film would make DC fans happy and praised Phoenix's performance, but criticized Phillips' direction and the lack of originality.",
+     "aspect": "Mise en scène",
+     "judgement": "défavorable"
+    },
+    {
+     "critic": "Glenn Kenny",
+     "outlet": "RogerEbert.com",
+     "quote": "Though he praised the performances and thought the story worked",
+     "own_words": false,
+     "context": "Though he praised the performances and thought the story worked, Kenny criticized the social commentary and Phillips' direction, finding the film too derivative and believing its focus was \"less in entertainment than in generating self-importance\".",
+     "aspect": "Interprétation",
+     "judgement": "favorable"
+    },
+    {
+     "critic": "Glenn Kenny",
+     "outlet": "RogerEbert.com",
+     "quote": "Though he praised the performances and thought the story worked",
+     "own_words": false,
+     "context": "Though he praised the performances and thought the story worked, Kenny criticized the social commentary and Phillips' direction, finding the film too derivative and believing its focus was \"less in entertainment than in generating self-importance\".",
+     "aspect": "Scénario",
+     "judgement": "favorable"
+    },
+    {
+     "critic": "Glenn Kenny",
+     "outlet": "RogerEbert.com",
+     "quote": "Kenny criticized the social commentary and Phillips' direction, finding the film too derivative",
+     "own_words": false,
+     "context": "Though he praised the performances and thought the story worked, Kenny criticized the social commentary and Phillips' direction, finding the film too derivative and believing its focus was \"less in entertainment than in generating self-importance\".",
+     "aspect": "Propos",
+     "judgement": "défavorable"
+    },
+    {
+     "critic": "Glenn Kenny",
+     "outlet": "RogerEbert.com",
+     "quote": "Kenny criticized the social commentary and Phillips' direction, finding the film too derivative",
+     "own_words": false,
+     "context": "Though he praised the performances and thought the story worked, Kenny criticized the social commentary and Phillips' direction, finding the film too derivative and believing its focus was \"less in entertainment than in generating self-importance\".",
+     "aspect": "Mise en scène",
+     "judgement": "défavorable"
+    },
+    {
+     "critic": "Sajesh Mohan",
+     "outlet": "Onmanorama",
+     "quote": "the movie was cliché-ridden, the only original part being Joaquin Phoenix's acting",
+     "own_words": false,
+     "context": "In an analysis of the character Joker, Onmanorama's Sajesh Mohan wrote that the movie was cliché-ridden, the only original part being Joaquin Phoenix's acting.",
+     "aspect": "Scénario",
+     "judgement": "défavorable"
+    },
+    {
+     "critic": "Sajesh Mohan",
+     "outlet": "Onmanorama",
+     "quote": "the movie was cliché-ridden, the only original part being Joaquin Phoenix's acting",
+     "own_words": false,
+     "context": "In an analysis of the character Joker, Onmanorama's Sajesh Mohan wrote that the movie was cliché-ridden, the only original part being Joaquin Phoenix's acting.",
+     "aspect": "Interprétation",
+     "judgement": "favorable"
+    },
+    {
+     "critic": "Stephanie Zacharek",
+     "outlet": "Time",
+     "quote": "labeled Phoenix's performance over-the-top",
+     "own_words": false,
+     "context": "Stephanie Zacharek of Time, in a negative review, labeled Phoenix's performance over-the-top and felt that while Phillips tried to \"[give] us a movie all about the emptiness of our culture ... he's just offering a prime example of it\".",
+     "aspect": "Interprétation",
+     "judgement": "défavorable"
+    },
+    {
+     "critic": "Stephanie Zacharek",
+     "outlet": "Time",
+     "quote": "She argued the plot was nonexistent, \"dark only in a stupidly adolescent way\"",
+     "own_words": false,
+     "context": "She argued the plot was nonexistent, \"dark only in a stupidly adolescent way\" and \"stuffed with phony philosophy\".",
+     "aspect": "Scénario",
+     "judgement": "défavorable"
+    },
+    {
+     "critic": "Stephanie Zacharek",
+     "outlet": "Time",
+     "quote": "and \"stuffed with phony philosophy\"",
+     "own_words": false,
+     "context": "She argued the plot was nonexistent, \"dark only in a stupidly adolescent way\" and \"stuffed with phony philosophy\".",
+     "aspect": "Propos",
+     "judgement": "défavorable"
+    },
+    {
+     "critic": "Glen Weldon",
+     "outlet": "NPR",
+     "quote": "said its sympathetic take on the Joker was \"wildly unconvincing and mundanely uninteresting\"",
+     "own_words": false,
+     "context": "Meanwhile, NPR's Glen Weldon thought the film lacked innovation and said its sympathetic take on the Joker was \"wildly unconvincing and mundanely uninteresting\".",
+     "aspect": "Personnages",
+     "judgement": "défavorable"
+    },
+    {
+     "critic": "Glen Weldon",
+     "outlet": "NPR",
+     "quote": "Weldon also described Joker as trying too hard to deviate from the comics",
+     "own_words": false,
+     "context": "Weldon also described Joker as trying too hard to deviate from the comics and, as a result, coming off as an imitation of films like Taxi Driver.",
+     "aspect": "Mise en scène",
+     "judgement": "défavorable"
+    },
+    {
+     "critic": "Peter Bradshaw",
+     "outlet": "The Guardian",
+     "quote": "called it \"the most disappointing film of the year\"",
+     "own_words": false,
+     "context": "Peter Bradshaw of The Guardian called it \"the most disappointing film of the year\".",
+     "aspect": "Film dans son ensemble",
+     "judgement": "défavorable"
+    },
+    {
+     "critic": "Peter Bradshaw",
+     "outlet": "The Guardian",
+     "quote": "While praising Phoenix's performance and the first act",
+     "own_words": false,
+     "context": "While praising Phoenix's performance and the first act, he criticized the film's political plot developments and overall found it too derivative of various Scorsese films.",
+     "aspect": "Interprétation",
+     "judgement": "favorable"
+    },
+    {
+     "critic": "Peter Bradshaw",
+     "outlet": "The Guardian",
+     "quote": "he criticized the film's political plot developments and overall found it too derivative",
+     "own_words": false,
+     "context": "While praising Phoenix's performance and the first act, he criticized the film's political plot developments and overall found it too derivative of various Scorsese films.",
+     "aspect": "Propos",
+     "judgement": "défavorable"
+    }
+   ],
+   "summary": "Divisent : propos (4 contre, 2 pour), scénario (2 contre, 3 pour). Appréciés par au moins deux critiques : interprétation (10). Critiqués par au moins deux critiques : mise en scène (3)."
+  },
+  {
+   "status": "ok",
+   "query": "Le Parrain",
+   "film": {
+    "title": "Le Parrain",
+    "year": 1972,
+    "article": "Le Parrain (film)",
+    "lang": "fr",
+    "url": "https://fr.wikipedia.org/wiki/Le_Parrain_(film)",
+    "revision": 241790999,
+    "revision_url": "https://fr.wikipedia.org/w/index.php?oldid=241790999",
+    "section": "Critique",
+    "license": "CC BY-SA 4.0"
+   },
+   "alternatives": [],
+   "kind": "wikipedia",
+   "method": "llm",
+   "model": "gemini-3.5-flash",
+   "critics": 15,
+   "enough": true,
+   "extracted": 22,
+   "rejected": {
+    "citation absente du texte": 1
+   },
+   "rows": [
+    {
+     "aspect": "Interprétation",
+     "favorable": 1,
+     "unfavorable": 1,
+     "mixed": 0,
+     "critics": 2,
+     "shared": []
+    },
+    {
+     "aspect": "Personnages",
+     "favorable": 1,
+     "unfavorable": 1,
+     "mixed": 0,
+     "critics": 2,
+     "shared": []
+    },
+    {
+     "aspect": "Rythme",
+     "favorable": 2,
+     "unfavorable": 0,
+     "mixed": 1,
+     "critics": 3,
+     "shared": [
+      "favorable"
+     ]
+    },
+    {
+     "aspect": "Propos",
+     "favorable": 3,
+     "unfavorable": 0,
+     "mixed": 0,
+     "critics": 3,
+     "shared": [
+      "favorable"
+     ]
+    },
+    {
+     "aspect": "Mise en scène",
+     "favorable": 2,
+     "unfavorable": 0,
+     "mixed": 0,
+     "critics": 2,
+     "shared": [
+      "favorable"
+     ]
+    },
+    {
+     "aspect": "Scénario",
+     "favorable": 1,
+     "unfavorable": 0,
+     "mixed": 0,
+     "critics": 1,
+     "shared": []
+    },
+    {
+     "aspect": "Image et effets visuels",
+     "favorable": 0,
+     "unfavorable": 1,
+     "mixed": 0,
+     "critics": 1,
+     "shared": []
+    },
+    {
+     "aspect": "Film dans son ensemble",
+     "favorable": 6,
+     "unfavorable": 0,
+     "mixed": 0,
+     "critics": 6,
+     "shared": [
+      "favorable"
+     ]
+    }
+   ],
+   "marks": [
+    {
+     "critic": "Roger Ebert",
+     "outlet": "Chicago Sun Times",
+     "quote": "salué les efforts de Francis Ford Coppola pour suivre le scénario du roman de Mario Puzo",
+     "own_words": false,
+     "context": "En 1972, le critique Roger Ebert du Chicago Sun Times a salué les efforts de Francis Ford Coppola pour suivre le scénario du roman de Mario Puzo, le choix de situer le film dans la même époque que celle du roman, et la capacité du film à « absorber » le spectateur au cours de sa durée de trois heures.",
+     "aspect": "Scénario",
+     "judgement": "favorable"
+    },
+    {
+     "critic": "Roger Ebert",
+     "outlet": "Chicago Sun Times",
+     "quote": "la capacité du film à « absorber » le spectateur au cours de sa durée de trois heures",
+     "own_words": false,
+     "context": "En 1972, le critique Roger Ebert du Chicago Sun Times a salué les efforts de Francis Ford Coppola pour suivre le scénario du roman de Mario Puzo, le choix de situer le film dans la même époque que celle du roman, et la capacité du film à « absorber » le spectateur au cours de sa durée de trois heures.",
+     "aspect": "Rythme",
+     "judgement": "favorable"
+    },
+    {
+     "critic": "Gene Siskel",
+     "outlet": "Chicago Tribune",
+     "quote": "commentant qu'il était « très bon »",
+     "own_words": false,
+     "context": "En 1999, son compère Gene Siskel du Chicago Tribune a donné au film une note de quatre étoiles sur quatre, commentant qu'il était « très bon ».",
+     "aspect": "Film dans son ensemble",
+     "judgement": "favorable"
+    },
+    {
+     "critic": "Andrew Sarris",
+     "outlet": "The Village Voice",
+     "quote": "Marlon Brando avait très bien représenté son personnage de Vito Corleone et que celui-ci dominait chaque scène",
+     "own_words": false,
+     "context": "Également en 1972, le critique Andrew Sarris de l'hebdomadaire The Village Voice a estimé que Marlon Brando avait très bien représenté son personnage de Vito Corleone et que celui-ci dominait chaque scène où il apparaissait ; mais il a estimé que Puzo et Coppola avaient trop concentré le personnage de Michael Corleone sur la vengeance.",
+     "aspect": "Interprétation",
+     "judgement": "favorable"
+    },
+    {
+     "critic": "Andrew Sarris",
+     "outlet": "The Village Voice",
+     "quote": "il a estimé que Puzo et Coppola avaient trop concentré le personnage de Michael Corleone sur la vengeance",
+     "own_words": false,
+     "context": "Également en 1972, le critique Andrew Sarris de l'hebdomadaire The Village Voice a estimé que Marlon Brando avait très bien représenté son personnage de Vito Corleone et que celui-ci dominait chaque scène où il apparaissait ; mais il a estimé que Puzo et Coppola avaient trop concentré le personnage de Michael Corleone sur la vengeance.",
+     "aspect": "Personnages",
+     "judgement": "défavorable"
+    },
+    {
+     "critic": "Pauline Kael",
+     "outlet": "New Yorker",
+     "quote": "S'il y a jamais eu un excellent exemple de la façon dont les meilleurs films populaires sont issus d'une fusion du commerce et de l'art, [Le Parrain en fait partie",
+     "own_words": true,
+     "context": "La même année, la critique Pauline Kael du New Yorker écrivit : « S'il y a jamais eu un excellent exemple de la façon dont les meilleurs films populaires sont issus d'une fusion du commerce et de l'art, [Le Parrain en fait partie] ».",
+     "aspect": "Film dans son ensemble",
+     "judgement": "favorable"
+    },
+    {
+     "critic": "Desson Howe",
+     "outlet": "Washington Post",
+     "quote": "a qualifié le film de « bijou »",
+     "own_words": false,
+     "context": "En 1997, le critique Desson Howe du Washington Post a qualifié le film de « bijou » et a estimé que Coppola méritait l'essentiel des honneurs du film.",
+     "aspect": "Film dans son ensemble",
+     "judgement": "favorable"
+    },
+    {
+     "critic": "Desson Howe",
+     "outlet": "Washington Post",
+     "quote": "a estimé que Coppola méritait l'essentiel des honneurs du film",
+     "own_words": false,
+     "context": "En 1997, le critique Desson Howe du Washington Post a qualifié le film de « bijou » et a estimé que Coppola méritait l'essentiel des honneurs du film.",
+     "aspect": "Mise en scène",
+     "judgement": "favorable"
+    },
+    {
+     "critic": "Vincent Canby",
+     "outlet": "New York Times",
+     "quote": "Coppola avait créé l'une des « chroniques les plus brutales et les plus émouvantes de la vie américaine »",
+     "own_words": false,
+     "context": "Déjà en 1972, Vincent Canby, dans son article pour le New York Times, estimait que Coppola avait créé l'une des « chroniques les plus brutales et les plus émouvantes de la vie américaine » qui « transcende son milieu et son genre immédiats ».",
+     "aspect": "Propos",
+     "judgement": "favorable"
+    },
+    {
+     "critic": "Stanley Kauffmann",
+     "outlet": "The New Republic",
+     "quote": "Al Pacino avec son personnage de Michael Corleone « s'agite dans un rôle trop exigeant pour lui »",
+     "own_words": false,
+     "context": "Parmi les avis négatifs, le critique Stanley Kauffmann du magazine The New Republic a affirmé dans un article d'avril 1972, intitulé « Le Parrain et le déclin de Marlon Brando », que Al Pacino avec son personnage de Michael Corleone « s'agite dans un rôle trop exigeant pour lui », tout en critiquant également le maquillage de Marlon Brando et la partition musicale de Nino Rota.",
+     "aspect": "Interprétation",
+     "judgement": "défavorable"
+    },
+    {
+     "critic": "Stanley Kauffmann",
+     "outlet": "The New Republic",
+     "quote": "critiquant également le maquillage de Marlon Brando",
+     "own_words": false,
+     "context": "Parmi les avis négatifs, le critique Stanley Kauffmann du magazine The New Republic a affirmé dans un article d'avril 1972, intitulé « Le Parrain et le déclin de Marlon Brando », que Al Pacino avec son personnage de Michael Corleone « s'agite dans un rôle trop exigeant pour lui », tout en critiquant également le maquillage de Marlon Brando et la partition musicale de Nino Rota.",
+     "aspect": "Image et effets visuels",
+     "judgement": "défavorable"
+    },
+    {
+     "critic": "Jean de Baroncelli",
+     "outlet": "Le Monde",
+     "quote": "constitue un excellent spectacle, un peu longuet",
+     "own_words": true,
+     "context": "Pour le critique Jean de Baroncelli du journal Le Monde (9 octobre 1972) : « Le Parrain [...] constitue un excellent spectacle, un peu longuet [...] mais solidement, habilement mis en scène par Francis Ford Coppola ».",
+     "aspect": "Rythme",
+     "judgement": "mitigé"
+    },
+    {
+     "critic": "Jean de Baroncelli",
+     "outlet": "Le Monde",
+     "quote": "solidement, habilement mis en scène par Francis Ford Coppola",
+     "own_words": true,
+     "context": "Pour le critique Jean de Baroncelli du journal Le Monde (9 octobre 1972) : « Le Parrain [...] constitue un excellent spectacle, un peu longuet [...] mais solidement, habilement mis en scène par Francis Ford Coppola ».",
+     "aspect": "Mise en scène",
+     "judgement": "favorable"
+    },
+    {
+     "critic": "Henry Rabine",
+     "outlet": "La Croix",
+     "quote": "Bien rythmé, d’abord lent puis adoptant une cadence plus rapide au fur et à mesure que les évènements se précipitent",
+     "own_words": true,
+     "context": "Pour Henry Rabine du quotidien La Croix (21 octobre 1972), le film est « Bien rythmé, d’abord lent puis adoptant une cadence plus rapide au fur et à mesure que les évènements se précipitent, le film supporte sans effort les deux heures cinquante : le spectateur aussi ».",
+     "aspect": "Rythme",
+     "judgement": "favorable"
+    },
+    {
+     "critic": "Frédéric Vitoux",
+     "outlet": "Positif",
+     "quote": "Le Parrain, film passionnant, n'est pas un film simple. Il interroge, il révèle",
+     "own_words": true,
+     "context": "Pour Frédéric Vitoux de la revue Positif (no 146, janvier 1973) : « Le Parrain, film passionnant, n'est pas un film simple. Il interroge, il révèle.",
+     "aspect": "Film dans son ensemble",
+     "judgement": "favorable"
+    },
+    {
+     "critic": "Gilbert Rochu",
+     "outlet": "Libération",
+     "quote": "le film de Coppola acquiert la dimension d'une métaphore sur le pouvoir",
+     "own_words": true,
+     "context": "Pour Gilbert Rochu du journal Libération (18 juillet 1979) : « [...] le film de Coppola acquiert la dimension d'une métaphore sur le pouvoir, mais il révèle aussi l'importance d'une œuvre qui a sans doute influencé tout le nouveau cinéma US ».",
+     "aspect": "Propos",
+     "judgement": "favorable"
+    },
+    {
+     "critic": "Danielle Attali",
+     "outlet": "Journal du Dimanche",
+     "quote": "On [retrouve dans ce film] les ingrédients qui font les mythes : un patriarche, une grande famille",
+     "own_words": true,
+     "context": "Pour Danielle Attali du Journal du Dimanche : « On [retrouve dans ce film] les ingrédients qui font les mythes : un patriarche, une grande famille, la quête du pouvoir, des rivalités fratricides, des intrigues de cour, des trahisons, des meurtres, du sang et de l'amour ».",
+     "aspect": "Film dans son ensemble",
+     "judgement": "favorable"
+    },
+    {
+     "critic": "Laurent Pécha",
+     "outlet": "Écran Large",
+     "quote": "Avec cette grande fresque tragique, la plus belle d'entre toutes, cette saga inoubliable",
+     "own_words": true,
+     "context": "Plus récemment, Laurent Pécha du site spécialisé Écran Large indique : « Avec cette grande fresque tragique, la plus belle d'entre toutes, cette saga inoubliable qui constitue la plus belle déclaration d'amour à la famille, Francis Ford Coppola fait au spectateur d'hier, d'aujourd'hui et de demain, une offre qu'il est vraiment impossible de refuser ».",
+     "aspect": "Film dans son ensemble",
+     "judgement": "favorable"
+    },
+    {
+     "critic": "Ophélie Wiel",
+     "outlet": "Critikat.com",
+     "quote": "l’histoire universelle d’un individu ordinaire, pris au piège du milieu et d’une société",
+     "own_words": true,
+     "context": "En y voyant tout simplement, au-delà de la maestria cinématographique à raison tant vantée [de ce film], l’histoire universelle d’un individu ordinaire, pris au piège du milieu et d’une société dans lesquels il évolue et auxquels il ne pourra jamais échapper ».",
+     "aspect": "Propos",
+     "judgement": "favorable"
+    },
+    {
+     "critic": "Virgile Dumez",
+     "outlet": "aVoir-aLire.com",
+     "quote": "La grande force [de Coppola] est d'avoir réussi à rendre sympathique des êtres finalement ignobles",
+     "own_words": true,
+     "context": "Pour Virgile Dumez du site spécialisé aVoir-aLire.com : « La grande force [de Coppola] est d'avoir réussi à rendre sympathique des êtres finalement ignobles, afin de mieux nous faire ressentir la tragédie qui finit forcément par les toucher ».",
+     "aspect": "Personnages",
+     "judgement": "favorable"
+    }
+   ],
+   "summary": "Appréciés par au moins deux critiques : rythme (2), propos (3), mise en scène (2), film dans son ensemble (6)."
+  },
+  {
+   "status": "ok",
+   "query": "Avatar",
+   "film": {
+    "title": "Avatar",
+    "year": 2009,
+    "article": "Avatar (2009 film)",
+    "lang": "en",
+    "url": "https://en.wikipedia.org/wiki/Avatar_(2009_film)",
+    "revision": 1392258362,
+    "revision_url": "https://en.wikipedia.org/w/index.php?oldid=1392258362",
+    "section": "Critical response",
+    "license": "CC BY-SA 4.0"
+   },
+   "alternatives": [
+    {
+     "title": "Avatar (2004 film)",
+     "lang": "en"
+    }
+   ],
+   "kind": "wikipedia",
+   "method": "llm",
+   "model": "gemini-3.5-flash",
+   "critics": 8,
+   "enough": true,
+   "extracted": 12,
+   "rejected": {},
+   "rows": [
+    {
+     "aspect": "Image et effets visuels",
+     "favorable": 3,
+     "unfavorable": 0,
+     "mixed": 0,
+     "critics": 3,
+     "shared": [
+      "favorable"
+     ]
+    },
+    {
+     "aspect": "Musique",
+     "favorable": 1,
+     "unfavorable": 0,
+     "mixed": 0,
+     "critics": 1,
+     "shared": []
+    },
+    {
+     "aspect": "Mise en scène",
+     "favorable": 1,
+     "unfavorable": 0,
+     "mixed": 0,
+     "critics": 1,
+     "shared": []
+    },
+    {
+     "aspect": "Personnages",
+     "favorable": 0,
+     "unfavorable": 1,
+     "mixed": 0,
+     "critics": 1,
+     "shared": []
+    },
+    {
+     "aspect": "Dialogues",
+     "favorable": 0,
+     "unfavorable": 1,
+     "mixed": 0,
+     "critics": 1,
+     "shared": []
+    },
+    {
+     "aspect": "Émotion",
+     "favorable": 1,
+     "unfavorable": 0,
+     "mixed": 0,
+     "critics": 1,
+     "shared": []
+    },
+    {
+     "aspect": "Film dans son ensemble",
+     "favorable": 4,
+     "unfavorable": 0,
+     "mixed": 0,
+     "critics": 4,
+     "shared": [
+      "favorable"
+     ]
+    }
+   ],
+   "marks": [
+    {
+     "critic": "Peter Travers",
+     "outlet": "Rolling Stone",
+     "quote": "extends the possibilities of what movies can do",
+     "own_words": true,
+     "context": "Writing in Rolling Stone, Peter Travers thought Avatar \"extends the possibilities of what movies can do.",
+     "aspect": "Film dans son ensemble",
+     "judgement": "favorable"
+    },
+    {
+     "critic": "Richard Corliss",
+     "outlet": "Time",
+     "quote": "the most vivid and convincing creation of a fantasy world ever seen in the history of moving pictures",
+     "own_words": true,
+     "context": "Richard Corliss of Time thought the film was \"the most vivid and convincing creation of a fantasy world ever seen in the history of moving pictures.",
+     "aspect": "Image et effets visuels",
+     "judgement": "favorable"
+    },
+    {
+     "critic": "Roger Ebert",
+     "outlet": "Chicago Sun-Times",
+     "quote": "He described Avatar as \"sensational entertainment\" and \"a technical breakthrough\"",
+     "own_words": false,
+     "context": "He described Avatar as \"sensational entertainment\" and \"a technical breakthrough\".",
+     "aspect": "Film dans son ensemble",
+     "judgement": "favorable"
+    },
+    {
+     "critic": "Todd McCarthy",
+     "outlet": "Variety",
+     "quote": "The King of the World sets his sights on creating another world entirely in Avatar, and it's very much a place worth visiting",
+     "own_words": true,
+     "context": "Todd McCarthy of Variety wrote, \"The King of the World sets his sights on creating another world entirely in Avatar, and it's very much a place worth visiting.",
+     "aspect": "Image et effets visuels",
+     "judgement": "favorable"
+    },
+    {
+     "critic": "Kirk Honeycutt",
+     "outlet": "The Hollywood Reporter",
+     "quote": "screen is alive with more action",
+     "own_words": true,
+     "context": "Kirk Honeycutt of The Hollywood Reporter said the \"screen is alive with more action and the soundtrack pops with more robust music than any dozen sci-fi shoot-'em-ups you care to mention\".",
+     "aspect": "Mise en scène",
+     "judgement": "favorable"
+    },
+    {
+     "critic": "Kirk Honeycutt",
+     "outlet": "The Hollywood Reporter",
+     "quote": "soundtrack pops with more robust music",
+     "own_words": true,
+     "context": "Kirk Honeycutt of The Hollywood Reporter said the \"screen is alive with more action and the soundtrack pops with more robust music than any dozen sci-fi shoot-'em-ups you care to mention\".",
+     "aspect": "Musique",
+     "judgement": "favorable"
+    },
+    {
+     "critic": "Kenneth Turan",
+     "outlet": "Los Angeles Times",
+     "quote": "thought the film had \"powerful\" visual accomplishments",
+     "own_words": false,
+     "context": "Kenneth Turan of the Los Angeles Times thought the film had \"powerful\" visual accomplishments but \"flat dialogue\" and \"obvious characterization\".",
+     "aspect": "Image et effets visuels",
+     "judgement": "favorable"
+    },
+    {
+     "critic": "Kenneth Turan",
+     "outlet": "Los Angeles Times",
+     "quote": "thought the film had \"powerful\" visual accomplishments but \"flat dialogue\"",
+     "own_words": false,
+     "context": "Kenneth Turan of the Los Angeles Times thought the film had \"powerful\" visual accomplishments but \"flat dialogue\" and \"obvious characterization\".",
+     "aspect": "Dialogues",
+     "judgement": "défavorable"
+    },
+    {
+     "critic": "Kenneth Turan",
+     "outlet": "Los Angeles Times",
+     "quote": "thought the film had \"powerful\" visual accomplishments but \"flat dialogue\" and \"obvious characterization\"",
+     "own_words": false,
+     "context": "Kenneth Turan of the Los Angeles Times thought the film had \"powerful\" visual accomplishments but \"flat dialogue\" and \"obvious characterization\".",
+     "aspect": "Personnages",
+     "judgement": "défavorable"
+    },
+    {
+     "critic": "James Berardinelli",
+     "outlet": "ReelViews",
+     "quote": "called the film \"engrossing\"",
+     "own_words": false,
+     "context": "James Berardinelli of ReelViews called the film \"engrossing\".",
+     "aspect": "Film dans son ensemble",
+     "judgement": "favorable"
+    },
+    {
+     "critic": "Manohla Dargis",
+     "outlet": "The New York Times",
+     "quote": "called Avatar \"glorious and goofy and blissfully deranged\"",
+     "own_words": false,
+     "context": "Manohla Dargis of The New York Times called Avatar \"glorious and goofy and blissfully deranged\", and said it brought awe and wonder to the movie-going experience.",
+     "aspect": "Film dans son ensemble",
+     "judgement": "favorable"
+    },
+    {
+     "critic": "Manohla Dargis",
+     "outlet": "The New York Times",
+     "quote": "said it brought awe and wonder to the movie-going experience",
+     "own_words": false,
+     "context": "Manohla Dargis of The New York Times called Avatar \"glorious and goofy and blissfully deranged\", and said it brought awe and wonder to the movie-going experience.",
+     "aspect": "Émotion",
+     "judgement": "favorable"
+    }
+   ],
+   "summary": "Appréciés par au moins deux critiques : image et effets visuels (3), film dans son ensemble (4)."
+  },
+  {
+   "status": "ok",
+   "query": "Portrait de la jeune fille en feu",
+   "film": {
+    "title": "Portrait of a Lady on Fire",
+    "year": 2019,
+    "article": "Portrait of a Lady on Fire",
+    "lang": "en",
+    "url": "https://en.wikipedia.org/wiki/Portrait_of_a_Lady_on_Fire",
+    "revision": 1382892606,
+    "revision_url": "https://en.wikipedia.org/w/index.php?oldid=1382892606",
+    "section": "Critical response",
+    "license": "CC BY-SA 4.0"
+   },
+   "alternatives": [],
+   "kind": "wikipedia",
+   "method": "llm",
+   "model": "gemini-3.5-flash",
+   "critics": 4,
+   "enough": true,
+   "extracted": 10,
+   "rejected": {},
+   "rows": [
+    {
+     "aspect": "Propos",
+     "favorable": 3,
+     "unfavorable": 0,
+     "mixed": 0,
+     "critics": 3,
+     "shared": [
+      "favorable"
+     ]
+    },
+    {
+     "aspect": "Scénario",
+     "favorable": 2,
+     "unfavorable": 0,
+     "mixed": 0,
+     "critics": 2,
+     "shared": [
+      "favorable"
+     ]
+    },
+    {
+     "aspect": "Mise en scène",
+     "favorable": 1,
+     "unfavorable": 0,
+     "mixed": 0,
+     "critics": 1,
+     "shared": []
+    },
+    {
+     "aspect": "Film dans son ensemble",
+     "favorable": 3,
+     "unfavorable": 0,
+     "mixed": 0,
+     "critics": 3,
+     "shared": [
+      "favorable"
+     ]
+    }
+   ],
+   "marks": [
+    {
+     "critic": "A. O. Scott",
+     "outlet": "The New York Times",
+     "quote": "subtle and thrilling love story, at once unsentimental in its realistic assessment of women's circumstances",
+     "own_words": true,
+     "context": "A. O. Scott of The New York Times wrote that Portrait of a Lady on Fire is a \"subtle and thrilling love story, at once unsentimental in its realistic assessment of women's circumstances,\" calling Marianne and Héloïse's relationship, \"less a chronicle of forbidden desire than an examination of how desire works,\" and, \"the dangerous, irresistible power of looking.",
+     "aspect": "Film dans son ensemble",
+     "judgement": "favorable"
+    },
+    {
+     "critic": "A. O. Scott",
+     "outlet": "The New York Times",
+     "quote": "less a chronicle of forbidden desire than an examination of how desire works",
+     "own_words": true,
+     "context": "A. O. Scott of The New York Times wrote that Portrait of a Lady on Fire is a \"subtle and thrilling love story, at once unsentimental in its realistic assessment of women's circumstances,\" calling Marianne and Héloïse's relationship, \"less a chronicle of forbidden desire than an examination of how desire works,\" and, \"the dangerous, irresistible power of looking.",
+     "aspect": "Scénario",
+     "judgement": "favorable"
+    },
+    {
+     "critic": "Mark Kermode",
+     "outlet": "The Observer/The Guardian",
+     "quote": "an intellectually erotic study of power and passion in which observed becomes observer, authored becomes author",
+     "own_words": true,
+     "context": "Mark Kermode from The Observer/The Guardian gave the film five stars and called it, \"an intellectually erotic study of power and passion in which observed becomes observer, authored becomes author, returning time and again to a central question: 'If you look at me, who do I look at?'\", and described the unwanted pregnancy subplot as \"confronting but also depicting a taboo subject and its representation, refusing to look away, finding strength in sorority.",
+     "aspect": "Film dans son ensemble",
+     "judgement": "favorable"
+    },
+    {
+     "critic": "Mark Kermode",
+     "outlet": "The Observer/The Guardian",
+     "quote": "confronting but also depicting a taboo subject and its representation, refusing to look away, finding strength in sorority",
+     "own_words": true,
+     "context": "Mark Kermode from The Observer/The Guardian gave the film five stars and called it, \"an intellectually erotic study of power and passion in which observed becomes observer, authored becomes author, returning time and again to a central question: 'If you look at me, who do I look at?'\", and described the unwanted pregnancy subplot as \"confronting but also depicting a taboo subject and its representation, refusing to look away, finding strength in sorority.",
+     "aspect": "Propos",
+     "judgement": "favorable"
+    },
+    {
+     "critic": "Peter Debruge",
+     "outlet": "Variety",
+     "quote": "Though this gorgeous, slow-burn lesbian romance works strongly enough on a surface level",
+     "own_words": true,
+     "context": "For Variety, Peter Debruge wrote: \"Though this gorgeous, slow-burn lesbian romance works strongly enough on a surface level, one can hardly ignore the fact, as true then as it is now, that the world looks different when seen through a woman's eyes,\" calling the film, \"rigorously scripted\" and Sciamma's approach \"looking past surfaces in an attempt to capture deeper emotion.\"",
+     "aspect": "Film dans son ensemble",
+     "judgement": "favorable"
+    },
+    {
+     "critic": "Peter Debruge",
+     "outlet": "Variety",
+     "quote": "the world looks different when seen through a woman's eyes",
+     "own_words": true,
+     "context": "For Variety, Peter Debruge wrote: \"Though this gorgeous, slow-burn lesbian romance works strongly enough on a surface level, one can hardly ignore the fact, as true then as it is now, that the world looks different when seen through a woman's eyes,\" calling the film, \"rigorously scripted\" and Sciamma's approach \"looking past surfaces in an attempt to capture deeper emotion.\"",
+     "aspect": "Propos",
+     "judgement": "favorable"
+    },
+    {
+     "critic": "Peter Debruge",
+     "outlet": "Variety",
+     "quote": "calling the film, \"rigorously scripted\"",
+     "own_words": false,
+     "context": "For Variety, Peter Debruge wrote: \"Though this gorgeous, slow-burn lesbian romance works strongly enough on a surface level, one can hardly ignore the fact, as true then as it is now, that the world looks different when seen through a woman's eyes,\" calling the film, \"rigorously scripted\" and Sciamma's approach \"looking past surfaces in an attempt to capture deeper emotion.\"",
+     "aspect": "Scénario",
+     "judgement": "favorable"
+    },
+    {
+     "critic": "Peter Debruge",
+     "outlet": "Variety",
+     "quote": "Sciamma's approach \"looking past surfaces in an attempt to capture deeper emotion.\"",
+     "own_words": false,
+     "context": "For Variety, Peter Debruge wrote: \"Though this gorgeous, slow-burn lesbian romance works strongly enough on a surface level, one can hardly ignore the fact, as true then as it is now, that the world looks different when seen through a woman's eyes,\" calling the film, \"rigorously scripted\" and Sciamma's approach \"looking past surfaces in an attempt to capture deeper emotion.\"",
+     "aspect": "Mise en scène",
+     "judgement": "favorable"
+    },
+    {
+     "critic": "Rachel Syme",
+     "outlet": "The New Yorker",
+     "quote": "thoroughly examines \"the entanglements between artistic creation and burgeoning love, between memory and ambition and freedom",
+     "own_words": false,
+     "context": "For The New Yorker, Rachel Syme wrote that Portrait of a Lady on Fire thoroughly examines \"the entanglements between artistic creation and burgeoning love, between memory and ambition and freedom.",
+     "aspect": "Propos",
+     "judgement": "favorable"
+    }
+   ],
+   "summary": "Appréciés par au moins deux critiques : propos (3), scénario (2), film dans son ensemble (3)."
+  }
+ ]
+}

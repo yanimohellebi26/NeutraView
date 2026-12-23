@@ -1,0 +1,257 @@
+{
+ "status": "ok",
+ "query": "Inception",
+ "film": {
+  "title": "Inception",
+  "year": 2010,
+  "article": "Inception",
+  "lang": "en",
+  "url": "https://en.wikipedia.org/wiki/Inception",
+  "revision": 1392631181,
+  "revision_url": "https://en.wikipedia.org/w/index.php?oldid=1392631181",
+  "section": "Critical response",
+  "license": "CC BY-SA 4.0"
+ },
+ "alternatives": [],
+ "kind": "wikipedia",
+ "method": "llm",
+ "model": "gemini-3.5-flash",
+ "critics": 18,
+ "enough": true,
+ "extracted": 20,
+ "rejected": {},
+ "rows": [
+  {
+   "aspect": "Scénario",
+   "favorable": 3,
+   "unfavorable": 1,
+   "mixed": 1,
+   "critics": 5,
+   "shared": [
+    "favorable"
+   ]
+  },
+  {
+   "aspect": "Image et effets visuels",
+   "favorable": 2,
+   "unfavorable": 0,
+   "mixed": 0,
+   "critics": 2,
+   "shared": [
+    "favorable"
+   ]
+  },
+  {
+   "aspect": "Mise en scène",
+   "favorable": 2,
+   "unfavorable": 0,
+   "mixed": 0,
+   "critics": 2,
+   "shared": [
+    "favorable"
+   ]
+  },
+  {
+   "aspect": "Film dans son ensemble",
+   "favorable": 8,
+   "unfavorable": 2,
+   "mixed": 1,
+   "critics": 11,
+   "shared": [
+    "favorable",
+    "défavorable"
+   ]
+  }
+ ],
+ "marks": [
+  {
+   "critic": "Peter Travers",
+   "outlet": "Rolling Stone",
+   "quote": "called Inception a \"wildly ingenious chess game,\" and concluded \"the result is a knockout",
+   "own_words": false,
+   "context": "Peter Travers of Rolling Stone called Inception a \"wildly ingenious chess game,\" and concluded \"the result is a knockout.",
+   "aspect": "Film dans son ensemble",
+   "judgement": "favorable"
+  },
+  {
+   "critic": "Justin Chang",
+   "outlet": "Variety",
+   "quote": "praised the film as \"a conceptual tour de force\"",
+   "own_words": false,
+   "context": "Justin Chang of Variety praised the film as \"a conceptual tour de force\" and wrote, \"applying a vivid sense of procedural detail to a fiendishly intricate yarn set in the labyrinth of the unconscious mind, the writer-director has devised a heist thriller for surrealists, a Jungian's Rififi, that challenges viewers to sift through multiple layers of (un)reality.",
+   "aspect": "Film dans son ensemble",
+   "judgement": "favorable"
+  },
+  {
+   "critic": "Justin Chang",
+   "outlet": "Variety",
+   "quote": "applying a vivid sense of procedural detail to a fiendishly intricate yarn set in the labyrinth of the unconscious mind",
+   "own_words": true,
+   "context": "Justin Chang of Variety praised the film as \"a conceptual tour de force\" and wrote, \"applying a vivid sense of procedural detail to a fiendishly intricate yarn set in the labyrinth of the unconscious mind, the writer-director has devised a heist thriller for surrealists, a Jungian's Rififi, that challenges viewers to sift through multiple layers of (un)reality.",
+   "aspect": "Scénario",
+   "judgement": "favorable"
+  },
+  {
+   "critic": "Jim Vejvoda",
+   "outlet": "IGN",
+   "quote": "deeming it \"a singular accomplishment from a filmmaker who has only gotten better with each film",
+   "own_words": false,
+   "context": "Jim Vejvoda of IGN rated the film as perfect, deeming it \"a singular accomplishment from a filmmaker who has only gotten better with each film.",
+   "aspect": "Mise en scène",
+   "judgement": "favorable"
+  },
+  {
+   "critic": "David Roark",
+   "outlet": "Relevant",
+   "quote": "Visually, intellectually and emotionally, Inception is a masterpiece",
+   "own_words": true,
+   "context": "Relevant's David Roark called it Nolan's \"greatest accomplishment\", saying, \"Visually, intellectually and emotionally, Inception is a masterpiece.\"",
+   "aspect": "Film dans son ensemble",
+   "judgement": "favorable"
+  },
+  {
+   "critic": "Empire",
+   "outlet": "",
+   "quote": "Nolan delivers another true original: welcome to an undiscovered country",
+   "own_words": true,
+   "context": "In its August 2010 issue, Empire gave the film a full five stars and wrote, \"it feels like Stanley Kubrick adapting the work of the great sci-fi author William Gibson [...] Nolan delivers another true original: welcome to an undiscovered country.",
+   "aspect": "Film dans son ensemble",
+   "judgement": "favorable"
+  },
+  {
+   "critic": "Lisa Schwarzbaum",
+   "outlet": "Entertainment Weekly",
+   "quote": "It's a rolling explosion of images as hypnotizing and sharply angled as any in a drawing by M. C. Escher",
+   "own_words": true,
+   "context": "Entertainment Weekly's Lisa Schwarzbaum gave the film a B+ grade and wrote, \"It's a rolling explosion of images as hypnotizing and sharply angled as any in a drawing by M. C. Escher or a state-of-the-biz video game; the backwards splicing of Nolan's own Memento looks rudimentary by comparison.",
+   "aspect": "Image et effets visuels",
+   "judgement": "favorable"
+  },
+  {
+   "critic": "Roger Ebert",
+   "outlet": "Chicago Sun-Times",
+   "quote": "is all about process, about fighting our way through enveloping sheets of reality and dream, reality within dreams, dreams without reality. It's a breathtaking juggling act",
+   "own_words": true,
+   "context": "Roger Ebert of the Chicago Sun-Times awarded the film a full four stars and said that Inception \"is all about process, about fighting our way through enveloping sheets of reality and dream, reality within dreams, dreams without reality. It's a breathtaking juggling act.",
+   "aspect": "Scénario",
+   "judgement": "favorable"
+  },
+  {
+   "critic": "Richard Roeper",
+   "outlet": "Chicago Sun-Times",
+   "quote": "called it \"one of the best movies of the [21st] century",
+   "own_words": false,
+   "context": "Richard Roeper, also of the Sun-Times, gave Inception an \"A+\" score and called it \"one of the best movies of the [21st] century.",
+   "aspect": "Film dans son ensemble",
+   "judgement": "favorable"
+  },
+  {
+   "critic": "Mark Kermode",
+   "outlet": "BBC Radio 5 Live",
+   "quote": "Inception is proof that people are not stupid, that cinema is not trash, and that it is possible for blockbusters and art to be the same thing",
+   "own_words": true,
+   "context": "BBC Radio 5 Live's Mark Kermode named Inception as the best film of 2010, stating that \"Inception is proof that people are not stupid, that cinema is not trash, and that it is possible for blockbusters and art to be the same thing.\"",
+   "aspect": "Film dans son ensemble",
+   "judgement": "favorable"
+  },
+  {
+   "critic": "Michael Phillips",
+   "outlet": "Chicago Tribune",
+   "quote": "I found myself wishing Inception were weirder, further out",
+   "own_words": true,
+   "context": "Michael Phillips of the Chicago Tribune gave the film 3 out of 4 stars and wrote, \"I found myself wishing Inception were weirder, further out [...] the film is Nolan's labyrinth all the way, and it's gratifying to experience a summer movie with large visual ambitions and with nothing more or less on its mind than (as Shakespeare said) a dream that hath no bottom.",
+   "aspect": "Scénario",
+   "judgement": "mitigé"
+  },
+  {
+   "critic": "Michael Phillips",
+   "outlet": "Chicago Tribune",
+   "quote": "it's gratifying to experience a summer movie with large visual ambitions",
+   "own_words": true,
+   "context": "Michael Phillips of the Chicago Tribune gave the film 3 out of 4 stars and wrote, \"I found myself wishing Inception were weirder, further out [...] the film is Nolan's labyrinth all the way, and it's gratifying to experience a summer movie with large visual ambitions and with nothing more or less on its mind than (as Shakespeare said) a dream that hath no bottom.",
+   "aspect": "Image et effets visuels",
+   "judgement": "favorable"
+  },
+  {
+   "critic": "Richard Corliss",
+   "outlet": "Time",
+   "quote": "With Inception, viewers have a chance to see that notion get a state-of-the-art update",
+   "own_words": true,
+   "context": "With Inception, viewers have a chance to see that notion get a state-of-the-art update.",
+   "aspect": "Film dans son ensemble",
+   "judgement": "favorable"
+  },
+  {
+   "critic": "Kenneth Turan",
+   "outlet": "Los Angeles Times",
+   "quote": "If you're searching for smart and nervy popular entertainment, this is what it looks like",
+   "own_words": true,
+   "context": "If you're searching for smart and nervy popular entertainment, this is what it looks like.",
+   "aspect": "Film dans son ensemble",
+   "judgement": "favorable"
+  },
+  {
+   "critic": "Claudia Puig",
+   "outlet": "USA Today",
+   "quote": "it's refreshing to find a director who makes us stretch, even occasionally struggle, to keep up",
+   "own_words": true,
+   "context": "But it's refreshing to find a director who makes us stretch, even occasionally struggle, to keep up.\"",
+   "aspect": "Mise en scène",
+   "judgement": "favorable"
+  },
+  {
+   "critic": "David Edelstein",
+   "outlet": "New York",
+   "quote": "The movie is a metaphor for the power of delusional hype—a metaphor for itself",
+   "own_words": true,
+   "context": "The movie is a metaphor for the power of delusional hype—a metaphor for itself.",
+   "aspect": "Film dans son ensemble",
+   "judgement": "défavorable"
+  },
+  {
+   "critic": "Rex Reed",
+   "outlet": "The New York Observer",
+   "quote": "it] doesn't seem like much of an accomplishment to me",
+   "own_words": true,
+   "context": "The New York Observer's Rex Reed said the film's development was \"pretty much what we've come to expect from summer movies in general and Christopher Nolan movies in particular ... [it] doesn't seem like much of an accomplishment to me.",
+   "aspect": "Film dans son ensemble",
+   "judgement": "défavorable"
+  },
+  {
+   "critic": "A. O. Scott",
+   "outlet": "The New York Times",
+   "quote": "Mr. Nolan's idea of the mind is too literal, too logical, and too rule-bound to allow the full measure of madness",
+   "own_words": true,
+   "context": "Mr. Nolan's idea of the mind is too literal, too logical, and too rule-bound to allow the full measure of madness.",
+   "aspect": "Scénario",
+   "judgement": "défavorable"
+  },
+  {
+   "critic": "David Denby",
+   "outlet": "The New Yorker",
+   "quote": "Inception is a stunning-looking film that gets lost in fabulous intricacies",
+   "own_words": true,
+   "context": "The New Yorker's David Denby considered the film to be \"not nearly as much fun as Nolan imagined it to be\", concluding that \"Inception is a stunning-looking film that gets lost in fabulous intricacies, a movie devoted to its own workings and to little else.\"",
+   "aspect": "Film dans son ensemble",
+   "judgement": "mitigé"
+  },
+  {
+   "critic": "Kristin Thompson",
+   "outlet": "",
+   "quote": "highlighting Inception as a new form of narrative that revels in \"continuous exposition\"",
+   "own_words": false,
+   "context": "Yet other critics, such as Kristin Thompson, see less value in the ambiguous ending of the film and more in its structure and novel method of storytelling, highlighting Inception as a new form of narrative that revels in \"continuous exposition\".",
+   "aspect": "Scénario",
+   "judgement": "favorable"
+  }
+ ],
+ "summary": "Divisent : film dans son ensemble (2 contre, 8 pour). Appréciés par au moins deux critiques : scénario (3), image et effets visuels (2), mise en scène (2).",
+ "story": {
+  "general_summary": "Dom Cobb et Arthur sont des voleurs professionnels qui pratiquent l'espionnage industriel grâce à une technologie permettant de partager les rêves. Un homme d'affaires nommé Saito leur propose une mission jugée impossible : implanter une idée dans l'esprit d'un concurrent. Si Cobb réussit cette tâche, Saito lui promet de nettoyer son casier judiciaire afin qu'il puisse enfin retrouver ses enfants.",
+  "character_analysis": "Cobb est un voleur hanté par la projection inconsciente de sa défunte épouse, Mal, ce qui l'empêche de concevoir lui-même l'architecture des rêves. Arthur est son partenaire de confiance pour ces intrusions psychologiques. Ariadne est une étudiante en architecture recrutée pour concevoir les différents niveaux de rêve en toute sécurité.",
+  "additional_info": "Le réalisateur Christopher Nolan a présenté le projet initial à Warner Bros. dès 2002 sous la forme d'un traitement de quatre-vingts pages. Il a cependant préféré repousser sa réalisation afin d'acquérir plus d'expérience sur des productions de grande envergure.",
+  "mode": "llm",
+  "model": "gemini-3.5-flash"
+ },
+ "recorded": "2026-12-23"
+}
