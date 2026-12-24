@@ -1,5 +1,7 @@
 # NeutraView : ce que les critiques disent d'un film, aspect par aspect
 
+> **In English.** Type a film title and see what named critics said about it, aspect by aspect, for or against. Gemini extracts the judgements from the film's Wikipedia article, and the server rejects any quote that is not in the source word for word. On ten films, 1 quote out of 162 was rejected and 4 judgements out of 158 were wrong. That check was done by the AI assistant that wrote the method, with no second reader. [Look up a film](https://neutraview.vercel.app).
+
 **Démo en ligne : [neutraview.vercel.app](https://neutraview.vercel.app)**, sans compte.
 
 [![CI](https://github.com/yanimohellebi26/NeutraView/actions/workflows/ci.yml/badge.svg)](https://github.com/yanimohellebi26/NeutraView/actions/workflows/ci.yml)
