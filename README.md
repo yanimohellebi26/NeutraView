@@ -2,9 +2,6 @@
 
 **Démo en ligne : [neutraview.vercel.app](https://neutraview.vercel.app)**, sans compte.
 
-> État au 23 décembre 2026 : la démo en ligne est encore la version précédente (trois films, avis fictifs signalés comme tels).
-> La version décrite ici fonctionne en local ; son déploiement et la pose de la clé Gemini chez l'hébergeur restent à faire.
-
 [![CI](https://github.com/yanimohellebi26/NeutraView/actions/workflows/ci.yml/badge.svg)](https://github.com/yanimohellebi26/NeutraView/actions/workflows/ci.yml)
 
 NeutraView lit la section critique d'un film sur Wikipédia et place chaque critique nommé de part et d'autre d'un axe :
@@ -151,7 +148,7 @@ culturels. Ils l'attaquent par les deux bouts :
 | Côté | Lecture : synthétiser les avis qui existent déjà | Écriture : recueillir des avis sans influence |
 | Principe | Jugements de critiques nommés, classés par aspect, citations vérifiées | Noter une œuvre à l'aveugle avant de voir ce qu'en pensent les autres |
 | Pile | FastAPI, React, Gemini (Vertex AI) | SvelteKit, FastAPI, PostgreSQL, moteur d'analyse en Python standard |
-| État | Fonctionnel en local, version précédente en ligne, tests, CI, Docker | Fonctionnel : démo et API en ligne, tests, CI, Docker |
+| État | Fonctionnel : démo et API en ligne, tests, CI, Docker | Fonctionnel : démo et API en ligne, tests, CI, Docker |
 
 Les deux dépôts sont indépendants et ne partagent pas de code.
 
