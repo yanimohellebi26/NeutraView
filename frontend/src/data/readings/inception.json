@@ -246,12 +246,22 @@
   }
  ],
  "summary": "Divisent : film dans son ensemble (2 contre, 8 pour). Appréciés par au moins deux critiques : scénario (3), image et effets visuels (2), mise en scène (2).",
- "story": {
-  "general_summary": "Dom Cobb et Arthur sont des voleurs professionnels qui pratiquent l'espionnage industriel grâce à une technologie permettant de partager les rêves. Un homme d'affaires nommé Saito leur propose une mission jugée impossible : implanter une idée dans l'esprit d'un concurrent. Si Cobb réussit cette tâche, Saito lui promet de nettoyer son casier judiciaire afin qu'il puisse enfin retrouver ses enfants.",
-  "character_analysis": "Cobb est un voleur hanté par la projection inconsciente de sa défunte épouse, Mal, ce qui l'empêche de concevoir lui-même l'architecture des rêves. Arthur est son partenaire de confiance pour ces intrusions psychologiques. Ariadne est une étudiante en architecture recrutée pour concevoir les différents niveaux de rêve en toute sécurité.",
-  "additional_info": "Le réalisateur Christopher Nolan a présenté le projet initial à Warner Bros. dès 2002 sous la forme d'un traitement de quatre-vingts pages. Il a cependant préféré repousser sa réalisation afin d'acquérir plus d'expérience sur des productions de grande envergure.",
-  "mode": "llm",
-  "model": "gemini-3.5-flash"
- },
- "recorded": "2026-12-23"
+ "recorded": "2026-12-23",
+ "stories": {
+  "fr": {
+   "general_summary": "Dom Cobb et Arthur sont des voleurs professionnels qui pratiquent l'espionnage industriel grâce à une technologie permettant de partager les rêves. Un homme d'affaires nommé Saito leur propose une mission jugée impossible : implanter une idée dans l'esprit d'un concurrent. Si Cobb réussit cette tâche, Saito lui promet de nettoyer son casier judiciaire afin qu'il puisse enfin retrouver ses enfants.",
+   "character_analysis": "Cobb est un voleur hanté par la projection inconsciente de sa défunte épouse, Mal, ce qui l'empêche de concevoir lui-même l'architecture des rêves. Arthur est son partenaire de confiance pour ces intrusions psychologiques. Ariadne est une étudiante en architecture recrutée pour concevoir les différents niveaux de rêve en toute sécurité.",
+   "additional_info": "Le réalisateur Christopher Nolan a présenté le projet initial à Warner Bros. dès 2002 sous la forme d'un traitement de quatre-vingts pages. Il a cependant préféré repousser sa réalisation afin d'acquérir plus d'expérience sur des productions de grande envergure.",
+   "mode": "llm",
+   "model": "gemini-3.5-flash"
+  },
+  "en": {
+   "general_summary": "Dom Cobb and Arthur are professional thieves who carry out corporate espionage with a technology that lets people share dreams. A businessman named Saito offers them a job thought to be impossible: planting an idea in a competitor's mind. If Cobb succeeds, Saito promises to clear his criminal record so that he can finally go back to his children.",
+   "character_analysis": "Cobb is a thief haunted by the unconscious projection of his late wife, Mal, which keeps him from designing dreams himself. Arthur is his trusted partner on these break-ins into the mind. Ariadne is an architecture student recruited to design the different dream levels safely.",
+   "additional_info": "Director Christopher Nolan first pitched the project to Warner Bros. in 2002 as an eighty-page treatment. He then chose to put off making it until he had more experience with large-scale productions.",
+   "mode": "llm",
+   "model": "gemini-3.5-flash",
+   "translated": true
+  }
+ }
 }

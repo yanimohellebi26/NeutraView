@@ -122,12 +122,22 @@
   }
  ],
  "summary": "Appréciés par au moins deux critiques : film dans son ensemble (4).",
- "story": {
-  "general_summary": "Cette comédie romantique au ton de réalisme magique se déroule à Paris, principalement dans le quartier de Montmartre. Suite à une découverte fortuite la nuit de la mort de la princesse Diana, une jeune femme décide de changer de vie. Elle se lance le défi de retrouver le propriétaire d'une vieille boîte de souvenirs d'enfance pour la lui restituer anonymement. Si cette action réussit, elle choisit de consacrer son existence à faire le bien autour d'elle.",
-  "character_analysis": "Amélie Poulain est une jeune femme de vingt-trois ans timide, à l'imagination très riche, qui mène une vie simple et travaille comme serveuse. Son père est un homme taciturne et renfermé, autrefois médecin, qui l'a élevée dans l'isolement en lui diagnostiquant à tort une maladie cardiaque. Nino Quincampoix est un jeune homme décalé, ancien souffre-douleur à l'école, qui collectionne les photos d'identité jetées sous les cabines de photomaton.",
-  "additional_info": "Le film est une production franco-allemande coécrite et réalisée par Jean-Pierre Jeunet, sortie sur les écrans en 2001.",
-  "mode": "llm",
-  "model": "gemini-3.5-flash"
- },
- "recorded": "2026-12-23"
+ "recorded": "2026-12-23",
+ "stories": {
+  "fr": {
+   "general_summary": "Cette comédie romantique au ton de réalisme magique se déroule à Paris, principalement dans le quartier de Montmartre. Suite à une découverte fortuite la nuit de la mort de la princesse Diana, une jeune femme décide de changer de vie. Elle se lance le défi de retrouver le propriétaire d'une vieille boîte de souvenirs d'enfance pour la lui restituer anonymement. Si cette action réussit, elle choisit de consacrer son existence à faire le bien autour d'elle.",
+   "character_analysis": "Amélie Poulain est une jeune femme de vingt-trois ans timide, à l'imagination très riche, qui mène une vie simple et travaille comme serveuse. Son père est un homme taciturne et renfermé, autrefois médecin, qui l'a élevée dans l'isolement en lui diagnostiquant à tort une maladie cardiaque. Nino Quincampoix est un jeune homme décalé, ancien souffre-douleur à l'école, qui collectionne les photos d'identité jetées sous les cabines de photomaton.",
+   "additional_info": "Le film est une production franco-allemande coécrite et réalisée par Jean-Pierre Jeunet, sortie sur les écrans en 2001.",
+   "mode": "llm",
+   "model": "gemini-3.5-flash"
+  },
+  "en": {
+   "general_summary": "This romantic comedy with a touch of magical realism takes place in Paris, mostly in Montmartre. After a chance discovery on the night Princess Diana dies, a young woman decides to change her life. She sets herself the challenge of finding the owner of an old box of childhood keepsakes and returning it anonymously. If it works, she will devote her life to doing good around her.",
+   "character_analysis": "Amélie Poulain is a shy twenty-three-year-old with a vivid imagination who leads a simple life and works as a waitress. Her father, a taciturn and withdrawn former doctor, raised her in isolation after wrongly diagnosing her with a heart condition. Nino Quincampoix is an offbeat young man, bullied at school as a child, who collects the passport photos people throw away under photo booths.",
+   "additional_info": "The film is a French-German production co-written and directed by Jean-Pierre Jeunet, released in cinemas in 2001.",
+   "mode": "llm",
+   "model": "gemini-3.5-flash",
+   "translated": true
+  }
+ }
 }

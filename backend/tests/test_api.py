@@ -33,6 +33,7 @@ class FakeLLM:
 
     async def json(self, system, data, schema, max_tokens=0):
         self.calls += 1
+        self.system = system
         if isinstance(self.answer, Exception):
             raise self.answer
         return self.answer
@@ -204,6 +205,18 @@ def test_story_and_suggestions_with_the_model(live, client):
     live["llm"].answer = {"analysis": "Mémoire.", "recommendations": [{"title": "Memento", "year": 2000}, {"year": 1}, "x"]}
     films = client.post("/suggestions", json={"prompt": "la mémoire"}).json()
     assert films["recommendations"] == [{"title": "Memento", "year": "2000", "description": ""}]
+
+
+def test_the_english_page_gets_english_texts(live, client):
+    live["llm"].answer = {"general_summary": "Un duc."}
+    client.get("/story", params={"page": "Dune (2021 film)"})
+    assert "en anglais" not in live["llm"].system
+    live["llm"].answer = {"general_summary": "A duke."}
+    story = client.get("/story", params={"page": "Dune (2021 film)", "language": "en"}).json()
+    assert story["general_summary"] == "A duke." and "en anglais" in live["llm"].system
+    client.post("/suggestions", json={"prompt": "memory", "language": "en"})
+    assert "en anglais" in live["llm"].system
+    assert client.get("/story", params={"page": "Dune", "language": "de"}).status_code == 422
 
 
 def test_limiter_windows():

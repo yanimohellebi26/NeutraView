@@ -1,4 +1,5 @@
-/* Un relevé de mesures : une ligne centrale, le neutre, et des traits de part et d'autre. */
+/* Un relevé de mesures : une ligne centrale, le neutre, et des critiques de part et d'autre.
+   Le titre est posé en travers de la ligne, comme un linteau ; tout le reste choisit un côté. */
 :root {
   --ground: #f3f7fa;
   --ink: #14233a;
@@ -8,6 +9,7 @@
   --for: #14606e; /* bleu pétrole */
   --gutter: 2rem; /* distance entre l'axe et le texte */
   --stroke: 3.5rem;
+  --mixed: #8795a8;
   --edge: 12rem; /* colonnes extérieures : aspect et décompte */
   color-scheme: light;
   font-family: 'Archivo Variable', 'Archivo', Arial, sans-serif;
@@ -96,9 +98,18 @@ h1, h2, h3 {
 .masthead {
   padding-block: 2.25rem 2rem;
 }
-.masthead h1 {
-  font-size: 1.75rem;
+.brand {
+  display: flex;
+  align-items: baseline;
+  gap: 1.25rem;
   margin-bottom: 0.75rem;
+}
+.brand h1 {
+  font-size: 1.75rem;
+}
+.brand a {
+  padding-block: 0.625rem;
+  font-size: 0.9375rem;
 }
 .masthead p {
   max-width: 27rem;
@@ -174,13 +185,22 @@ textarea {
   cursor: progress;
 }
 
-/* --- Le film --- */
-.film {
-  padding-block: 1.5rem 2.25rem;
+/* --- Le film : son titre interrompt l'axe --- */
+.lintel {
+  position: relative;
+  padding-block: 1.25rem 1.5rem;
+  text-align: center;
+  background: var(--ground);
 }
 h2 {
-  font-size: clamp(2.5rem, 5.4vw, 4.5rem);
   overflow-wrap: break-word;
+}
+.lintel h2 {
+  /* 0.43em : largeur moyenne d'une lettre dans cette graisse étroite. */
+  font-size: clamp(2.75rem, calc(min(72rem, 100vw - 4rem) / (var(--letters) * 0.43)), 9rem);
+  font-stretch: 62%;
+  font-weight: 720;
+  line-height: 0.95;
 }
 .lead {
   margin-top: 0.75rem;
@@ -188,17 +208,18 @@ h2 {
   color: var(--soft);
   font-variant-numeric: tabular-nums;
 }
+.about {
+  padding-block: 2.5rem 2.5rem;
+}
 .summary {
   font-size: 1.1875rem;
   max-width: 34rem;
-  padding-top: 0.5rem;
 }
 .origin, .hint {
   font-size: 0.875rem;
   color: var(--soft);
 }
 .origin {
-  margin-top: 1rem;
   max-width: 32rem;
 }
 .quiet, .choices button {
@@ -233,6 +254,118 @@ h2 {
   font-size: 0.9375rem;
 }
 
+/* --- Deux critiques face à face --- */
+.facing {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: calc(2 * var(--gutter));
+  padding-block: 1.25rem 2.5rem;
+}
+.voice {
+  margin: 0;
+  max-width: 32rem;
+}
+.voice.against {
+  justify-self: end;
+  text-align: right;
+}
+.voice blockquote {
+  font-family: 'Literata Variable', Georgia, serif;
+  font-size: clamp(1.375rem, 2.2vw, 1.875rem);
+  line-height: 1.3;
+  text-wrap: balance;
+}
+.voice.against blockquote {
+  color: var(--against);
+}
+.voice.for blockquote {
+  color: var(--for);
+}
+.voice.long blockquote {
+  font-size: clamp(1.25rem, 1.7vw, 1.4375rem);
+  line-height: 1.4;
+}
+.voice figcaption {
+  margin-top: 0.875rem;
+}
+.voice strong {
+  font-weight: 650;
+}
+.voice figcaption span {
+  display: block;
+  font-size: 0.875rem;
+  color: var(--soft);
+}
+.voice.nobody {
+  font-size: 1.125rem;
+  color: var(--soft);
+}
+
+/* --- Le profil : un bloc par critique, à la même échelle pour tous les aspects --- */
+.profile a {
+  display: grid;
+  grid-template-columns: var(--edge) 1fr var(--edge);
+  align-items: center;
+  min-height: 2.5rem;
+  color: var(--soft);
+  text-decoration: none;
+}
+.profile .name {
+  font-stretch: 72%;
+  font-size: 1.25rem;
+  line-height: 1.1;
+}
+.profile .shared .name {
+  font-weight: 700;
+  color: var(--ink);
+}
+.profile a:hover .name {
+  text-decoration: underline 1px;
+  text-underline-offset: 0.2em;
+}
+.profile .blocks {
+  --unit: min(4rem, 50% / var(--reach));
+  position: relative;
+  height: 1.625rem;
+}
+.profile i {
+  position: absolute;
+  inset-block: 0;
+  left: calc(50% + var(--at) * var(--unit) + 1.5px);
+  width: calc(var(--unit) - 3px);
+  transition: inset-block 0.18s ease-out;
+  animation: settle 0.45s calc(var(--order) * 40ms) cubic-bezier(0.2, 0.8, 0.3, 1) backwards;
+}
+.profile a:hover i {
+  inset-block: -3px;
+}
+.profile i.against {
+  background: var(--against);
+}
+.profile i.for {
+  background: var(--for);
+}
+.profile i.mixed {
+  background: var(--mixed);
+}
+/* Chaque bloc arrive depuis l'axe. */
+@keyframes settle {
+  from {
+    opacity: 0;
+    left: calc(50% - var(--unit) / 2);
+  }
+}
+.profile .count {
+  text-align: right;
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+.profile .hint {
+  width: 50%;
+  margin: 0.75rem 0 0 50%;
+  padding-left: var(--gutter);
+}
+
 /* --- La mesure --- */
 .ends {
   position: sticky;
@@ -243,6 +376,7 @@ h2 {
   column-gap: calc(2 * var(--gutter));
   padding-block: 0.625rem;
   font-weight: 600;
+  font-size: 1.125rem;
   /* Le fond s'arrête de chaque côté de l'axe, qui reste visible. */
   background: linear-gradient(90deg, var(--ground) calc(50% - 1px), transparent 0 calc(50% + 1px), var(--ground) 0);
 }
@@ -254,6 +388,7 @@ h2 {
   color: var(--for);
 }
 .row {
+  scroll-margin-top: 3rem;
   display: grid;
   grid-template-columns: var(--edge) 1fr var(--edge);
   align-items: start;
@@ -273,14 +408,6 @@ h2 {
 .row.shared h3 {
   font-weight: 700;
   color: var(--ink);
-}
-.count {
-  grid-area: 1 / 3;
-  text-align: right;
-  line-height: 2.25rem;
-  font-size: 0.9375rem;
-  font-variant-numeric: tabular-nums;
-  color: var(--soft);
 }
 .marks {
   grid-area: 1 / 2;
@@ -311,20 +438,12 @@ h2 {
   height: 3px;
   background: currentColor;
   transition: width 0.18s ease-out, height 0.18s ease-out;
-  animation: draw 0.5s calc(var(--order) * 45ms) ease-out backwards;
 }
 .against .line {
   color: var(--against);
-  transform-origin: right;
 }
 .for .line {
   color: var(--for);
-  transform-origin: left;
-}
-@keyframes draw {
-  from {
-    transform: scaleX(0);
-  }
 }
 .stroke button:hover .line, .stroke.open .line {
   height: 7px;
@@ -485,9 +604,22 @@ footer p {
   .row h3 {
     grid-area: 1 / 1;
   }
-  .count {
+  .profile a {
+    grid-template-columns: 1fr 1fr;
+    column-gap: calc(2 * var(--gutter));
+    padding-block: 0.375rem;
+  }
+  .profile .name {
+    grid-area: 1 / 1;
+    text-align: right;
+  }
+  .profile .count {
     grid-area: 1 / 2;
     text-align: left;
+  }
+  .profile .blocks {
+    grid-area: 2 / 1 / 2 / -1;
+    margin-top: 0.375rem;
   }
   .marks {
     grid-area: 2 / 1 / 2 / -1;
@@ -506,6 +638,34 @@ footer p {
   .page::before {
     display: none;
   }
+  .lintel h2 {
+    font-size: clamp(2.5rem, calc((100vw - 2rem) / (var(--letters) * 0.43)), 6rem);
+  }
+  /* Une citation sous l'autre, décalées de part et d'autre : la largeur d'une demi-colonne serait illisible. */
+  .facing {
+    grid-template-columns: 1fr;
+    row-gap: 1.75rem;
+    padding-block: 0.75rem 2rem;
+  }
+  .voice {
+    max-width: none;
+    position: relative;
+    z-index: 1;
+    background: var(--ground);
+  }
+  .voice.against {
+    justify-self: start;
+    padding-right: 2.5rem;
+    text-align: left;
+  }
+  .voice.for {
+    padding-left: 2.5rem;
+  }
+  .profile .hint {
+    width: auto;
+    margin-left: 0;
+    padding-left: 0;
+  }
   .halves {
     grid-template-columns: 1fr;
     row-gap: 1.5rem;
@@ -513,19 +673,23 @@ footer p {
   .masthead {
     padding-block: 1.5rem 2rem;
   }
-  .film {
-    padding-block: 1rem 2rem;
+  .lintel {
+    padding-block: 0.5rem 1.25rem;
   }
-  .scale, .waiting {
+  .about {
+    padding-block: 2rem;
+  }
+  .scale, .profile ul, .waiting {
     position: relative;
   }
-  .scale::before, .waiting::before {
+  .scale::before, .profile ul::before, .waiting::before {
     content: '';
     position: absolute;
     inset-block: 0;
     left: calc(50% - 1px);
     width: 2px;
     background: var(--ink);
+    pointer-events: none;
   }
   .row h3 {
     font-size: 1.25rem;
@@ -547,10 +711,6 @@ footer p {
     flex: 0 1 auto;
     max-width: none;
     min-width: 0;
-  }
-  .count {
-    line-height: 1.3;
-    padding-block: 0.625rem 0.5rem;
   }
   /* La citation prend toute la largeur, sur sa propre rangée : elle passe devant
      l'axe sans recouvrir les critiques d'en face. */

@@ -198,12 +198,22 @@
   }
  ],
  "summary": "Appréciés par au moins deux critiques : propos (4), mise en scène (3), film dans son ensemble (6).",
- "story": {
-  "general_summary": "Ce film met en scène les membres d'une famille pauvre vivant dans un appartement insalubre en sous-sol. Sans emploi, ils élaborent un stratagème pour infiltrer le foyer d'une famille riche en se faisant passer pour des professionnels qualifiés. Ils usurpent ainsi différents rôles au sein de cette maison sans jamais révéler leur lien de parenté.",
-  "character_analysis": "Au début de l'histoire, le père Ki-taek, sa femme Chung-sook, leur fils Ki-woo et leur fille Ki-jung sont tous au chômage et luttent pour survivre au quotidien. Ki-woo est le premier à intégrer la riche demeure des Park en devenant professeur d'anglais grâce à un faux diplôme fabriqué par sa sœur. Quant à la mère de famille, Mme Park, elle se révèle être une femme au foyer assez naïve.",
-  "additional_info": "Sorti en 2019, ce long-métrage est un film sud-coréen coécrit et réalisé par Bong Joon-ho. Il a notamment remporté la Palme d'or au Festival de Cannes et l'Oscar du meilleur film.",
-  "mode": "llm",
-  "model": "gemini-3.5-flash"
- },
- "recorded": "2026-12-23"
+ "recorded": "2026-12-23",
+ "stories": {
+  "fr": {
+   "general_summary": "Ce film met en scène les membres d'une famille pauvre vivant dans un appartement insalubre en sous-sol. Sans emploi, ils élaborent un stratagème pour infiltrer le foyer d'une famille riche en se faisant passer pour des professionnels qualifiés. Ils usurpent ainsi différents rôles au sein de cette maison sans jamais révéler leur lien de parenté.",
+   "character_analysis": "Au début de l'histoire, le père Ki-taek, sa femme Chung-sook, leur fils Ki-woo et leur fille Ki-jung sont tous au chômage et luttent pour survivre au quotidien. Ki-woo est le premier à intégrer la riche demeure des Park en devenant professeur d'anglais grâce à un faux diplôme fabriqué par sa sœur. Quant à la mère de famille, Mme Park, elle se révèle être une femme au foyer assez naïve.",
+   "additional_info": "Sorti en 2019, ce long-métrage est un film sud-coréen coécrit et réalisé par Bong Joon-ho. Il a notamment remporté la Palme d'or au Festival de Cannes et l'Oscar du meilleur film.",
+   "mode": "llm",
+   "model": "gemini-3.5-flash"
+  },
+  "en": {
+   "general_summary": "The film follows a poor family living in a squalid semi-basement flat. Out of work, they devise a scheme to enter the home of a rich family by passing themselves off as qualified professionals. They take on different roles in the house without ever revealing that they are related.",
+   "character_analysis": "At the start of the story, the father Ki-taek, his wife Chung-sook, their son Ki-woo and their daughter Ki-jung are all unemployed and struggle to get by. Ki-woo is the first to enter the Parks' wealthy home, as an English tutor, thanks to a fake diploma made by his sister. Mrs Park, the mother of the family, turns out to be a rather naive housewife.",
+   "additional_info": "Released in 2019, this South Korean feature was co-written and directed by Bong Joon-ho. It won the Palme d'Or at the Cannes Film Festival and the Academy Award for Best Picture.",
+   "mode": "llm",
+   "model": "gemini-3.5-flash",
+   "translated": true
+  }
+ }
 }
