@@ -9,6 +9,7 @@ from collections import OrderedDict, defaultdict, deque
 from typing import Any, Callable, Dict, Hashable, Optional
 
 HOUR, DAY = 3600, 86400
+RETRY_SOON = 600  # un résultat incomplet n'est gardé que dix minutes
 
 
 class LimitReached(RuntimeError):
@@ -47,7 +48,7 @@ class CallLimiter:
 
 
 class Cache:
-    """Petit cache borné, à durée limitée."""
+    """Petit cache borné, à durée limitée. `put` peut raccourcir la durée d'un élément."""
 
     def __init__(self, size: int = 200, ttl: float = DAY, clock: Callable[[], float] = time.monotonic):
         self._size, self._ttl, self._clock = size, ttl, clock
@@ -55,12 +56,12 @@ class Cache:
 
     def get(self, key: Hashable) -> Optional[Any]:
         item = self._items.get(key)
-        if item is None or self._clock() - item[0] > self._ttl:
+        if item is None or self._clock() > item[0]:
             return None
         return item[1]
 
-    def put(self, key: Hashable, value: Any) -> None:
-        self._items[key] = (self._clock(), value)
+    def put(self, key: Hashable, value: Any, ttl: Optional[float] = None) -> None:
+        self._items[key] = (self._clock() + (self._ttl if ttl is None else ttl), value)
         self._items.move_to_end(key)
         while len(self._items) > self._size:
             self._items.popitem(last=False)

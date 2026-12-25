@@ -21,7 +21,7 @@ WIKIPEDIA_CONTACT = _get("WIKIPEDIA_CONTACT")
 
 # Garde-fous : demandes par heure et par visiteur, par jour en tout, délai en secondes.
 LIMIT_PER_HOUR = int(_get("LIMIT_PER_HOUR", "10"))
-LIMIT_PER_DAY = int(_get("LIMIT_PER_DAY", "200"))
+LIMIT_PER_DAY = int(_get("LIMIT_PER_DAY", "100"))
 REQUEST_TIMEOUT = float(_get("REQUEST_TIMEOUT", "25"))
 
 CORS_ORIGINS = [

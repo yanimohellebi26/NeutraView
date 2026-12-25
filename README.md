@@ -81,11 +81,11 @@ cd frontend && npm ci && npm run dev      # http://localhost:3000, /api est redi
 | `VERTEX_API_KEY`, `VERTEX_PROJECT` | vides | Gemini par Vertex AI, côté serveur seulement |
 | `VERTEX_LOCATION`, `GEMINI_MODEL` | `global`, `gemini-3.5-flash` | Région et modèle |
 | `WIKIPEDIA_CONTACT` | vide | URL ou adresse jointe au User-Agent envoyé à Wikipédia |
-| `LIMIT_PER_HOUR`, `LIMIT_PER_DAY` | `10`, `200` | Demandes par visiteur et par heure, et en tout par jour |
+| `LIMIT_PER_HOUR`, `LIMIT_PER_DAY` | `10`, `100` | Demandes par visiteur et par heure, et en tout par jour |
 | `REQUEST_TIMEOUT` | `25` | Délai maximal d'une analyse, en secondes |
 
 Les compteurs vivent en mémoire : sur Vercel, chaque instance a les siens. C'est un frein à l'abus, pas un plafond exact. Les
-relevés réussis sont gardés un jour par le CDN.
+relevés réussis sont gardés un jour par le CDN, les autres réponses dix minutes.
 
 ## API
 

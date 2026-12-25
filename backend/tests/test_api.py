@@ -104,6 +104,22 @@ def test_too_few_critics(live, client):
     assert client.get("/critics", params={"title": "Dune"}).json()["status"] == "too_few"
 
 
+def test_an_incomplete_reading_is_not_kept_all_day(live, client):
+    now = [0.0]
+    for name in ("queries", "readings", "pages"):
+        setattr(main, name, Cache(clock=lambda: now[0]))
+    complete, live["llm"].answer = live["llm"].answer, {"marks": []}
+    first = client.get("/critics", params={"title": "Dune"})
+    assert first.json()["status"] == "too_few" and "s-maxage=600" in first.headers["cache-control"]
+    live["llm"].answer = complete
+    now[0] = 601
+    second = client.get("/critics", params={"title": "Dune"})
+    assert second.json()["status"] == "ok" and "s-maxage=86400" in second.headers["cache-control"]
+    now[0] = 80000
+    client.get("/critics", params={"title": "Dune"})
+    assert live["llm"].calls == 2
+
+
 def test_the_other_language_is_read_when_it_names_more_critics(live, client):
     live["wikipedia"].result = replace(PAGE, section="Ann Lee praised the film.")
     live["wikipedia"].translation = replace(PAGE, title="Dune (film, 2021)", lang="fr")
@@ -236,3 +252,14 @@ def test_vercel_entry_serves_the_api_under_its_prefix():
     client = TestClient(entry["app"])
     assert client.get("/api/health").json()["status"] == "ok"
     assert client.get("/health").status_code == 404
+
+
+def test_vercel_runs_the_versions_tested_here():
+    root = Path(__file__).resolve().parents[2]
+
+    def pins(name):
+        lines = (line.split("#")[0].strip() for line in (root / name).read_text(encoding="utf-8").splitlines())
+        return {line for line in lines if line}
+    vercel = pins("api/requirements.txt")
+    assert vercel and all("==" in pin for pin in vercel)
+    assert vercel <= pins("backend/requirements.txt")

@@ -9,7 +9,7 @@ services:
       GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.5-flash}
       WIKIPEDIA_CONTACT: ${WIKIPEDIA_CONTACT:-}
       LIMIT_PER_HOUR: ${LIMIT_PER_HOUR:-10}
-      LIMIT_PER_DAY: ${LIMIT_PER_DAY:-200}
+      LIMIT_PER_DAY: ${LIMIT_PER_DAY:-100}
       CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000}
     ports:
       - "${BACKEND_PORT:-8000}:8000"

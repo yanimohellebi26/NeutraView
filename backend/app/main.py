@@ -9,7 +9,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from . import config, demo
 from .critics import MAX_PASTED_CHARS, MAX_PASTED_REVIEWS, read_pasted, read_section, split_pasted
-from .limits import Cache, CallLimiter, LimitReached
+from .limits import DAY, RETRY_SOON, Cache, CallLimiter, LimitReached
 from .llm import Gemini, LLMError
 from .models import PastedReviews, SuggestionRequest
 from .story_summary import tell_story
@@ -90,7 +90,7 @@ async def _read(page: FilmPage) -> Dict:
     reading = readings.get(key)
     if reading is None:
         reading = await read_section(llm, page.name, page.section)
-        readings.put(key, reading)
+        readings.put(key, reading, DAY if reading["enough"] else RETRY_SOON)
     return reading
 
 
@@ -115,6 +115,11 @@ async def _analyse(title: str, page_title: Optional[str], lang: str) -> Dict:
     return {"status": status, "query": title, "film": film_info(page), "alternatives": list(page.alternatives), **reading}
 
 
+def _lifetime(result: Dict) -> int:
+    """Un relevé complet sert toute la journée ; un film introuvable ou trop peu documenté se retente vite."""
+    return DAY if result["status"] == "ok" else RETRY_SOON
+
+
 @app.get("/critics")
 async def critics(
     request: Request, response: Response, title: str, page: Optional[str] = None, lang: Literal["en", "fr"] = "en",
@@ -129,8 +134,8 @@ async def critics(
     if result is None:
         _count_call(request)
         result = await _within_deadline(_analyse(title, page, lang))
-        queries.put(key, result)
-    response.headers["Cache-Control"] = "public, max-age=0, s-maxage=86400"
+        queries.put(key, result, _lifetime(result))
+    response.headers["Cache-Control"] = f"public, max-age=0, s-maxage={_lifetime(result)}"
     return result
 
 
@@ -160,6 +165,8 @@ async def _story(title: str, lang: str) -> Dict:
 @app.get("/story")
 async def story(request: Request, response: Response, page: str, lang: Literal["en", "fr"] = "en") -> Dict:
     """Présentation sans spoiler d'après l'article ; sans clé, fiche des trois films de démo."""
+    if len(page) > 200:
+        raise HTTPException(422, "Titre d'article trop long : 200 caractères au plus.")
     if not llm.available:
         film = demo.find_film(page)
         if film is None:
