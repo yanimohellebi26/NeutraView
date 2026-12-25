@@ -1,6 +1,7 @@
-# Dépendances d'exécution du backend.
-fastapi==0.115.6
-uvicorn==0.34.0
-pydantic==2.10.4
-python-dotenv==1.0.1
+# Dépendances d'exécution du backend. Celles de api/requirements.txt (Vercel) ont les mêmes versions.
+fastapi==0.168.4
+starlette==1.11.2
+uvicorn==0.58.0
+pydantic==2.14.4
+python-dotenv==1.2.4
 httpx==0.28.1

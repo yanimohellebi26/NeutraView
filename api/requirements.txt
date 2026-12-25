@@ -1,4 +1,7 @@
-# Dépendances de la fonction Vercel (api/index.py), sans le serveur uvicorn.
-fastapi>=0.115,<1
-httpx>=0.28,<1
-python-dotenv>=1.0,<2
+# Dépendances de la fonction Vercel (api/index.py) : les versions testées par la CI, sans le serveur uvicorn.
+# Un test compare ce fichier à backend/requirements.txt.
+fastapi==0.168.4
+starlette==1.11.2
+pydantic==2.14.4
+python-dotenv==1.2.4
+httpx==0.28.1
