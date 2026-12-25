@@ -1,8 +1,11 @@
 # NeutraView : ce que les critiques disent d'un film, aspect par aspect
 
-> **In English.** Type a film title and see what named critics said about it, aspect by aspect, for or against. Gemini extracts the judgements from the film's Wikipedia article, and the server rejects any quote that is not in the source word for word. On ten films, 1 quote out of 162 was rejected and 4 judgements out of 158 were wrong. That check was done by the AI assistant that wrote the method, with no second reader. [Look up a film in English](https://neutraview.vercel.app/en/).
+> **In English.** Type a film title and see what named critics said about it, aspect by aspect, for or against. Gemini extracts the judgements from the film's Wikipedia article, and the server rejects any quote that is not in the source word for word. On ten films, 1 quote out of 162 was rejected and 4 judgements out of 158 were wrong. That check was done by the AI assistant that wrote the method, with no second reader. [Look up a film](https://neutraview.vercel.app).
 
-**Démo en ligne : [neutraview.vercel.app](https://neutraview.vercel.app)**, sans compte, en français ou [en anglais](https://neutraview.vercel.app/en/).
+**Démo en ligne : [neutraview.vercel.app](https://neutraview.vercel.app)**, sans compte.
+
+> **Mise en ligne en attente (25 décembre 2026).** La démo sert encore l'interface précédente, en français seulement. Celle
+> décrite ici, avec sa version anglaise (`/en/`), est dans ce dépôt ; l'hébergeur a refusé le déploiement, quota du jour atteint.
 
 [![CI](https://github.com/yanimohellebi26/NeutraView/actions/workflows/ci.yml/badge.svg)](https://github.com/yanimohellebi26/NeutraView/actions/workflows/ci.yml)
 
