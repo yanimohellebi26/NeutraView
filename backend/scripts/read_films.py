@@ -6,7 +6,7 @@
     python scripts/read_films.py replace Dune # refait un film de l'évaluation
     python scripts/read_films.py record    # trois films de repli -> frontend/src/data/readings/
 
-Un appel au modèle par film. Les textes cités viennent de Wikipédia (CC BY-SA 4.0).
+Un appel au modèle par film, deux de plus avec record (l'histoire, en français et en anglais). Les textes cités viennent de Wikipédia (CC BY-SA 4.0).
 """
 import asyncio
 import json
@@ -44,10 +44,11 @@ async def read_all(titles: list) -> list:
 
 async def record(slug: str, delay: float) -> None:
     result = await read(RECORDED[slug], delay)
-    story = await _story(result["film"]["article"], result["film"]["lang"])
+    film = result["film"]
+    stories = {language: await _story(film["article"], film["lang"], language) for language in ("fr", "en")}
     out = BACKEND.parent / "frontend" / "src" / "data" / "readings"
     out.mkdir(parents=True, exist_ok=True)
-    _write(out / f"{slug}.json", {**result, "story": story, "recorded": time.strftime("%Y-%m-%d")})
+    _write(out / f"{slug}.json", {**result, "stories": stories, "recorded": time.strftime("%Y-%m-%d")})
 
 
 async def main(mode: str, names: list) -> None:

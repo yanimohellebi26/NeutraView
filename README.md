@@ -1,16 +1,17 @@
 # NeutraView : ce que les critiques disent d'un film, aspect par aspect
 
-> **In English.** Type a film title and see what named critics said about it, aspect by aspect, for or against. Gemini extracts the judgements from the film's Wikipedia article, and the server rejects any quote that is not in the source word for word. On ten films, 1 quote out of 162 was rejected and 4 judgements out of 158 were wrong. That check was done by the AI assistant that wrote the method, with no second reader. [Look up a film](https://neutraview.vercel.app).
+> **In English.** Type a film title and see what named critics said about it, aspect by aspect, for or against. Gemini extracts the judgements from the film's Wikipedia article, and the server rejects any quote that is not in the source word for word. On ten films, 1 quote out of 162 was rejected and 4 judgements out of 158 were wrong. That check was done by the AI assistant that wrote the method, with no second reader. [Look up a film in English](https://neutraview.vercel.app/en/).
 
-**Démo en ligne : [neutraview.vercel.app](https://neutraview.vercel.app)**, sans compte.
+**Démo en ligne : [neutraview.vercel.app](https://neutraview.vercel.app)**, sans compte, en français ou [en anglais](https://neutraview.vercel.app/en/).
 
 [![CI](https://github.com/yanimohellebi26/NeutraView/actions/workflows/ci.yml/badge.svg)](https://github.com/yanimohellebi26/NeutraView/actions/workflows/ci.yml)
 
 NeutraView lit la section critique d'un film sur Wikipédia et place chaque critique nommé de part et d'autre d'un axe :
-contre à gauche, pour à droite, mitigé au milieu, un aspect du film par rangée. Un clic sur un trait ouvre la phrase d'où
-vient le jugement. Chaque citation est comparée mot pour mot au texte source avant d'être affichée.
+contre à gauche, pour à droite, mitigé au milieu, un aspect du film par rangée. En tête, deux citations se répondent, sur le
+même aspect quand c'est possible. Un clic sur un nom ouvre la phrase d'où vient son jugement. Chaque citation est comparée
+mot pour mot au texte source avant d'être affichée.
 
-![Relevé d'Inception : chaque critique est un trait placé à gauche (contre), à droite (pour) ou sur l'axe (mitigé), une citation est ouverte](docs/inception.png)
+![Relevé d'Inception : le titre, une citation contre et une citation pour face à face, puis un bloc par critique de part et d'autre de l'axe, pour chaque aspect](docs/inception.png)
 
 On peut aussi coller ses propres avis (de 2 à 20), ou décrire une envie pour recevoir des idées de films.
 
@@ -93,8 +94,8 @@ relevés réussis sont gardés un jour par le CDN, les autres réponses dix minu
 |---|---|---|
 | `GET` | `/critics?title=Dune` | Relevé d'un film ; `page` et `lang` pour choisir un homonyme |
 | `POST` | `/paste` | Même relevé sur des avis collés : `{"text": "..."}`, séparés par une ligne vide. Rien n'est enregistré |
-| `GET` | `/story?page=Dune (2021 film)` | Histoire sans spoiler, d'après l'article |
-| `POST` | `/suggestions` | Idées de films : `{"prompt": "..."}` |
+| `GET` | `/story?page=Dune (2021 film)` | Histoire sans spoiler, d'après l'article ; `language=en` pour la lire en anglais |
+| `POST` | `/suggestions` | Idées de films : `{"prompt": "...", "language": "fr"}` |
 | `GET` | `/`, `/health` | État du service |
 
 Erreurs : 422 (demande à corriger), 429 (quota, avec `Retry-After`), 502 et 504 (Wikipédia ou Gemini), 503 (pas de clé).
@@ -122,7 +123,9 @@ backend/app/
   shared_points.py      lexique sans LLM (avis collés sans clé)
   story_summary.py, suggestion.py, demo.py, main.py
 backend/evaluation/     relevés des dix films et annotations
-frontend/src/           App.jsx, Entry.jsx (formulaire), Scale.jsx (l'axe), data/readings (relevés enregistrés)
+frontend/index.html, en/index.html    une page par langue
+frontend/src/           App.jsx, Entry.jsx (formulaire), Profile.jsx (citations face à face, blocs), Scale.jsx (critiques
+                        par aspect), texts.js (français et anglais), data/readings (relevés enregistrés)
 ```
 
 ## Tests
@@ -151,6 +154,18 @@ culturels. Ils l'attaquent par les deux bouts :
 | Principe | Jugements de critiques nommés, classés par aspect, citations vérifiées | Noter une œuvre à l'aveugle avant de voir ce qu'en pensent les autres |
 | Pile | FastAPI, React, Gemini (Vertex AI) | SvelteKit, FastAPI, PostgreSQL, moteur d'analyse en Python standard |
 | État | Fonctionnel : démo et API en ligne, tests, CI, Docker | Fonctionnel : démo et API en ligne, tests, CI, Docker |
+
+### Le même film dans les deux
+
+*Le Vol du grand rapide* (Edwin S. Porter, 1903) est au catalogue de RAWVIEW et a un article sur Wikipédia.
+
+| NeutraView | RAWVIEW |
+|---|---|
+| ![Le titre du film, « 1 critique cité », et un message : pas assez de critiques nommés pour dégager des points partagés](docs/rapide-neutraview.png) | ![Un extrait du film au mur, des cavaliers dans une forêt, à côté d'un cartel dont le titre, l'auteur et la date sont caviardés](docs/rapide-rawview.png) |
+| Donne le titre, puis cherche qui a parlé du film. Une seule voix, un journaliste anonyme du *New York Times*, donc aucun point partagé : l'application le dit et montre les trois jugements trouvés. | Montre un extrait et cache le titre. Le visiteur note avant de savoir ce qu'il a vu, puis compare sa note à celles des autres. |
+
+NeutraView a besoin d'un film dont la critique a parlé, et RAWVIEW d'une œuvre libre de droits qu'il peut montrer. Leurs catalogues
+se recoupent donc peu : parmi les films de RAWVIEW essayés, *Le Voyage dans la Lune* n'a donné aucun critique nommé. Relevés du 25 décembre 2026.
 
 Les deux dépôts sont indépendants et ne partagent pas de code.
 

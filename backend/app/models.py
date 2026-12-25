@@ -1,6 +1,8 @@
-from typing import Optional
+from typing import Literal, Optional
 
 from pydantic import BaseModel, Field
+
+Language = Literal["fr", "en"]  # langue des textes rédigés par le modèle
 
 
 class Review(BaseModel):
@@ -21,3 +23,4 @@ class PastedReviews(BaseModel):
 
 class SuggestionRequest(BaseModel):
     prompt: str = Field(max_length=500)
+    language: Language = "fr"

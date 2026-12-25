@@ -11,7 +11,7 @@ from . import config, demo
 from .critics import MAX_PASTED_CHARS, MAX_PASTED_REVIEWS, read_pasted, read_section, split_pasted
 from .limits import DAY, RETRY_SOON, Cache, CallLimiter, LimitReached
 from .llm import Gemini, LLMError
-from .models import PastedReviews, SuggestionRequest
+from .models import Language, PastedReviews, SuggestionRequest
 from .story_summary import tell_story
 from .suggestion import suggest
 from .wikipedia import LICENSE, FilmPage, NotExact, Wikipedia, WikipediaError
@@ -155,16 +155,21 @@ async def paste(body: PastedReviews, request: Request) -> Dict:
     return {"status": status, "title": body.title.strip(), "reviews": len(reviews), **reading}
 
 
-async def _story(title: str, lang: str) -> Dict:
+async def _story(title: str, lang: str, language: Language) -> Dict:
     page = pages.get((lang, title)) or await wikipedia.open(lang, title)
     if page is None:
         raise HTTPException(404, f"« {title} » n'est pas un article de film.")
-    return await tell_story(llm, page.name, page.lead, page.plot)
+    return await tell_story(llm, page.name, page.lead, page.plot, language)
 
 
 @app.get("/story")
-async def story(request: Request, response: Response, page: str, lang: Literal["en", "fr"] = "en") -> Dict:
-    """Présentation sans spoiler d'après l'article ; sans clé, fiche des trois films de démo."""
+async def story(
+    request: Request, response: Response, page: str, lang: Literal["en", "fr"] = "en", language: Language = "fr",
+) -> Dict:
+    """Présentation sans spoiler d'après l'article ; sans clé, fiche des trois films de démo.
+
+    `lang` : langue de l'article lu ; `language` : langue du texte rédigé.
+    """
     if len(page) > 200:
         raise HTTPException(422, "Titre d'article trop long : 200 caractères au plus.")
     if not llm.available:
@@ -172,11 +177,11 @@ async def story(request: Request, response: Response, page: str, lang: Literal["
         if film is None:
             _require_llm()
         return demo.story_from_catalog(film)
-    key = ("story", lang, page)
+    key = ("story", lang, page, language)
     result = queries.get(key)
     if result is None:
         _count_call(request)
-        result = await _within_deadline(_story(page, lang))
+        result = await _within_deadline(_story(page, lang, language))
         queries.put(key, result)
     response.headers["Cache-Control"] = "public, max-age=0, s-maxage=86400"
     return result
@@ -191,4 +196,4 @@ async def suggestions(body: SuggestionRequest, request: Request) -> Dict:
     if not llm.available:
         return demo.recommend_from_catalog(wish)
     _count_call(request)
-    return await _within_deadline(suggest(llm, wish))
+    return await _within_deadline(suggest(llm, wish, body.language))
